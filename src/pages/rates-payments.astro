@@ -1,0 +1,156 @@
+---
+import { Image } from 'astro:assets';
+import Base from '@/layouts/Base.astro';
+import Banner from '@/components/Banner.astro';
+import TrustRibbon from '@/components/TrustRibbon.astro';
+import CtaStrip from '@/components/CtaStrip.astro';
+import Icon from '@/components/Icon.astro';
+import { href, img, practice, rateOrder, team } from '@/data/site';
+
+const reasons = [
+  { icon: 'bulb', title: 'We believe decisions should be made by you.', text: ['Together with your provider, you can decide when, how frequently, and for how long you will meet – without the insurance company getting involved to protect their profit.'] },
+  { icon: 'shield', title: 'We care about client privacy.', text: ['We don’t like having to send your private information to insurance companies to be read by who-knows-who.'] },
+  { icon: 'family', title: 'We don’t like labeling clients with a mental illness.', text: ['Going through a stressful time or struggling with marriage or parenting doesn’t mean you have a mental problem. It means you are human. But insurance companies won’t pay unless we diagnose you with a mental illness (whether or not you truly have one).'] },
+  { icon: 'hands', title: 'We work for you, not a corporation.', text: ['When you are paying us directly, our responsibility is straightforward: provide a service that you believe is worth paying for.', 'We like that accountability.'] },
+] as const;
+
+const rates = rateOrder.map((first) => {
+  const c = team.find((t) => t.first === first)!;
+  const parts = c.name.split(' ');
+  return { name: `${parts[0]} ${parts.at(-1)}`, rate: c.rate };
+});
+const low = Math.min(...rates.map((r) => r.rate));
+const high = Math.max(...rates.map((r) => r.rate));
+
+const priceSchema = {
+  '@type': 'OfferCatalog',
+  name: 'Session rates (45-50 minutes)',
+  itemListElement: rates.map((r) => ({
+    '@type': 'Offer',
+    name: `Session with ${r.name}`,
+    price: r.rate,
+    priceCurrency: 'USD',
+    offeredBy: { '@id': `${practice.url}/#practice` },
+  })),
+};
+---
+<Base
+  title="Rates & Payments | Baltimore Therapy Center"
+  description={`Therapy session rates at the Baltimore Therapy Center: $${low}-$${high} for 45-50 minutes, depending on the provider. Out-of-network invoices for insurance reimbursement.`}
+  schema={[priceSchema]}
+>
+  <Banner title="Rates & Payments" image={img('img-3.jpg')} />
+  <TrustRibbon />
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="center">How much is happiness worth?</h2>
+      <div class="split mt-3 worth">
+        <div class="flow">
+          <p>Answer: happiness is worth a lot.</p>
+          <p>How much would you spend to save your marriage? Your family? Your kids?</p>
+          <p>What are you willing to pay to set your life straight?</p>
+          <p>It’s hard to put a number on it. But many people would be willing to spend a significant amount of money if they could solve the most difficult and painful problems in their life.</p>
+          <p>Paying for therapy will probably cost you a few hundred dollars a month. That might be pretty significant for your personal financial situation.</p>
+          <p>Is it more significant than this problem you are trying to fix?</p>
+        </div>
+        <Image src={img('what-does-therapy-cost.webp')} alt="A smiling couple embracing in a field" widths={[480, 1000]} sizes="(min-width: 52rem) 30rem, 100vw" />
+      </div>
+      <div class="flow mt-3">
+        <p>We understand that you don’t want to throw your money away. We understand it’s a hard decision. We also understand how much people want their relationships, their families, their mental health. We’ll help you get there.</p>
+        <p>We don’t accept insurance. Here’s why:</p>
+      </div>
+      <ul role="list" class="reasons">
+        {reasons.map((r) => (
+          <li>
+            <Icon name={r.icon} size={56} />
+            <h3>{r.title}</h3>
+            {r.text.map((t) => <p>{t}</p>)}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaStrip label="Schedule a free consultation">On the fence? Talk to a specialist to get a better feel for who we are.</CtaStrip>
+
+  <section class="section" aria-labelledby="rates-title">
+    <div class="wrap flow">
+      <h2 id="rates-title">Rates</h2>
+      <p>Here are the rates for a session with our various providers. A session lasts 45-50 minutes.</p>
+      <p>We do not accept insurance. (<a href="#why">Why not?</a>) We do provide you with the help you need to achieve the happiness you’re looking for!</p>
+      <ul class="rates">
+        {rates.map((r) => <li><strong>{r.name} – ${r.rate}</strong></li>)}
+      </ul>
+      <p class="center fair"><em>Our rates are in line with expected costs suggested by <a href="https://www.fairhealthconsumer.org/" rel="noopener">FAIR Health</a>.</em></p>
+      <p class="small">You have the right to a <a href="/good-faith-estimate">Good Faith Estimate</a> of the expected cost of your care.</p>
+    </div>
+  </section>
+
+  <section class="section pay" aria-labelledby="pay-title">
+    <div class="wrap flow">
+      <h2 id="pay-title" class="center">Payment</h2>
+      <p>Cash, check and all major credit cards (including HSA cards) are accepted for payment. To make a payment with your credit card, click Pay Now. You’ll be taken to a secure website where you can enter your credit card information. (If you are looking to begin services with us, please go to <a href={href('/signup')}>www.baltimoretherapycenter.com/signup</a> first.)</p>
+      <p>Advance payments will be refunded in full for appointments cancelled 24 hours before the start of the appointment.</p>
+      <p class="btn-row"><a class="btn" href={href('/pay')}>Pay Now</a></p>
+      <p class="small">After using any of the above services to pay your fees, that service may send you receipts for payment by email or text message. These receipts will include our business name, and would indicate that you have paid for a therapy session. It is possible the receipt may be sent automatically, without first asking if you wish to receive the receipt. We are unable to control this in many cases, and we may not be able to control which email address or phone number your receipt is sent to. Please consider which e-mail address or phone numbers you are using and who may have access to them.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap flow policies">
+      <h2>Cancellation Policy</h2>
+      <p>Clients are required to cancel at least 24 hours before the start of their appointment. Clients who cancel within 24 hours of the appointment or do not show up as scheduled are required to pay the full session fee.</p>
+
+      <h2>Insurance</h2>
+      <p>We do not work with insurance companies directly. Our services can be billed to most insurance carriers as an out-of-network provider. This means that you would pay us directly then send an invoice to your insurance company for reimbursement.</p>
+
+      <h2 id="why">Why don't you take insurance?</h2>
+      <p>We understand that many people have health insurance and want to use it to pay for their treatment. There are a number of reasons why not using health insurance to pay for mental health treatment may be of benefit to our clients.</p>
+      <ul>
+        <li>In order to bill insurance, we have to provide them with a mental health diagnosis – we have to tell them you are mentally ill. Not everyone who seeks help from a therapist or coach is mentally ill! Many of our clients are struggling with relationship issues, personal goals, and other situations that are normal and understandable. Creating a diagnosis for you and claiming that you have a mental illness when you do not is neither helpful nor ethical.</li>
+        <li>Insurance companies generally refuse to pay at all for couples counseling or family therapy, since there is no mental illness being treated. (Note that if you’ve had a therapist bill insurance for couples counseling in the past, they’ve given you a mental health diagnosis, whether or not they told you about it.)</li>
+        <li>Having a mental health diagnosis in your medical files can have undesirable repercussions. For example, insurance companies are able to see that and may raise their rates for things like life insurance, health insurance, etc. if you seek a quote. If you have or apply for government clearance, that information is open to them as well. If you are using insurance to pay for therapy, your diagnosis and possibly even session notes are in the control of the insurance company, not yours or ours. They will determine who gets access to those records.</li>
+        <li>Using insurance to pay for treatment means that someone else has access to your treatment records, even to the point of reading session notes recorded by your provider. Although an employee of a health insurance company is of course prohibited from discussing what they read, for many people the very fact that someone else is reading such private information about them is very uncomfortable!</li>
+        <li>If you go through insurance to pay for treatment, they get to decide how long and how many sessions you can have, and sometimes even what treatment we have to provide you with. By not being beholden to the insurance company, we are able to provide the treatment that we as experts in mental health and human relationships, in collaboration with you, determine is necessary.</li>
+      </ul>
+
+      <h2>Out-of-network reimbursement</h2>
+      <p>Every insurance plan is different – you will need to find out whether your insurance will pay for you to see an out-of-network provider (us). Specifically, you should find out:</p>
+      <ul>
+        <li>Whether you have out-of-network benefits. If you do, this means your insurance will pay for you to see a therapist who is not in their network of healthcare providers.</li>
+        <li>Whether they will reimburse the full amount or only a percentage.</li>
+        <li>Whether you have a deductible. If you do, this means you will have to pay out of pocket until you have paid the amount of the deductible, and only then will your insurance carrier pay for your visits. (For example, if your deductible is $1000, you will have to pay our fee yourself until you’ve paid out $1000 before your insurance will start paying.)</li>
+        <li>Whether there is a limit to how many sessions your insurance carrier will pay for.</li>
+        <li>Whether you will have to pay a co-pay (a fixed amount every time you visit, for example, $20) or co-insurance (a percentage of the fee for every visit, for example, 40%).</li>
+        <li>Whether you need a referral from your primary care physician.</li>
+      </ul>
+      <p>Please note that in all cases payment is due at the end of your session. If you wish to seek reimbursement from your insurance company we will be happy to provide an invoice (sometimes known as a “superbill”) you can send them so that they can reimburse you. Please feel free to <a href="/contact">contact us</a> if you need further assistance on this topic.</p>
+
+      <h2>Records Requests</h2>
+      <p>There is no charge to review your records or request paper or electronic copies.</p>
+    </div>
+  </section>
+
+  <CtaStrip label="Schedule a free consultation">Contact us today!</CtaStrip>
+</Base>
+
+<style>
+  .worth p { font-size: 0.98rem; }
+  .worth img { inline-size: 100%; }
+  .reasons { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--s3); margin-block-start: var(--s3); }
+  .reasons li {
+    display: grid; justify-items: center; align-content: start; gap: 0.75rem; text-align: center;
+    padding: var(--s2); border: 1px solid #555; border-radius: 4px; box-shadow: var(--shadow); color: var(--ink);
+  }
+  .reasons :global(svg) { color: #1f7fb0; }
+  .reasons h3 { font-size: 1.05rem; }
+  .rates { padding-inline-start: 1.5em; display: grid; gap: 0.7rem; font-size: 1.1rem; }
+  .fair { font-size: 1.15rem; }
+  .pay { background: var(--cyan); color: var(--navy); }
+  .pay h2 { color: var(--navy); }
+  .pay a:not(.btn) { color: var(--navy); }
+  .policies h2 { font-size: var(--step-3); margin-block-start: var(--s3); }
+  .policies ul { padding-inline-start: 1.25em; }
+  .policies li + li { margin-block-start: 0.6em; }
+</style>

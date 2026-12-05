@@ -1,69 +1,79 @@
 ---
-import Logo from './Logo.astro';
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import { hubs, practice } from '@/data/site';
-const year = new Date().getFullYear();
-const a = practice.address;
+import { href, img, practice, quickLinks } from '@/data/site';
+const logo = img('logo-baltimore.png');
+const map = img('image-png.png');
 ---
-<footer class="site-footer band-navy">
-  <div class="wrap cols">
-    <div class="about">
-      <Logo inverse />
-      <p>A private-pay group practice for individuals, couples and families, in Pikesville and online across Maryland.</p>
-      <a class="btn" href="/contact">Free consultation</a>
+<footer class="site-footer">
+  <div class="wrap-wide grid">
+    <div class="brand">
+      <Image src={logo} alt={practice.name} width={150} height={Math.round(150 * logo.height / logo.width)} />
+      <ul role="list" class="social">
+        {practice.social.map((s) => (
+          <li><a href={s.href} rel="noopener" aria-label={`${practice.name} on ${s.label}`}>
+            <Image src={img(s.icon)} alt="" width={36} height={36} />
+          </a></li>
+        ))}
+      </ul>
     </div>
 
-    <nav aria-label="Who we help">
-      <h2>Who we help</h2>
-      <ul role="list">
-        {hubs.map((h) => <li><a href={`/${h.slug}`}>{h.label}</a></li>)}
-      </ul>
-    </nav>
-
-    <nav aria-label="Practice">
-      <h2>Practice</h2>
-      <ul role="list">
-        <li><a href="/team">Our team</a></li>
-        <li><a href="/rates">Rates &amp; insurance</a></li>
-        <li><a href="/good-faith-estimate">Good Faith Estimate</a></li>
-        <li><a href="/policies">Policies &amp; privacy</a></li>
-        <li><a href="/blog">Blog</a></li>
+    <nav aria-labelledby="ft-links">
+      <h2 id="ft-links">Quick Links</h2>
+      <ul role="list" class="links">
+        {quickLinks.map((l) => <li><a href={href(l.path)}>{l.label}</a></li>)}
       </ul>
     </nav>
 
     <div>
-      <h2>Visit or call</h2>
+      <h2>Get In Touch</h2>
       <address>
-        <p><Icon name="pin" size={18} /> <a href={practice.mapUrl} rel="noopener" target="_blank">{a.street}<br />{a.mailingLocality}, {a.region} {a.postalCode}</a></p>
-        <p><Icon name="phone" size={18} /> <a href={practice.phone.href}>{practice.phone.display}</a></p>
-        <p><Icon name="clock" size={18} /> {practice.hours.label}</p>
+        <ul role="list" class="contact">
+          <li><Icon name="pin" size={20} /><a href={practice.mapUrl} rel="noopener">{practice.address.line1}<br />{practice.address.line2}</a></li>
+          <li><Icon name="mail" size={20} /><a href={`mailto:${practice.email}`}>{practice.email}</a></li>
+          <li><Icon name="phone" size={20} /><a href={practice.phone.href}>{practice.phone.display}</a></li>
+          <li><Icon name="clock" size={20} /><span>{practice.hours.label}</span></li>
+        </ul>
       </address>
     </div>
+
+    <a class="map" href={practice.mapUrl} rel="noopener">
+      <Image src={map} alt="Map: Baltimore Therapy Center on Old Court Road, Pikesville" width={220} height={Math.round(220 * map.height / map.width)} />
+      <span>{practice.name}</span>
+    </a>
   </div>
 
-  <div class="wrap legal">
-    <p class="crisis">
-      <Icon name="alert" size={18} />
-      <span><strong>In crisis?</strong> Call or text <a href="tel:988">988</a> (Suicide &amp; Crisis Lifeline) or call 911. This website and our forms are not monitored for emergencies.</span>
-    </p>
-    <p>Online sessions are available to {practice.onlineServiceArea}. All clinicians are licensed in Maryland; licence numbers are listed on each profile.</p>
-    <p>© {year} {practice.name}. All rights reserved.</p>
+  <div class="wrap-wide crisis">
+    <p>In crisis? Call or text <a href="tel:988">988</a> (Suicide &amp; Crisis Lifeline) or call 911. We are not an emergency service.</p>
   </div>
+
+  <div class="legal">
+    <p>
+      <a href={href('/legal/privacy-policy')}>Privacy policy</a> | <a href={href('/legal/terms-of-use')}>Terms of Use</a>{' | '}<a href="/good-faith-estimate">Good Faith Estimate</a>
+    </p>
+  </div>
+  <p class="copy">Copyright {new Date().getFullYear()}. All Rights Reserved.</p>
 </footer>
 
 <style>
-  .site-footer { padding-block: var(--s5) var(--s3); font-size: 1rem; }
-  .cols { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
-  .about { grid-column: span 1; }
-  @media (min-width: 64rem) { .cols { grid-template-columns: 1.6fr 1fr 1fr 1.3fr; } }
-  .about > * + * { margin-block-start: var(--s2); }
-  h2 { font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: #d6e2f3; margin-block-end: var(--s1); }
-  ul { display: grid; gap: 0.5rem; }
-  a { color: #fff; }
-  address { font-style: normal; display: grid; gap: 0.75rem; }
-  address p { display: flex; gap: 0.5rem; align-items: flex-start; }
-  address svg { margin-block-start: 0.2rem; flex: none; color: var(--cyan); }
-  .legal { margin-block-start: var(--s4); padding-block-start: var(--s2); border-block-start: 1px solid rgb(255 255 255 / 0.2); display: grid; gap: 0.5rem; font-size: 0.9rem; color: #d6e2f3; }
-  .crisis { display: flex; gap: 0.5rem; color: #fff; align-items: flex-start; }
-  .crisis svg { flex: none; margin-block-start: 0.15rem; }
+  .site-footer { background: var(--blue); color: #fff; padding-block-start: var(--s4); }
+  .site-footer a { color: #fff; }
+  .grid { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); align-items: start; }
+  .brand { display: grid; justify-items: center; gap: var(--s1); }
+  .social { display: flex; gap: 0.5rem; }
+  .social a { display: block; border-radius: 50%; }
+  h2 { color: #fff; font-size: 1.25rem; text-decoration: underline; text-underline-offset: 0.2em; margin-block-end: var(--s1); }
+  .links { display: grid; gap: 0.35rem; font-size: 1.2rem; }
+  .links a { text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
+  address { font-style: normal; }
+  .contact { display: grid; gap: var(--s1); font-size: 0.9rem; }
+  .contact li { display: flex; gap: 0.6rem; align-items: flex-start; }
+  .contact svg { flex: none; }
+  .map { display: grid; justify-items: center; gap: 0.25rem; font-weight: 700; font-size: 1.05rem; }
+  .map img { border: 1px solid rgb(255 255 255 / 0.3); }
+  .crisis { margin-block-start: var(--s3); font-size: 0.9rem; text-align: center; opacity: 0.95; }
+  .legal { text-align: center; padding-block: var(--s3) var(--s1); font-size: 0.95rem; }
+  .copy { background: #fff; color: var(--blue); text-align: center; font-weight: 700; font-size: 0.95rem; padding: 0.3rem; }
+  @media (max-width: 40rem) { .grid { justify-items: center; text-align: center; } .contact li { justify-content: center; text-align: start; } }
 </style>

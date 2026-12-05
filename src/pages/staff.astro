@@ -1,0 +1,93 @@
+---
+import { Image } from 'astro:assets';
+import Base from '@/layouts/Base.astro';
+import Banner from '@/components/Banner.astro';
+import TrustRibbon from '@/components/TrustRibbon.astro';
+import Icon from '@/components/Icon.astro';
+import { href, img, practice, team } from '@/data/site';
+
+const people = team.map((c) => ({
+  '@type': 'Person',
+  name: `${c.name}, ${c.credentials}`,
+  jobTitle: c.note ? 'Coach' : 'Therapist',
+  worksFor: { '@id': `${practice.url}/#practice` },
+  email: `${c.first.toLowerCase()}@baltimoretherapycenter.com`,
+}));
+---
+<Base
+  title="Our Team | Therapists at the Baltimore Therapy Center"
+  description="Meet the therapists and coaches at the Baltimore Therapy Center: couples, family, anxiety, depression, addiction and more. Online and in person in Pikesville, MD."
+  schema={people}
+>
+  <Banner title="Our Team" image={img('the-baltimore-therapy-center-has-experie.jpg')} position="center 40%" />
+  <TrustRibbon />
+
+  <section class="section team">
+    <ul role="list" class="wrap-wide list">
+      {team.map((c) => {
+        const email = `${c.first.toLowerCase()}@baltimoretherapycenter.com`;
+        const photo = img(c.photo);
+        return (
+          <li class="card member" id={c.first.toLowerCase()}>
+            <div class="aside">
+              <Image src={photo} alt={`${c.name}, ${c.credentials}`} widths={[240, 480]} sizes="15rem" class="photo" />
+              <a href={`mailto:${email}`}>{email}</a>
+              <a class="consult" href="/contact">Free Consultation with {c.first}</a>
+              {c.license && <p class="license">MD license #{c.license}</p>}
+              <div class="avail">
+                <h3>{c.first}'s Availability:</h3>
+                <ul role="list">
+                  <li>{c.online ? <span class="yes">✔</span> : <span class="no">✘</span>} Online{!c.online && <span class="visually-hidden"> (not available)</span>}</li>
+                  <li>{c.inPerson ? <span class="yes">✔</span> : <span class="no">✘</span>} In Person{!c.inPerson && <span class="visually-hidden"> (not available)</span>}</li>
+                </ul>
+                <p><Icon name="clock" size={16} /> {c.times}</p>
+              </div>
+            </div>
+            <div class="main flow">
+              <h2>{c.name}, {c.credentials}</h2>
+              {c.bio.map((p) => <p>{p}</p>)}
+              {c.note && <p class="note">{c.note}</p>}
+              <h3 class="help">You want to meet with {c.first} if you need help with:</h3>
+              <ul role="list" class="help-list">
+                {c.helpWith.map((h) => (
+                  <li>{h.path ? <a href={href(h.path)}>{h.label}</a> : h.label}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .team { background: var(--sky); }
+  .list { display: grid; gap: var(--s4); }
+  .member { display: grid; grid-template-columns: 15rem 1fr; gap: var(--s4); padding: var(--s4) clamp(1.25rem, 3vw, 3rem); border-radius: 0; }
+  @media (max-width: 52rem) { .member { grid-template-columns: 1fr; gap: var(--s3); } .aside { justify-self: center; } }
+  .aside { display: grid; justify-items: center; align-content: start; gap: 0.6rem; inline-size: 15rem; text-align: center; font-size: 0.95rem; }
+  .photo { inline-size: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .consult {
+    display: inline-block; padding: 0.55rem 1.2rem; border-radius: 999px;
+    background: var(--staff-blue); color: #fff; text-decoration: none; letter-spacing: 0.03em;
+  }
+  .consult:hover { background: var(--blue); color: #fff; }
+  .license { font-style: italic; font-size: 0.85rem; }
+  .avail {
+    inline-size: 100%; text-align: start; margin-block-start: var(--s1); padding: var(--s1);
+    background: var(--cyan-soft); border: 1px solid var(--blue); border-radius: 4px; box-shadow: var(--shadow); font-size: 0.9rem;
+  }
+  .avail h3 { font-size: 1.1rem; margin-block-end: 0.5rem; }
+  .avail li { padding-block: 0.15rem; }
+  .avail p { display: flex; align-items: center; gap: 0.4rem; margin-block-start: 0.6rem; }
+  .yes { color: #0b6b1f; }
+  .no { color: #b3261e; }
+  .main h2 { font-size: var(--step-3); }
+  .main p { font-size: 0.95rem; }
+  .note { font-style: italic; }
+  .help { text-transform: uppercase; font-size: 1.1rem; margin-block-start: var(--s3); }
+  .help-list { display: grid; gap: 0.9rem; font-weight: 700; }
+  .help-list li::before { content: '➤'; color: var(--cyan); margin-inline-end: 0.5rem; }
+  .help-list a { color: #1a0dab; }
+</style>

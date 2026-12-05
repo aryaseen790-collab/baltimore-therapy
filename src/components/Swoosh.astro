@@ -1,0 +1,18 @@
+---
+/** Blue section title with the hand-drawn arrow underneath (original signature). */
+import { Image } from 'astro:assets';
+import { img } from '@/data/site';
+interface Props { id?: string; as?: 'h1' | 'h2'; class?: string }
+const { id, as: Tag = 'h2', class: cls } = Astro.props;
+const arrow = img('arrow-1551a3-avif.avif');
+---
+<div class:list={['swoosh-wrap', cls]}>
+  <Tag id={id} class="swoosh-title"><slot /></Tag>
+  <Image src={arrow} alt="" width={320} height={Math.round(320 * arrow.height / arrow.width)} class="arrow" />
+</div>
+
+<style>
+  .swoosh-wrap { display: grid; justify-items: center; text-align: center; margin-block-end: var(--s2); }
+  .swoosh-title { color: var(--blue); font-size: var(--step-4); }
+  .arrow { inline-size: min(320px, 80%); margin-block: -1.6rem -1rem; pointer-events: none; }
+</style>

@@ -1,192 +1,301 @@
 /**
- * Single source of truth for practice facts.
- *
- * Values marked CONFIRM came from public directory listings, not from the
- * practice. Check each one with the owner before launch (see README).
+ * Single source of truth for practice facts, navigation, services and team.
+ * Everything here is taken from the live baltimoretherapycenter.com pages
+ * (captured December 2026) so the rebuild stays true to the original.
  */
+import type { ImageMetadata } from 'astro';
+import serviceText from './service-text.json';
+
+const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/site/*', { eager: true });
+/** Original site image by file name (src/assets/site). Throws at build time if missing. */
+export function img(file: string): ImageMetadata {
+  const m = images[`/src/assets/site/${file}`];
+  if (!m) throw new Error(`Missing image: ${file}`);
+  return m.default;
+}
 
 export const practice = {
   name: 'Baltimore Therapy Center',
-  shortName: 'BTC',
-  tagline: 'Better relationships. Better you.',
+  tagline: 'Counseling for individuals, couples & families',
   url: 'https://baltimoretherapycenter.com',
-  // CONFIRM: phone, address and hours (directory listings disagree on Baltimore vs Pikesville wording).
-  phone: { display: '(443) 598-2821', href: 'tel:+14435982821' },
+  phone: { display: '(443) 598-2821', href: 'tel:+14435982821', schema: '+1-443-598-2821' },
+  email: 'info@baltimoretherapycenter.com',
   address: {
-    street: '103 Old Court Road, Suite A',
+    line1: '103 Old Court Rd # A',
+    line2: 'Pikesville, MD 21208',
+    street: '103 Old Court Rd, Suite A',
     locality: 'Pikesville',
-    mailingLocality: 'Baltimore',
     region: 'MD',
     postalCode: '21208',
     country: 'US',
   },
-  hours: { opens: '09:00', closes: '21:00', label: '9 AM – 9 PM, seven days a week' },
-  mapUrl:
-    'https://www.google.com/maps/search/?api=1&query=103+Old+Court+Road+Suite+A+Baltimore+MD+21208',
-  // CONFIRM with each clinician's licences / compact privileges.
-  onlineServiceArea: 'clients located in Maryland',
-  responseTime: 'within one business day',
-} as const;
-
-/** Rates. CONFIRM: $120 is from a directory listing and may be out of date. */
-export const rates = {
-  currency: 'USD',
-  sessions: [
-    { label: 'Individual session', price: 120, note: 'Online or in person' },
-    { label: 'Couples or family session', price: 120, note: 'Online or in person' },
-    { label: 'Free consultation call', price: 0, note: 'A short call to find the right fit' },
+  hours: { opens: '09:00', closes: '21:00', label: 'Open 9 AM - 9 PM Sun-Sat' },
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Baltimore+Therapy+Center+103+Old+Court+Rd+Pikesville+MD+21208',
+  social: [
+    { label: 'Facebook', href: 'https://www.facebook.com/BaltimoreTherapyCenter', icon: 'facebook.png' },
+    { label: 'X', href: 'https://x.com/ThingsCanBeDiff', icon: 'x.png' },
+    { label: 'Instagram', href: 'https://www.instagram.com/baltimoretherapy/', icon: 'instagram.png' },
+    { label: 'YouTube', href: 'https://www.youtube.com/@Baltimoretherapycenter', icon: 'youtube.png' },
   ],
-  slidingScale: true, // CONFIRM availability and how clients ask for it.
-  inNetwork: false,
+  /** HIPAA-capable form the practice already uses (Jotform). */
+  contactForm: 'https://form.jotform.com/220646023038043',
 } as const;
 
 /**
- * Trust ribbon. Only facts the practice can stand behind.
- * A star rating is shown only when `rating` is filled in with its source.
+ * Pages rebuilt in this project. Links to any other path go to the live site
+ * until that page is migrated, so navigation never dead-ends.
  */
-export const trust = {
-  rating: null as null | { value: number; count: number; source: string; href: string },
-  badges: [
-    { icon: 'calendar', label: 'Same or next-day appointments' },
-    { icon: 'clock', label: 'Evenings & weekends' },
-    { icon: 'video', label: 'In person or online' },
-    { icon: 'chat', label: 'Free consultation, no obligation' },
-  ],
-} as const;
+const built = new Set([
+  '/', '/couples-counseling-baltimore', '/staff', '/rates-payments', '/contact', '/faq', '/good-faith-estimate',
+]);
+const live = 'https://www.baltimoretherapycenter.com';
+export const href = (path: string) => (built.has(path) || path.startsWith('/#') ? path : `${live}${path}`);
+export const isBuilt = (path: string) => built.has(path);
 
-/**
- * "As seen on" mentions. Rendered only when verified: true AND href points at
- * the coverage (FTC substantiation; see plan, compliance section).
- */
-export const mentions: { name: string; href: string; verified: boolean }[] = [
-  { name: 'Fox45', href: '', verified: false },
-  { name: "Reader's Digest", href: '', verified: false },
-  { name: 'Psychology Today', href: '', verified: false },
-  { name: 'WikiHow', href: '', verified: false },
-  { name: 'Spotify', href: '', verified: false },
+/** Trust ribbon: same five badges and icons as the original. */
+export const trustBadges = (who = 'clients') => [
+  { icon: 'people.avif', label: `Thousands of ${who} helped`, w: 26 },
+  { icon: 'stars.avif', label: '5 Stars on Google!', w: 40 },
+  { icon: 'calendar.avif', label: 'Same Day & Next Day Appointments Available', w: 20 },
+  { icon: 'clock.avif', label: 'Weekend & Evening Options', w: 22 },
+  { icon: 'computer.avif', label: 'Online & In-Person Appointments', w: 24 },
 ];
 
-export type HubSlug = 'individuals' | 'couples' | 'families' | 'groups' | 'professionals';
-
-export interface Hub {
-  slug: HubSlug;
-  label: string; // menu label
-  cardTitle: string; // "What brings you here?" card
-  title: string; // H1
-  lede: string;
-  intro: string;
-  icon: string;
-  primary: boolean; // shown as a large card on home
-}
-
-export const hubs: Hub[] = [
-  {
-    slug: 'individuals',
-    label: 'Individuals',
-    cardTitle: 'Me',
-    title: 'Therapy for individuals in Baltimore',
-    lede: 'Anxiety, low mood, anger, life changes, or just feeling stuck.',
-    intro:
-      "Maybe you've been white-knuckling it for a while. Maybe something big just happened. Either way, you don't have to figure it out alone, and you won't just sit there talking in circles.",
-    icon: 'person',
-    primary: true,
-  },
-  {
-    slug: 'couples',
-    label: 'Couples',
-    cardTitle: 'Us as a couple',
-    title: 'Couples therapy in Baltimore',
-    lede: 'Fewer fights, more connection, and a plan you both believe in.',
-    intro:
-      "If you feel more like roommates than partners, or every conversation turns into the same argument, you're in the right place. We help couples at every stage, from premarital to rebuilding after infidelity.",
-    icon: 'heart',
-    primary: true,
-  },
-  {
-    slug: 'families',
-    label: 'Families',
-    cardTitle: 'My family',
-    title: 'Family therapy and parent coaching in Baltimore',
-    lede: 'Calmer homes, clearer roles, and parents who feel back in charge.',
-    intro:
-      'Families get stuck in patterns nobody chose. We work with parents, siblings, in-laws and the whole household to change the pattern, not just the symptoms.',
-    icon: 'home',
-    primary: true,
-  },
-  {
-    slug: 'groups',
-    label: 'Groups',
-    cardTitle: 'Therapy groups',
-    title: 'Therapy groups',
-    lede: 'Small, guided groups for people working on the same thing.',
-    intro:
-      "Sometimes the most helpful thing is hearing \"me too\" from someone who gets it. Our groups are small, structured and led by licensed clinicians.",
-    icon: 'users',
-    primary: false,
-  },
-  {
-    slug: 'professionals',
-    label: 'Professionals',
-    cardTitle: 'For professionals',
-    title: 'For professionals and organisations',
-    lede: 'Supervision, consultation, workplace mediation and therapy for therapists.',
-    intro:
-      'Clinicians, managers and teams come to us for supervision, consultation and conflict resolution. And yes, therapists need therapists too.',
-    icon: 'briefcase',
-    primary: false,
-  },
-];
-
-export const hubBySlug = (slug: string) => hubs.find((h) => h.slug === slug);
-
-export const mainNav = [
-  { label: 'Team', href: '/team' },
-  { label: 'Rates', href: '/rates' },
-  { label: 'Blog', href: '/blog' }, // existing Wix blog; migrates in phase 4
+/** "As Seen On" logos, in the original order. Verify each mention before launch. */
+export const mentions = [
+  ['wp.avif', 'The Washington Post'], ['2-fox45.avif', 'FOX45 News'], ['3-nih.avif', 'National Institutes of Health'],
+  ['5-reader-s-digest.avif', "Reader's Digest"], ['14-wikihow.avif', 'wikiHow'], ['6-spotify.avif', 'Spotify'],
+  ['4-psychology-today.avif', 'Psychology Today'], ['7-baltimore-insider.avif', 'Baltimore Insider'],
+  ['8-yahoo-life.avif', 'Yahoo Life'], ['9-psychotherapy-net.avif', 'Psychotherapy.net'], ['10-marriage.avif', 'Marriage.com'],
+  ['11-baltimore-style.avif', 'Baltimore Style'], ['13-choosingtherapy.avif', 'Choosing Therapy'],
+  ['12-authority-magazine.avif', 'Authority Magazine'],
 ] as const;
 
-export const steps = [
-  {
-    icon: 'chat',
-    title: 'Reach out',
-    text: 'Send a short form or call. No health details needed yet.',
-  },
-  {
-    icon: 'calendar',
-    title: 'Free consultation',
-    text: "A quick call to hear what's going on and match you with the right therapist.",
-  },
-  {
-    icon: 'sparkle',
-    title: 'Start feeling better',
-    text: 'Book your first session online or in Pikesville, often the same or next day.',
-  },
-] as const;
+export interface Service { title: string; menu: string; slug: string; image: string; text: string }
+const s = (title: keyof typeof serviceText, menu: string, slug: string, image: string): Service => ({
+  title, menu, slug: `/${slug}`, image, text: serviceText[title],
+});
 
-export interface Faq {
-  q: string;
-  a: string;
+/** "What We Do" menu and the home page "Our Services" tabs share this list. */
+export const serviceGroups: { id: string; label: string; services: Service[] }[] = [
+  { id: 'individuals', label: 'For Individuals', services: [
+    s('Individual Therapy', 'Individual Therapy', 'individual-therapy-baltimore', 'img.jpg'),
+    s('Therapy for Anxiety', 'Anxiety', 'anxiety-therapy-baltimore', 'therapy-for-anxiety-jpg.jpg'),
+    s('Therapy for Depression', 'Depression', 'depression-therapy-baltimore', 'therapy-for-depression-jpg.jpg'),
+    s('Life Coaching', 'Life Coaching', 'life-coach-baltimore', 'life-coaching-jpg.jpg'),
+    s('Anger Management', 'Anger Management', 'anger-management-baltimore', 'anger-management-jpg.jpg'),
+    s('Adoption Counseling', 'Adoption', 'adoption-counseling-baltimore', 'adoption-counseling-jpg.jpg'),
+    s('Addiction Counseling', 'Addiction', 'addiction-counseling-baltimore', 'addiction-counseling-jpg.jpg'),
+    s('Dating Coaching', 'Dating Coaching', 'dating-coaching-baltimore', 'dating-coaching-jpg.jpg'),
+    s('Emotional Support Animal (ESA) Letters', 'ESA Letters', 'emotional-support-animal-letters-baltimore', 'emotional-support-animal-esa-letters-jpg.jpg'),
+    s('Psychological Evaluations for Bariatric Surgery', 'Bariatric Evaluations', 'psychological-evaluations-bariatric-surgery-baltimore', 'psychological-evaluations-for-bariatric-.jpg'),
+  ] },
+  { id: 'couples', label: 'For Couples', services: [
+    s('Marriage & Couples Counseling', 'Marriage & Couples Counseling', 'couples-counseling-baltimore', 'marriage-couples-counseling-jpg.jpg'),
+    s('Infidelity Counseling', 'Infidelity', 'infidelity-counseling-baltimore', 'infidelity-counseling-jpg.jpg'),
+    s('Premarital Counseling', 'Premarital', 'premarital-counseling-baltimore', 'premarital-counseling-jpg.jpg'),
+    s('Co-Parenting Therapy', 'Co-Parenting Therapy', 'coparenting-counseling-baltimore', 'co-parenting-therapy-jpg.jpg'),
+    s('Long-Distance Relationships', 'Long-Distance', 'long-distance-relationships', 'long-distance-relationships-jpg.jpg'),
+  ] },
+  { id: 'families', label: 'For Families', services: [
+    s('Family Therapy', 'Family Therapy', 'family-therapy-baltimore', 'family-therapy-jpg.jpg'),
+    s('Sibling Therapy', 'Sibling Therapy', 'sibling-therapy-baltimore', 'sibling-therapy-jpg.jpg'),
+    s('Parent Coaching', 'Parent Coaching', 'parent-coaching-baltimore', 'parent-coaching-jpg.jpg'),
+    s('Help With the In-Laws', 'Help With the In-Laws', 'parents-in-laws-baltimore', 'help-with-the-in-laws-jpg.jpg'),
+    s('Parenting Classes', 'Parenting Classes', 'parenting-classes-baltimore', 'parenting-classes-jpg.jpg'),
+  ] },
+  { id: 'groups', label: 'For Groups', services: [
+    s('Friendship Therapy', 'Friendship Therapy', 'friendship-therapy-baltimore', 'friendship-therapy-jpg.jpg'),
+    s('Keep the Change Post-AIP Group', 'Keep the Change Post-AIP Group', 'keep-the-change-post-aip-group', 'keep-the-change-post-aip-group-jpg.jpg'),
+    s('Practical Home Management', 'Practical Home Management', 'home-management-baltimore', 'practical-home-management-jpg.jpg'),
+    s('Workplace Mediation', 'Workplace Mediation', 'workplace-mediation-baltimore', 'workplace-mediation-jpg.jpg'),
+  ] },
+  { id: 'professionals', label: 'For Professionals', services: [
+    s('Supervision & Consultation', 'Supervision & Consultation', 'supervision-and-consultation', 'supervision-consultation-jpg.jpg'),
+    s('Webinars', 'Webinars', 'webinars', 'webinars-jpg.jpg'),
+    s('Therapy for Therapists', 'Therapy for Therapists', 'therapy-for-therapists', 'therapy-for-therapists-jpg.jpg'),
+  ] },
+];
+
+export const aboutMenu = [
+  { label: 'Our Team', path: '/staff' },
+  { label: 'Testimonials', path: '/testimonials' },
+  { label: 'Rates & Payments', path: '/rates-payments' },
+  { label: 'FAQ', path: '/faq' },
+  { label: 'Policies & Forms', path: '/policies-forms' },
+  { label: 'Our Office', path: '/our-office' },
+  { label: 'Directions', path: '/directions' },
+];
+
+export const quickLinks = [
+  { label: 'Home', path: '/' },
+  { label: 'FAQs', path: '/faq' },
+  { label: 'Rates & Payments', path: '/rates-payments' },
+  { label: 'Our Team', path: '/staff' },
+  { label: 'Blog', path: '/blog' },
+  { label: 'Intake Form', path: '/intake' },
+  { label: 'Contact Us', path: '/contact' },
+];
+
+export interface Clinician {
+  first: string;
+  name: string;
+  credentials: string;
+  photo: string;
+  license?: string;
+  online: boolean;
+  inPerson: boolean;
+  times: string;
+  rate: number;
+  bio: string[];
+  note?: string;
+  helpWith: { label: string; path?: string }[];
 }
 
-export const generalFaq: Faq[] = [
+/** Our Team, in the original order. Rates from /rates-payments. */
+export const team: Clinician[] = [
   {
-    q: 'Do you take insurance?',
-    a: "We're private pay and not in network with any insurance plan. Many plans reimburse part of the cost as an out-of-network benefit; we give you a monthly superbill to submit, and we're happy to explain how.",
+    first: 'Raffi', name: 'Raffi Bilek', credentials: 'LCSW-C', photo: 'raffi-bilek-lcsw-c.png', license: '19554',
+    online: true, inPerson: true, times: 'Mornings, Afternoons', rate: 200,
+    bio: [
+      'Raffi is the Relationship Fixer you need if your relationship is in need of support, or even if it’s on the brink of collapse. He has saved couples from major crises like imminent divorce and infidelity, and has boosted couples with frustrating communication problems or exasperating repeated arguments.',
+      'He’s been called Baltimore’s marriage whisperer and the Baltimore infidelity therapist.',
+      'If you are looking to repair a broken relationship or revitalize a pretty good one, you need to talk to Raffi.',
+      'Raffi is Canadian by birth and comedic by choice. He’s been a counselor for over a decade, but also has a computer science degree from Brown University. Raffi speaks English, Hebrew, French and Spanish. He enjoys playing Scrabble and Bananagrams and telling good (and bad) jokes. He loves his wife, but wishes she got more of his jokes.',
+    ],
+    helpWith: [
+      { label: 'Couples counseling for dating, engaged, or married partners', path: '/couples-counseling-baltimore' },
+      { label: 'Infidelity', path: '/infidelity-counseling-baltimore' },
+      { label: 'Family conflict', path: '/family-therapy-baltimore' },
+      { label: 'Workplace & social relationships' },
+      { label: 'Personal growth' },
+    ],
   },
   {
-    q: 'How much does therapy cost?',
-    a: 'Sessions are $120 and the first consultation call is free. See our rates page for details, including reduced-fee options. You also have the right to a Good Faith Estimate of your expected costs.',
+    first: 'Caitlin', name: 'Caitlin Chana Hill', credentials: 'M.S.', photo: 'caitlin-hill.jpg',
+    online: true, inPerson: true, times: 'Mornings, Afternoons', rate: 200,
+    bio: [
+      'Caitlin will help you get your head on straight.',
+      'Are you dating the right guy? Are you managing your kids right? Are you being the person you want to be? She’ll help you get some answers. Trying to get your anger under control? She’s got a plan.',
+      'People find Caitlin to be compassionate, caring, and super helpful in sorting things out in their head and in their life. If you’re looking to see changes in your life, Caitlin will coach you in the right direction and hold your hand along the way.',
+      'Caitlin knows abandonment issues – she was abandoned in a hotel in South Korea at the age of 1 and sent to an orphanage. She was adopted by an American family who raised her to be honest, compassionate, and independent. She spent many years studying abroad, after which she returned to the states to settle down with a husband and 4 kids. She really likes chocolate cake, but possibly not as much as she likes tea.',
+    ],
+    note: 'Note: Caitlin does not provide psychotherapy. She offers personal and relationship coaching with a sensitive and effective approach.',
+    helpWith: [
+      { label: 'Parents & adult children' },
+      { label: 'Relationship doubts/challenges' },
+      { label: 'Difficult partner who won’t come to counseling' },
+      { label: 'Adoption issues', path: '/adoption-counseling-baltimore' },
+      { label: 'Anger management', path: '/anger-management-baltimore' },
+    ],
   },
   {
-    q: 'Can I do therapy online?',
-    a: `Yes. Online sessions are available to ${practice.onlineServiceArea}, because our clinicians are licensed there. In-person sessions are at our Pikesville office.`,
+    first: 'Corinne', name: 'Corinne Huntington', credentials: 'LCPC', photo: 'corinne-2026-png.png', license: 'LC9425',
+    online: true, inPerson: false, times: 'Mornings, Afternoons, Evenings', rate: 160,
+    bio: [
+      'Corinne knows families.',
+      'Building connections is what she does. Whether it’s trouble in a marriage, challenges in parenting (and who doesn’t have those?), or wider family issues, Corinne’s 20 years in the field has given her the skills and experience needed to help families thrive, and to repair relationships within and between families.',
+      'Corinne will help you get the fights out of the way, get the kids under control, and get the connection back.',
+      'Corinne is also a hiking enthusiast and a big fan of animals. All animals!',
+    ],
+    helpWith: [
+      { label: 'Marriage & relationships', path: '/couples-counseling-baltimore' },
+      { label: 'Parenting', path: '/parent-coaching-baltimore' },
+      { label: 'Family issues', path: '/family-therapy-baltimore' },
+      { label: 'Co-parenting & divorce', path: '/coparenting-counseling-baltimore' },
+      { label: 'Learning & behavioral disorders' },
+      { label: 'Anxiety & depression' },
+    ],
   },
   {
-    q: 'What happens in the first session?',
-    a: "You talk, we listen, and together you leave with a clear sense of the goal and the plan. No couch required, and you're never locked into anything.",
+    first: 'Sheryl', name: 'Sheryl Lopin', credentials: 'LCSW-C', photo: '320x400-png.png', license: '32375',
+    online: true, inPerson: true, times: 'Mornings, Afternoons', rate: 160,
+    bio: [
+      'For folks who are feeling a little weighed down by life – Sheryl is here to pick you up.',
+      'You have potential. You have strengths. Sheryl knows how to spot them and use them to help you live the life you really want - even if your life has taken you to some pretty low places.',
+      'She’ll draw on various therapeutic approaches to make sure you’re not getting one-size-fits-all treatment, as well as other relevant fields – from fiction writings on dysfunctional relationships to media analyzing the role of quantum physics in affecting positivity vs. negativity in our daily lives.',
+      'Sheryl has worked in schools with adolescents and their mental health concerns, in community mental health centers, and in the trenches with people struggling with substance abuse. So there’s not a lot that fazes her.',
+      'Sheryl’s broad approach extends to her taste in music as well – she counts among her favorite artists Andrea Bocelli, U2 and Pink!',
+    ],
+    helpWith: [
+      { label: 'Substance abuse', path: '/addiction-counseling-baltimore' },
+      { label: 'Life in recovery' },
+      { label: 'Relationship issues' },
+      { label: 'Depression', path: '/depression-therapy-baltimore' },
+      { label: 'Anxiety', path: '/anxiety-therapy-baltimore' },
+    ],
   },
   {
-    q: 'How soon can I be seen?',
-    a: 'Often the same or next day, including evenings and weekends.',
+    first: 'Jazmone', name: 'Jazmone Wilkerson', credentials: 'LCPC', photo: 'jazmone-png.png',
+    online: true, inPerson: true, times: 'Evenings, Weekends', rate: 160,
+    bio: [
+      'Jazmone sees the big picture.',
+      'With nearly a decade of counseling experience grounded in an equity-centered approach, Jazmone is passionate about helping individuals, couples, children, and families navigate life’s challenges with compassion, authenticity, and practical support. She provides a supportive environment where clients feel heard, empowered, and equipped to make meaningful change.',
+      'Jazmone also brings more than 20 years of experience working directly with youth with disabilities, giving her a deep understanding of the diverse needs of children, adolescents, and their families. Beyond her clinical work, Jazmone serves as a Senior Lecturer, preparing the next generation of Clinical Mental Health Counselors with the knowledge, skills, and ethical foundation needed to make a lasting impact in their communities.',
+      'As the proud parent of two young children, ages 3 and 5, Jazmone understands firsthand that sometimes life is simply “lifing” and we all need a safe space sometimes to just be. She knows firsthand that balancing relationships, friendships, parenting, careers, and personal well-being isn’t always easy, and she believes everyone deserves a compassionate space where they can find support, healing, and hope.',
+    ],
+    helpWith: [
+      { label: 'Couples counseling', path: '/couples-counseling-baltimore' },
+      { label: 'Family therapy', path: '/family-therapy-baltimore' },
+      { label: 'Children/adolescent issues' },
+      { label: 'Substance abuse', path: '/addiction-counseling-baltimore' },
+      { label: 'Neurodivergence (Autism/ASD, ADD/ADHD)' },
+    ],
+  },
+  {
+    first: 'Abbie', name: 'Abbie Taylor', credentials: 'LCSW-C', photo: 'abbie-2026-png.png', license: '15541',
+    online: true, inPerson: false, times: 'Afternoons, Evenings, Weekends', rate: 140,
+    bio: [
+      'Abbie handles tough situations.',
+      'Trauma? Cutting? Out-of-control kids? No problem. Drug problem? Mood disorder? Family/relationship problems? She can help.',
+      'Abbie has over 15 years of counseling and mental health experience in a variety of settings. She works with children, adolescents and adults providing individual, couples and family therapy. Abbie is always amazed by the strength of the human spirit, and loves seeing clients succeed in accomplishing their goals. She empowers clients and helps them to grow, heal and recover from difficult experiences.',
+      'In her spare time, you can find Abbie doing yoga. She loves fitness almost as much as she loves dessert.',
+    ],
+    helpWith: [
+      { label: 'Relationship/family problems' },
+      { label: 'Mood disorders' },
+      { label: 'Trauma' },
+      { label: 'Conduct & Oppositional Defiant Disorders' },
+      { label: 'Parenting', path: '/parent-coaching-baltimore' },
+      { label: 'Self-esteem & body image issues' },
+    ],
+  },
+  {
+    first: 'Lucia', name: 'Lucia Campos', credentials: 'LCSW-C', photo: 'lucia-campos-lcsw-c.png', license: '22376',
+    online: true, inPerson: false, times: 'Mornings, Afternoons', rate: 140,
+    bio: [
+      'Need help figuring yourself out? Lucia can help.',
+      'If you’re stuck in a rut, or stuck in a cycle, or just plain stuck, Lucia will help you navigate what’s going on inside your head so that you can become the person you know you were meant to be.',
+      'You don’t have to struggle with emotional suffering, with confusion, with discomfort in your own skin. Lucia can guide you through those challenges and out to emotional health, comfort, and clarity.',
+      'Lucia is passionate about social justice, enthusiastic about tennis, basketball, and the beach, and finds anything by the water relaxing.',
+    ],
+    helpWith: [
+      { label: 'Anxiety', path: '/anxiety-therapy-baltimore' },
+      { label: 'Depression', path: '/depression-therapy-baltimore' },
+      { label: 'Social & professional relationships' },
+      { label: 'Assertiveness' },
+      { label: 'Identity' },
+    ],
+  },
+  {
+    first: 'Mia', name: 'Mia Rhodes', credentials: 'CAC-AD', photo: 'mia-rhodes.png', license: 'AC0389',
+    online: true, inPerson: true, times: 'Evenings', rate: 140,
+    bio: [
+      'Mia is passionate about helping people out of tough situations.',
+      'She’s worked with adolescents and adults struggling with substance abuse. She’s worked with homicide survivors and with the chronically mentally ill. She’s worked in homeless shelters and residential care settings.',
+      'In short, she’s no stranger to challenging problems.',
+      'Mia also serves families in various capacities, including providing healthy relationship workshops and counseling, employment skills training, church ministry, and more.',
+      'She loves spending quality time with her husband, hosting family gatherings, traveling, walking and enjoying being a grandmother.',
+    ],
+    helpWith: [
+      { label: 'Relationship skills' },
+      { label: 'Family issues', path: '/family-therapy-baltimore' },
+      { label: 'Anger management', path: '/anger-management-baltimore' },
+      { label: 'Substance use', path: '/addiction-counseling-baltimore' },
+      { label: 'Life skills' },
+    ],
   },
 ];
+
+/** Rates page lists providers in this order. */
+export const rateOrder = ['Raffi', 'Caitlin', 'Corinne', 'Jazmone', 'Sheryl', 'Abbie', 'Lucia', 'Mia'];

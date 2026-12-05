@@ -1,0 +1,86 @@
+---
+import Base from '@/layouts/Base.astro';
+import Banner from '@/components/Banner.astro';
+import TrustRibbon from '@/components/TrustRibbon.astro';
+import Faq from '@/components/Faq.astro';
+import { Image } from 'astro:assets';
+import { img } from '@/data/site';
+import faqs from '@/data/faqs.json';
+
+const strip = (h: string) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const groups = [
+  { id: 'general', label: 'Home FAQs', items: faqs.general },
+  { id: 'couples', label: 'Couples Counseling', items: faqs.couples },
+];
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: groups.flatMap((g) => g.items).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: strip(f.a) } })),
+};
+---
+<Base
+  title="FAQs | Baltimore Therapy Center"
+  description="Answers to common questions about therapy at the Baltimore Therapy Center: insurance, online sessions, quick appointments, first sessions and couples counseling."
+  schema={[faqSchema]}
+>
+  <Banner title="FAQs" image={img('evangeline-lehr-1-jpg.jpg')} />
+  <TrustRibbon />
+
+  <section class="section">
+    <div class="wrap-narrow">
+      <div class="head">
+        <h2>Frequently asked questions</h2>
+        <label class="search">
+          <span class="visually-hidden">Search the questions</span>
+          <input type="search" placeholder="Looking for something?" autocomplete="off" />
+        </label>
+      </div>
+      <p class="no-results" role="status" aria-live="polite"></p>
+      {groups.map((g) => (
+        <section class="group" aria-labelledby={`g-${g.id}`}>
+          <h3 id={`g-${g.id}`} class="group-title">{g.label}</h3>
+          <Faq items={g.items} name={`faq-${g.id}`} />
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <section class="cta">
+    <Image src={img('four-blurry-silhouettes-of-people-agains.jpg')} alt="" widths={[640, 1280, 2000]} sizes="100vw" class="bg" />
+    <div class="wrap center">
+      <p class="title">Schedule a <strong>Free Consultation</strong> Today!</p>
+      <a class="btn" href="/contact">Contact Us</a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Client-side filter, like the original's "Looking for something?" box.
+  const input = document.querySelector<HTMLInputElement>('.search input');
+  const status = document.querySelector<HTMLElement>('.no-results');
+  input?.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    document.querySelectorAll<HTMLDetailsElement>('.group details').forEach((d) => {
+      const hit = !q || d.textContent!.toLowerCase().includes(q);
+      d.hidden = !hit;
+      if (hit) shown++;
+    });
+    document.querySelectorAll<HTMLElement>('.group').forEach((g) => {
+      g.hidden = ![...g.querySelectorAll('details')].some((d) => !d.hidden);
+    });
+    if (status) status.textContent = q ? (shown ? `${shown} matching question${shown === 1 ? '' : 's'}` : 'No questions match. Try another word, or contact us.') : '';
+  });
+</script>
+
+<style>
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s2); }
+  .head h2 { font-size: var(--step-3); }
+  .search input { inline-size: min(100%, 17rem); padding: 0.5rem 0.25rem; border: 0; border-block-end: 1px solid #333; background: none; }
+  .no-results { min-block-size: 1.5em; margin-block: var(--s1); color: var(--muted); }
+  .group + .group { margin-block-start: var(--s4); }
+  .group-title { color: #0e7c7b; font-size: 1.25rem; margin-block-end: var(--s1); }
+  .cta { position: relative; isolation: isolate; padding-block: var(--s5); background: var(--cyan); }
+  .cta .bg { position: absolute; inset: 0; z-index: -2; inline-size: 100%; block-size: 100%; object-fit: cover; opacity: 0.3; mix-blend-mode: multiply; }
+  .cta::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(64 201 255 / 0.6); }
+  .title { color: var(--navy); font-size: var(--step-3); margin-block-end: var(--s1); }
+</style>

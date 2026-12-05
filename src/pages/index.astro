@@ -1,121 +1,194 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '@/layouts/Base.astro';
 import TrustRibbon from '@/components/TrustRibbon.astro';
-import AudienceCards from '@/components/AudienceCards.astro';
-import Steps from '@/components/Steps.astro';
-import TherapistCard from '@/components/TherapistCard.astro';
-import Faq from '@/components/Faq.astro';
-import CtaBand from '@/components/CtaBand.astro';
-import PhotoSlot from '@/components/PhotoSlot.astro';
+import Swoosh from '@/components/Swoosh.astro';
+import CtaStrip from '@/components/CtaStrip.astro';
 import Icon from '@/components/Icon.astro';
-import { getCollection } from 'astro:content';
-import { generalFaq, mentions, practice } from '@/data/site';
+import { href, img, mentions, practice, serviceGroups } from '@/data/site';
 
-const team = (await getCollection('therapists')).sort((a, b) => a.data.order - b.data.order).slice(0, 4);
-const verifiedMentions = mentions.filter((m) => m.verified && m.href);
+/** Set to the YouTube ID of the 2-minute explainer to embed it (click-to-play). */
+const videoId = '';
+const youtube = practice.social.find((s) => s.label === 'YouTube')!.href;
 
-const faqSchema = {
-  '@type': 'FAQPage',
-  mainEntity: generalFaq.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-};
+const steps = [
+  { icon: 'contact-the-baltimore-therapy-center.png', text: 'Click the button below to send us a message.' },
+  { icon: 'get-set-up-with-a-therapist-at-the-balti.png', text: 'Get set up with the right therapist at the right time - in person or online.' },
+  { icon: 'experience-better-relationships-and-a-be.png', text: 'Experience better relationships - and a better you.' },
+];
 ---
 <Base
-  title="Therapy in Baltimore for Individuals, Couples & Families | Baltimore Therapy Center"
-  description="Therapy in Pikesville and online across Maryland. Same or next-day appointments, evenings and weekends. Book a free consultation."
-  schema={[faqSchema]}
+  title="Baltimore Therapy Center | Therapy for Individuals, Couples & Families"
+  description="Top-rated therapy in Baltimore for individuals, couples, and families. Same day & next day appointments, weekend & evening options, online & in person. Free consultation."
 >
+  <!-- 1. Hero -->
   <section class="hero">
-    <div class="wrap split">
-      <div class="copy stack" style="--space: var(--s2)">
-        <p class="eyebrow">Therapy in Baltimore &amp; online across Maryland</p>
-        <h1>Better relationships.<br /><span>Better you.</span></h1>
-        <p class="lede">
-          Talk to a therapist who gets it, often within a day. For individuals, couples and families,
-          in our Pikesville office or from your couch.
-        </p>
-        <div class="actions">
-          <a class="btn" href="/contact">Book your free consultation</a>
-          <p class="or">or call <a href={practice.phone.href}>{practice.phone.display}</a></p>
-        </div>
-        <p class="hand note" aria-hidden="true">No pressure. Just a conversation.</p>
-      </div>
-      <PhotoSlot label="Photo: a therapist in the Pikesville session room (from the team shoot)" />
-    </div>
-  </section>
-
-  <TrustRibbon />
-
-  <AudienceCards />
-
-  <div class="band-sky">
-    <Steps />
-  </div>
-
-  <section class="section" aria-labelledby="team-title">
+    <Image src={img('hero-avif-avif.avif')} alt="" widths={[640, 1280, 1920, 2400]} sizes="100vw" class="bg" loading="eager" fetchpriority="high" />
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Real people, not a call centre</p>
-        <h2 id="team-title">Meet a few of our therapists</h2>
-        <p>Every clinician is licensed in Maryland, offers evenings or weekends, and has a sense of humour (it helps).</p>
-      </div>
-      <div class="grid" style="--min: 15rem">
-        {team.map((t) => <TherapistCard therapist={t} />)}
-      </div>
-      <p class="mt-3"><a class="btn secondary" href="/team">See the whole team <Icon name="arrow" size={18} /></a></p>
+      <h1>Better relationships.<br /><span>Better you.</span></h1>
+      <p>At the Baltimore Therapy Center you'll get a clear path to the life, the relationships, and the <em>you</em> that you truly want.</p>
+      <a class="btn" href="/contact">Connect with a specialist</a>
     </div>
   </section>
 
-  {verifiedMentions.length > 0 && (
-    <section class="section band-peach" aria-labelledby="proof-title">
-      <div class="wrap center">
-        <h2 id="proof-title" class="eyebrow">As seen on</h2>
-        <ul role="list" class="mentions">
-          {verifiedMentions.map((m) => <li><a href={m.href} rel="noopener">{m.name}</a></li>)}
-        </ul>
-      </div>
-    </section>
-  )}
+  <!-- 2. Trust ribbon -->
+  <TrustRibbon heading="Top-rated therapy in Baltimore for individuals, couples, and families." />
 
-  <section class="section band-sky" aria-labelledby="video-title">
-    <div class="wrap split reverse">
-      <div class="stack" style="--space: var(--s2)">
-        <p class="eyebrow">Two minutes, no jargon</p>
-        <h2 id="video-title">What therapy with us is actually like</h2>
-        <p>
-          You're not just going to sit and talk. You'll get a clear plan, practical tools, and a therapist
-          who checks that it's working. Watch our short explainer to see how a first session goes.
-        </p>
-      </div>
-      <!-- Click-to-play poster: the YouTube iframe loads only after a click (plan: performance). -->
-      <div class="video" data-video-id="">
-        <button type="button" class="play">
-          <Icon name="play" size={56} />
-          <span>Watch the 2-minute explainer</span>
-        </button>
+  <!-- 3. Change Is Possible -->
+  <section class="section change" aria-labelledby="change-title">
+    <div class="wrap center flow">
+      <Swoosh id="change-title">Change Is Possible</Swoosh>
+      <p>If something in your life isn't going the way you'd hoped, we can help you make a change.</p>
+      <p>Are you suffering from <a href={href('/depression-therapy-baltimore')}>depression</a>, <a href={href('/anxiety-therapy-baltimore')}>anxiety</a>, or something you can’t even name? We’ll help. (Check out our options for <a href={href('/individual-therapy-baltimore')}>individual therapy</a> in Baltimore.)</p>
+      <p>Are you having problems in your marriage, your parenting, your family relationships, your social life?</p>
+      <p>We can show you how to turn things around. (Call us up for <a href={href('/family-therapy-baltimore')}>family therapy</a> or <a href="/couples-counseling-baltimore">couples counseling</a> in Baltimore.)</p>
+      <p>Join the thousands of clients who have experienced the change they were looking for at the Baltimore Therapy Center!</p>
+      <p class="btn-row"><a class="btn" href="/contact">Connect with a specialist</a></p>
+    </div>
+  </section>
+
+  <!-- 4. As Seen On (static grid instead of the original carousel) -->
+  <section class="seen" aria-labelledby="seen-title">
+    <div class="wrap-wide center">
+      <h2 id="seen-title" class="h-blue">As Seen On:</h2>
+      <ul role="list" class="logos">
+        {mentions.map(([file, name]) => {
+          const m = img(file);
+          return <li><Image src={m} alt={name} height={58} width={Math.round(58 * m.width / m.height)} /></li>;
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. Video -->
+  <section class="section band-peach" aria-labelledby="video-title">
+    <div class="wrap center">
+      <h2 id="video-title" class="video-title">
+        What will you get at the Baltimore Therapy Center?<br />
+        <span>Find out in less than two minutes.</span>
+        <Image src={img('blue-curved-arrow-pointing-down-color-2.png')} alt="" width={48} height={64} class="curl" />
+      </h2>
+      <div class="video" data-video-id={videoId}>
+        <Image src={img('rebuild-trust-png.png')} alt="" widths={[480, 900]} sizes="(min-width: 62rem) 56rem, 100vw" class="poster" />
+        {videoId
+          ? <button type="button" class="play"><Icon name="play" size={64} /><span>Play the 2-minute video</span></button>
+          : <a class="play" href={youtube} rel="noopener"><Icon name="play" size={64} /><span>Watch our videos on YouTube</span></a>}
       </div>
     </div>
   </section>
 
-  <Faq items={generalFaq} />
+  <!-- 6. Help Looks Like This -->
+  <section class="section band-sky" aria-labelledby="help-title">
+    <div class="wrap-narrow flow">
+      <Swoosh id="help-title">Help Looks Like This</Swoosh>
+      <p>We’ll address your concerns together in a nonjudgmental and compassionate way.</p>
+      <p>We'll give you the strength to take responsibility for the things you can change, and to point your life in the direction you really want it to go. You're not just going to sit and talk - you're going to see <em>results</em>.</p>
+      <p>Reaching out for therapy can be hard. We're going to make the process easier for you! We're here for you with in-person or online counseling. <a href="/contact">Connect with a specialist</a> today for a free consultation to get your life and your relationships on track!</p>
+      <p class="btn-row"><a class="btn" href="/contact">Connect with a specialist</a></p>
+    </div>
+  </section>
 
-  <CtaBand />
+  <!-- 7. What Therapy Offers -->
+  <section class="section" aria-labelledby="offers-title">
+    <div class="wrap split offers">
+      <Image src={img('rebuild-trust-png.png')} alt="A couple holding hands while talking on a sofa" widths={[480, 900]} sizes="(min-width: 52rem) 28rem, 100vw" />
+      <div class="flow">
+        <h2 id="offers-title">What Therapy Offers</h2>
+        <p>Therapy should give you practical tools, a fresh perspective, and the confidence to handle life's challenges long after each session ends. Together, we'll focus on meaningful change, helping you strengthen your relationships, break unhelpful patterns, and build a life that feels more aligned with the person you want to be.</p>
+        <p>Taking the first step isn't always easy, but finding the right support shouldn't add to the stress. Whether you prefer to meet in person or online, our licensed therapists in Baltimore make it easy to get started.</p>
+        <p><a href="/contact">Reach out</a> for a free consultation and discover how the right guidance can help you move forward with greater clarity, confidence, and hope.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Get Started -->
+  <section class="section get-started" aria-labelledby="start-title">
+    <div class="wrap center">
+      <Swoosh id="start-title">Get Started</Swoosh>
+      <ol role="list" class="steps">
+        {steps.map((s, i) => (
+          <li>
+            <Image src={img(s.icon)} alt="" width={64} height={64} />
+            <h3>Step {i + 1}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="btn-row"><a class="btn" href="/contact">Connect with a specialist</a></p>
+    </div>
+  </section>
+
+  <!-- 9. Our Services (ARIA tabs; without JS every group stays visible) -->
+  <section class="services" aria-labelledby="services-title">
+    <Image src={img('jin-qin-lmhumc4t1ts-unsplash-jpg.jpg')} alt="" widths={[640, 1280, 2000]} sizes="100vw" class="bg" />
+    <div class="wrap">
+      <h2 id="services-title" class="h-blue center">Our Services</h2>
+      <div class="tabs" role="tablist" aria-label="Services by audience" hidden>
+        {serviceGroups.map((g, i) => (
+          <button type="button" role="tab" id={`tab-${g.id}`} aria-controls={`panel-${g.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{g.label}</button>
+        ))}
+      </div>
+      {serviceGroups.map((g) => (
+        <div class="panel" id={`panel-${g.id}`} role="tabpanel" aria-labelledby={`tab-${g.id}`}>
+          <h3 class="panel-label">{g.label}</h3>
+          <ul role="list">
+            {g.services.map((s) => (
+              <li class="service">
+                <Image src={img(s.image)} alt="" widths={[320, 640]} sizes="(min-width: 48rem) 15rem, 100vw" />
+                <div>
+                  <h4><a href={href(s.slug)}>{s.title}</a></h4>
+                  <p>{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 10. CTA strip -->
+  <CtaStrip>Schedule a free consultation with an expert therapist in Baltimore, MD today!</CtaStrip>
 </Base>
 
 <script>
-  // Lightweight video facade: swap the poster for a privacy-enhanced embed on click.
-  document.querySelectorAll<HTMLElement>('.video').forEach((box) => {
+  // Tabs: arrow keys, Home/End; panels hidden only once JS runs.
+  const list = document.querySelector<HTMLElement>('[role="tablist"]');
+  if (list) {
+    const tabs = [...list.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')!)!);
+    list.hidden = false;
+    document.querySelector('.services')?.classList.add('js');
+    const select = (i: number, focus = false) => {
+      tabs.forEach((t, j) => {
+        const on = i === j;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        panels[j]!.hidden = !on;
+      });
+      if (focus) tabs[i]!.focus();
+    };
+    select(0);
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => {
+        const n = tabs.length;
+        const k = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+        if (k !== undefined) { e.preventDefault(); select(k, true); }
+      });
+    });
+  }
+
+  // Video facade: the YouTube iframe loads only after a click.
+  document.querySelectorAll<HTMLElement>('.video[data-video-id]').forEach((box) => {
     const id = box.dataset.videoId;
-    const btn = box.querySelector('button');
-    if (!btn) return;
-    if (!id) { btn.disabled = true; btn.title = 'Video ID to be added'; return; }
+    const btn = box.querySelector('button.play');
+    if (!id || !btn) return;
     btn.addEventListener('click', () => {
       const f = document.createElement('iframe');
       f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&cc_load_policy=1`;
-      f.title = 'Baltimore Therapy Center explainer video';
+      f.title = 'What will you get at the Baltimore Therapy Center?';
       f.allow = 'autoplay; encrypted-media; picture-in-picture';
       f.allowFullscreen = true;
       box.replaceChildren(f);
@@ -124,30 +197,59 @@ const faqSchema = {
 </script>
 
 <style>
-  .hero { padding-block: var(--s5) var(--s5); background: linear-gradient(180deg, #fff 0%, #fff 60%, var(--peach) 100%); }
-  .hero h1 { font-size: clamp(2.6rem, 1.9rem + 3vw, 4.25rem); line-height: 1.02; }
-  .hero h1 span { color: var(--blue); font-style: italic; }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); }
-  .or { color: var(--muted); }
-  .or a { font-weight: 650; white-space: nowrap; }
-  .note { rotate: -2deg; inline-size: fit-content; }
-  .hero :global(.slot) { max-inline-size: 28rem; justify-self: end; inline-size: 100%; }
-  @media (max-width: 56rem) { .hero :global(.slot) { display: none; } }
+  .hero { position: relative; isolation: isolate; color: #fff; padding-block: clamp(3rem, 2rem + 5vw, 5.5rem); }
+  .hero .bg, .services .bg { position: absolute; inset: 0; z-index: -2; inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .hero .bg { object-position: 70% 30%; }
+  /* Left-weighted scrim keeps the white text readable over the photo. */
+  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(10 25 50 / 0.72), rgb(10 25 50 / 0.45) 55%, rgb(10 25 50 / 0.1)); }
+  .hero h1 { color: #fff; font-size: clamp(2.3rem, 1.7rem + 2.8vw, 3.6rem); text-shadow: 0 2px 8px rgb(0 0 0 / 0.35); }
+  .hero h1 span { color: var(--cyan); }
+  .hero p { max-inline-size: 26em; font-size: var(--step-2); margin-block: var(--s3) var(--s2); }
 
-  .mentions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2) var(--s4); margin-block-start: var(--s2); font-weight: 700; font-size: var(--step-2); }
-  .mentions a { color: var(--navy); text-decoration: none; }
+  .seen { padding-block: var(--s2) var(--s4); }
+  .seen h2 { margin-block-end: var(--s2); }
+  .logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s2) var(--s3); }
+  .logos img { block-size: 58px; inline-size: auto; }
 
-  .video {
-    position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden;
-    background: radial-gradient(circle at 30% 30%, #2a6bc4, var(--navy));
-    box-shadow: var(--shadow);
-  }
-  .video :global(iframe) { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; border: 0; }
+  .video-title { color: var(--blue); font-size: var(--step-3); position: relative; display: inline-block; }
+  @media (max-width: 48rem) { .curl { display: none; } }
+  .curl { position: absolute; inset-inline-end: -3.2rem; inset-block-end: -2.5rem; }
+  .video { position: relative; margin: var(--s4) auto 0; max-inline-size: 56rem; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--navy); box-shadow: var(--shadow); }
+  .video :global(iframe), .poster { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; border: 0; object-fit: cover; }
   .play {
     position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--s1);
-    border: 0; background: none; color: #fff; font-weight: 650; font-size: var(--step-1); cursor: pointer;
+    border: 0; background: rgb(11 42 85 / 0.55); color: #fff; font-weight: 700; font-size: var(--step-2); cursor: pointer; text-decoration: none;
   }
-  .play:disabled { cursor: default; }
-  .play:not(:disabled):hover :global(svg) { scale: 1.06; }
-  .play :global(svg) { transition: scale 0.2s var(--ease); }
+  .play:hover { background: rgb(11 42 85 / 0.45); color: #fff; }
+
+  .offers { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr); }
+  .offers img { inline-size: 100%; }
+  .offers h2 { font-size: var(--step-3); }
+  @media (max-width: 52rem) { .offers { grid-template-columns: 1fr; } }
+
+  .get-started { padding-block-start: var(--s2); }
+  .steps { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); margin-block-start: var(--s2); }
+  .steps li { display: grid; justify-items: center; gap: 0.3rem; }
+  .steps img { inline-size: 84px; block-size: 84px; padding: 16px; border-radius: 50%; background: var(--cyan); }
+  .steps h3 { font-size: 1.05rem; text-transform: uppercase; margin-block-start: var(--s1); }
+
+  .services { position: relative; isolation: isolate; padding-block: var(--s4); }
+  .services::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(255 255 255 / 0.15); }
+  .services h2 { margin-block-end: var(--s2); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-block-end: var(--s1); }
+  .tabs[hidden] { display: none; }
+  [role='tab'] { flex: 1 1 9rem; padding: 0.55rem 1rem; border: 0; border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; font-size: 0.95rem; }
+  [role='tab'][aria-selected='true'] { background: #000; color: #fff; }
+  [role='tab']:hover:not([aria-selected='true']) { background: var(--sky); }
+  .panel { background: rgb(255 255 255 / 0.95); border-radius: 22px; padding: var(--s2); margin-block-end: var(--s2); }
+  .js .panel-label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .panel-label { color: var(--blue); margin-block-end: var(--s1); }
+  .panel ul { display: grid; gap: var(--s2); }
+  .service { display: grid; grid-template-columns: 15rem 1fr; gap: var(--s2); align-items: start; }
+  .service img { inline-size: 100%; aspect-ratio: 5 / 3; object-fit: cover; border-radius: 8px; }
+  .service h4 { font-size: 1.35rem; font-weight: 400; margin-block-end: 0.4rem; }
+  .service h4 a { color: var(--blue); text-decoration: none; }
+  .service h4 a:hover { text-decoration: underline; }
+  .service p { font-size: 0.95rem; }
+  @media (max-width: 40rem) { .service { grid-template-columns: 1fr; } }
 </style>

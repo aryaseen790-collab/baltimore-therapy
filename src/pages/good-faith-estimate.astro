@@ -1,10 +1,10 @@
 ---
 import Base from '@/layouts/Base.astro';
-import PageHero from '@/components/PageHero.astro';
+import Banner from '@/components/Banner.astro';
 import { practice } from '@/data/site';
 ---
 <Base title={`Good Faith Estimate Notice | ${practice.name}`} description="Your right to receive a Good Faith Estimate of the cost of therapy under the No Surprises Act.">
-  <PageHero title="Your right to a Good Faith Estimate" crumbs={[{ label: 'Rates', href: '/rates' }, { label: 'Good Faith Estimate' }]} />
+  <Banner title="Good Faith Estimate" subtitle="Your right to know what your care will cost" />
   <section class="section">
     <div class="wrap-narrow prose">
       <!-- Standard No Surprises Act notice wording. Confirm with the practice's compliance adviser. -->

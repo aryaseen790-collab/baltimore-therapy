@@ -1,38 +1,37 @@
 ---
-import type { Faq } from '@/data/site';
-interface Props { items: Faq[]; title?: string; id?: string }
-const { items, title = 'Questions people ask us', id = 'faq' } = Astro.props;
+/** Accordion FAQ (exclusive <details name>). Answers are trusted HTML from src/data/faqs.json. */
+export interface FaqItem { q: string; a: string }
+interface Props { items: FaqItem[]; name?: string }
+const { items, name = 'faq' } = Astro.props;
 ---
-<section class="section" aria-labelledby={`${id}-title`}>
-  <div class="wrap-narrow">
-    <h2 id={`${id}-title`} class="center">{title}</h2>
-    <div class="faq">
-      {items.map((f) => (
-        <details name={id}>
-          <summary>{f.q}</summary>
-          <p>{f.a}</p>
-        </details>
-      ))}
-    </div>
-  </div>
-</section>
+<div class="faq">
+  {items.map((f) => (
+    <details name={name}>
+      <summary>{f.q}</summary>
+      <div class="answer" set:html={f.a} />
+    </details>
+  ))}
+</div>
 
 <style>
-  .faq { margin-block-start: var(--s3); border-block-start: 1px solid var(--line); }
-  details { border-block-end: 1px solid var(--line); }
+  .faq { border-block-start: 1px solid #cdeaf0; }
+  details { border-block-end: 1px solid #cdeaf0; }
   summary {
     display: flex; justify-content: space-between; align-items: center; gap: var(--s1);
-    padding: var(--s2) 0.25rem; cursor: pointer; list-style: none;
-    font-weight: 650; font-size: var(--step-2); color: var(--navy);
+    padding: 1.4rem 0.25rem; cursor: pointer; list-style: none; font-size: 1.05rem;
   }
+  summary:hover { color: var(--blue); }
   summary::-webkit-details-marker { display: none; }
   summary::after {
-    content: ''; flex: none; inline-size: 0.7rem; aspect-ratio: 1;
-    border-inline-end: 2px solid var(--action); border-block-end: 2px solid var(--action);
+    content: ''; flex: none; inline-size: 0.55rem; aspect-ratio: 1;
+    border-inline-end: 1.5px solid currentColor; border-block-end: 1.5px solid currentColor;
     rotate: 45deg; translate: 0 -0.2rem; transition: rotate 0.2s var(--ease);
   }
+  details[open] summary { color: var(--blue); font-weight: 700; }
   details[open] summary::after { rotate: 225deg; translate: 0 0.15rem; }
-  details p { padding: 0 0.25rem var(--s2); max-inline-size: var(--measure); }
+  .answer { padding: 0 0.25rem 1.4rem; max-inline-size: var(--measure); }
+  .answer :global(* + *) { margin-block-start: 0.8em; }
+  .answer :global(ul) { padding-inline-start: 1.25em; }
   @supports (interpolate-size: allow-keywords) {
     .faq { interpolate-size: allow-keywords; }
     details::details-content { block-size: 0; overflow: clip; transition: block-size 0.25s var(--ease), content-visibility 0.25s allow-discrete; }

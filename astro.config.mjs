@@ -9,8 +9,8 @@ export default defineConfig({
   build: { format: 'file' },
   integrations: [
     sitemap({
-      // Keep thank-you, placeholder and not-yet-migrated pages out of search.
-      filter: (page) => !/\/(contact\/thanks|team\/sample-\d+|blog|policies)$/.test(page),
+      // The 404 page never belongs in the sitemap.
+      filter: (page) => !/\/404$/.test(page),
     }),
   ],
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },

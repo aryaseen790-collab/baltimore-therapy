@@ -5,7 +5,7 @@ import { AxeBuilder } from '@axe-core/playwright';
 import { mkdir } from 'node:fs/promises';
 
 const base = process.env.BASE_URL ?? 'http://localhost:4321';
-const pages = ['/', '/couples', '/individuals', '/groups', '/couples-counseling-baltimore', '/team', '/team/sample-1', '/rates', '/contact', '/contact/thanks', '/good-faith-estimate', '/policies', '/blog', '/404'];
+const pages = ['/', '/couples-counseling-baltimore', '/staff', '/rates-payments', '/contact', '/faq', '/good-faith-estimate', '/404'];
 const viewports = { desktop: { width: 1280, height: 800 }, mobile: { width: 390, height: 844 } };
 
 await mkdir('screenshots', { recursive: true });
@@ -15,7 +15,15 @@ for (const [vpName, viewport] of Object.entries(viewports)) {
   const context = await browser.newContext({ viewport });
   const page = await context.newPage();
   for (const path of pages) {
-    await page.goto(base + path, { waitUntil: 'networkidle' });
+    await page.goto(base + path, { waitUntil: 'load' });
+    // Scroll through so lazy images load before the full-page screenshot.
+    await page.evaluate(async () => {
+      document.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; });
+      for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); }
+      scrollTo(0, 0);
+    });
+    // Wait for images only: third-party iframes (forms) can keep the network busy.
+    await page.waitForFunction(() => [...document.images].every((i) => i.complete), null, { timeout: 15000 }).catch(() => {});
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     if (overflow) { failures++; console.log(`✗ ${vpName} ${path}: horizontal overflow`); }
     const name = path === '/' ? 'home' : path.slice(1).replaceAll('/', '_');
