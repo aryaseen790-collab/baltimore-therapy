@@ -1,0 +1,26 @@
+---
+/**
+ * Stand-in for real photography from the phase-2 shoot ("Human before stock").
+ * Swap for <Image src={...} alt="..."/> from astro:assets when photos arrive.
+ */
+interface Props { label: string; ratio?: string; tone?: 'peach' | 'sky' }
+const { label, ratio = '4 / 5', tone = 'peach' } = Astro.props;
+---
+<figure class:list={['slot', tone]} style={`aspect-ratio: ${ratio}`} data-photo-slot={label}>
+  <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M90 500V230a110 110 0 0 1 220 0v270Z" fill="#fff" opacity=".75" />
+    <path d="M110 500V236a90 90 0 0 1 180 0v264Z" fill="var(--sky)" />
+    <circle cx="245" cy="215" r="34" fill="#fff" opacity=".9" />
+    <path d="M60 500c10-70 40-115 82-128-20 34-28 80-26 128Z" fill="#1551a3" opacity=".18" />
+    <path d="M318 500c-4-60 12-112 50-150 4 52-6 104-28 150Z" fill="#a84716" opacity=".22" />
+    <rect x="0" y="470" width="400" height="30" fill="#fff" opacity=".6" />
+  </svg>
+  <figcaption class="visually-hidden">{label}</figcaption>
+</figure>
+
+<style>
+  .slot { position: relative; margin: 0; overflow: hidden; border-radius: 28px 28px 120px 28px; }
+  .peach { background: linear-gradient(160deg, var(--peach), #f6ddd1); }
+  .sky { background: linear-gradient(160deg, var(--sky), #cfeaf7); }
+  svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+</style>

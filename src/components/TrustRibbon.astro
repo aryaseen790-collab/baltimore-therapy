@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+import { trust } from '@/data/site';
+---
+<section class="ribbon band-peach" aria-label="Why clients choose us">
+  <ul role="list" class="wrap items">
+    {trust.rating && (
+      <li>
+        <Icon name="star" />
+        <a href={trust.rating.href} rel="noopener">{trust.rating.value} stars from {trust.rating.count} {trust.rating.source} reviews</a>
+      </li>
+    )}
+    {trust.badges.map((b) => (
+      <li><Icon name={b.icon as never} /><span>{b.label}</span></li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .ribbon { padding-block: var(--s2); border-block: 1px solid #f1e2da; }
+  /* Static and wrapping: no sideways scroll, no carousel. */
+  .items { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s1) var(--s4); }
+  li { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; color: var(--navy); font-size: 1rem; }
+  li svg { color: var(--action); flex: none; }
+</style>

@@ -1,0 +1,153 @@
+---
+import Base from '@/layouts/Base.astro';
+import TrustRibbon from '@/components/TrustRibbon.astro';
+import AudienceCards from '@/components/AudienceCards.astro';
+import Steps from '@/components/Steps.astro';
+import TherapistCard from '@/components/TherapistCard.astro';
+import Faq from '@/components/Faq.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import PhotoSlot from '@/components/PhotoSlot.astro';
+import Icon from '@/components/Icon.astro';
+import { getCollection } from 'astro:content';
+import { generalFaq, mentions, practice } from '@/data/site';
+
+const team = (await getCollection('therapists')).sort((a, b) => a.data.order - b.data.order).slice(0, 4);
+const verifiedMentions = mentions.filter((m) => m.verified && m.href);
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: generalFaq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+<Base
+  title="Therapy in Baltimore for Individuals, Couples & Families | Baltimore Therapy Center"
+  description="Therapy in Pikesville and online across Maryland. Same or next-day appointments, evenings and weekends. Book a free consultation."
+  schema={[faqSchema]}
+>
+  <section class="hero">
+    <div class="wrap split">
+      <div class="copy stack" style="--space: var(--s2)">
+        <p class="eyebrow">Therapy in Baltimore &amp; online across Maryland</p>
+        <h1>Better relationships.<br /><span>Better you.</span></h1>
+        <p class="lede">
+          Talk to a therapist who gets it, often within a day. For individuals, couples and families,
+          in our Pikesville office or from your couch.
+        </p>
+        <div class="actions">
+          <a class="btn" href="/contact">Book your free consultation</a>
+          <p class="or">or call <a href={practice.phone.href}>{practice.phone.display}</a></p>
+        </div>
+        <p class="hand note" aria-hidden="true">No pressure. Just a conversation.</p>
+      </div>
+      <PhotoSlot label="Photo: a therapist in the Pikesville session room (from the team shoot)" />
+    </div>
+  </section>
+
+  <TrustRibbon />
+
+  <AudienceCards />
+
+  <div class="band-sky">
+    <Steps />
+  </div>
+
+  <section class="section" aria-labelledby="team-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Real people, not a call centre</p>
+        <h2 id="team-title">Meet a few of our therapists</h2>
+        <p>Every clinician is licensed in Maryland, offers evenings or weekends, and has a sense of humour (it helps).</p>
+      </div>
+      <div class="grid" style="--min: 15rem">
+        {team.map((t) => <TherapistCard therapist={t} />)}
+      </div>
+      <p class="mt-3"><a class="btn secondary" href="/team">See the whole team <Icon name="arrow" size={18} /></a></p>
+    </div>
+  </section>
+
+  {verifiedMentions.length > 0 && (
+    <section class="section band-peach" aria-labelledby="proof-title">
+      <div class="wrap center">
+        <h2 id="proof-title" class="eyebrow">As seen on</h2>
+        <ul role="list" class="mentions">
+          {verifiedMentions.map((m) => <li><a href={m.href} rel="noopener">{m.name}</a></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="section band-sky" aria-labelledby="video-title">
+    <div class="wrap split reverse">
+      <div class="stack" style="--space: var(--s2)">
+        <p class="eyebrow">Two minutes, no jargon</p>
+        <h2 id="video-title">What therapy with us is actually like</h2>
+        <p>
+          You're not just going to sit and talk. You'll get a clear plan, practical tools, and a therapist
+          who checks that it's working. Watch our short explainer to see how a first session goes.
+        </p>
+      </div>
+      <!-- Click-to-play poster: the YouTube iframe loads only after a click (plan: performance). -->
+      <div class="video" data-video-id="">
+        <button type="button" class="play">
+          <Icon name="play" size={56} />
+          <span>Watch the 2-minute explainer</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={generalFaq} />
+
+  <CtaBand />
+</Base>
+
+<script>
+  // Lightweight video facade: swap the poster for a privacy-enhanced embed on click.
+  document.querySelectorAll<HTMLElement>('.video').forEach((box) => {
+    const id = box.dataset.videoId;
+    const btn = box.querySelector('button');
+    if (!btn) return;
+    if (!id) { btn.disabled = true; btn.title = 'Video ID to be added'; return; }
+    btn.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&cc_load_policy=1`;
+      f.title = 'Baltimore Therapy Center explainer video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture';
+      f.allowFullscreen = true;
+      box.replaceChildren(f);
+    }, { once: true });
+  });
+</script>
+
+<style>
+  .hero { padding-block: var(--s5) var(--s5); background: linear-gradient(180deg, #fff 0%, #fff 60%, var(--peach) 100%); }
+  .hero h1 { font-size: clamp(2.6rem, 1.9rem + 3vw, 4.25rem); line-height: 1.02; }
+  .hero h1 span { color: var(--blue); font-style: italic; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); }
+  .or { color: var(--muted); }
+  .or a { font-weight: 650; white-space: nowrap; }
+  .note { rotate: -2deg; inline-size: fit-content; }
+  .hero :global(.slot) { max-inline-size: 28rem; justify-self: end; inline-size: 100%; }
+  @media (max-width: 56rem) { .hero :global(.slot) { display: none; } }
+
+  .mentions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2) var(--s4); margin-block-start: var(--s2); font-weight: 700; font-size: var(--step-2); }
+  .mentions a { color: var(--navy); text-decoration: none; }
+
+  .video {
+    position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden;
+    background: radial-gradient(circle at 30% 30%, #2a6bc4, var(--navy));
+    box-shadow: var(--shadow);
+  }
+  .video :global(iframe) { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; border: 0; }
+  .play {
+    position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--s1);
+    border: 0; background: none; color: #fff; font-weight: 650; font-size: var(--step-1); cursor: pointer;
+  }
+  .play:disabled { cursor: default; }
+  .play:not(:disabled):hover :global(svg) { scale: 1.06; }
+  .play :global(svg) { transition: scale 0.2s var(--ease); }
+</style>

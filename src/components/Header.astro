@@ -1,0 +1,215 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { hubs, mainNav, practice } from '@/data/site';
+import { getCollection } from 'astro:content';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+const hubActive = hubs.some((h) => isCurrent(`/${h.slug}`));
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <Logo />
+
+    <nav aria-label="Main" class="desktop-nav">
+      <ul role="list">
+        <li>
+          <button
+            type="button"
+            class:list={['nav-link', 'menu-trigger', { active: hubActive }]}
+            popovertarget="who-we-help"
+          >
+            Who we help <Icon name="chevron" size={18} />
+          </button>
+        </li>
+        {mainNav.map((item) => (
+          <li>
+            <a class:list={['nav-link', { active: isCurrent(item.href) }]} href={item.href}
+              aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="actions">
+      <a class="phone" href={practice.phone.href}>
+        <Icon name="phone" size={18} /><span>{practice.phone.display}</span>
+      </a>
+      <a class="btn small cta" href="/contact">Free consultation</a>
+      <button type="button" class="menu-toggle" popovertarget="mobile-menu" aria-label="Open menu">
+        <Icon name="menu" />
+      </button>
+    </div>
+  </div>
+
+  <!-- Mega menu: native popover gives Escape, light-dismiss and aria-expanded for free. -->
+  <div id="who-we-help" popover class="mega">
+    <div class="wrap mega-grid">
+      {hubs.map((hub) => {
+        const items = services.filter((s) => s.data.hub === hub.slug).slice(0, 4);
+        return (
+          <section aria-labelledby={`mega-${hub.slug}`}>
+            <a id={`mega-${hub.slug}`} class="mega-title" href={`/${hub.slug}`}>
+              <span class="icon-circle"><Icon name={hub.icon as never} /></span>
+              <span>For {hub.label.toLowerCase()}</span>
+            </a>
+            <p class="small muted">{hub.lede}</p>
+            <ul role="list" class="mega-list">
+              {items.map((s) => (
+                <li>
+                  {s.data.page
+                    ? <a href={`/${s.data.slug}`}>{s.data.title}</a>
+                    : <span>{s.data.title}</span>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+    </div>
+  </div>
+
+  <div id="mobile-menu" popover class="drawer">
+    <div class="drawer-head">
+      <Logo />
+      <button type="button" class="menu-toggle" popovertarget="mobile-menu" popovertargetaction="hide" aria-label="Close menu">
+        <Icon name="close" />
+      </button>
+    </div>
+    <nav aria-label="Mobile">
+      <p class="eyebrow">Who we help</p>
+      <ul role="list" class="drawer-list">
+        {hubs.map((hub) => (
+          <li><a href={`/${hub.slug}`}><Icon name={hub.icon as never} size={20} /> {hub.label}</a></li>
+        ))}
+      </ul>
+      <ul role="list" class="drawer-list">
+        {mainNav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="drawer-foot">
+      <a class="btn" href="/contact">Free consultation</a>
+      <a class="btn secondary" href={practice.phone.href}><Icon name="phone" size={18} /> {practice.phone.display}</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 50;
+    background: rgb(255 255 255 / 0.92);
+    backdrop-filter: saturate(1.4) blur(10px);
+    border-block-end: 1px solid var(--line);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s2);
+    min-block-size: var(--header-h);
+  }
+  .desktop-nav ul { display: flex; gap: var(--s0); }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem 0.85rem;
+    border: 0;
+    border-radius: var(--pill);
+    background: none;
+    color: var(--ink);
+    font-weight: 550;
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .nav-link:hover, .nav-link.active, .menu-trigger[aria-expanded='true'] { background: var(--sky); color: var(--navy); }
+  .menu-trigger svg { transition: rotate 0.2s var(--ease); }
+  .menu-trigger[aria-expanded='true'] svg { rotate: 180deg; }
+
+  .actions { display: flex; align-items: center; gap: var(--s1); }
+  .phone {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    font-weight: 600; font-size: 0.95rem; text-decoration: none; color: var(--blue);
+    white-space: nowrap;
+  }
+  .menu-toggle {
+    display: none;
+    place-items: center;
+    inline-size: 2.75rem; block-size: 2.75rem;
+    border: 1px solid var(--line); border-radius: 50%;
+    background: #fff; color: var(--navy); cursor: pointer;
+  }
+
+  /* Mega menu */
+  .mega {
+    position: fixed;
+    inset: var(--header-h) 0 auto 0;
+    inline-size: 100%;
+    margin: 0;
+    padding: var(--s4) 0;
+    border: 0;
+    border-block-end: 1px solid var(--line);
+    background: #fff;
+    box-shadow: 0 24px 40px -24px rgb(15 61 122 / 0.25);
+    opacity: 0;
+    translate: 0 -8px;
+    transition: opacity 0.18s var(--ease), translate 0.18s var(--ease), display 0.18s allow-discrete, overlay 0.18s allow-discrete;
+  }
+  .mega:popover-open { opacity: 1; translate: 0 0; }
+  @starting-style { .mega:popover-open { opacity: 0; translate: 0 -8px; } }
+  .mega-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--s3); }
+  .mega-grid > section > * + * { margin-block-start: var(--s0); }
+  .mega-title { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; color: var(--navy); text-decoration: none; }
+  .mega-title .icon-circle { inline-size: 2.5rem; }
+  .mega-title .icon-circle svg { inline-size: 1.25rem; }
+  .mega-title:hover span:last-child { text-decoration: underline; }
+  .mega-list { display: grid; gap: 0.35rem; font-size: 0.95rem; }
+  .mega-list span { color: var(--muted); }
+
+  /* Mobile drawer */
+  .drawer {
+    position: fixed;
+    inset: 0 0 0 auto;
+    inline-size: min(100%, 24rem);
+    block-size: 100dvh;
+    max-block-size: none;
+    margin: 0;
+    padding: var(--s2);
+    border: 0;
+    background: #fff;
+    display: none;
+    flex-direction: column;
+    gap: var(--s2);
+    overflow-y: auto;
+    translate: 100% 0;
+    transition: translate 0.25s var(--ease), display 0.25s allow-discrete, overlay 0.25s allow-discrete;
+  }
+  .drawer:popover-open { display: flex; translate: 0 0; }
+  @starting-style { .drawer:popover-open { translate: 100% 0; } }
+  .drawer::backdrop { background: rgb(15 61 122 / 0.35); }
+  .drawer-head { display: flex; justify-content: space-between; align-items: center; }
+  .drawer-head .menu-toggle { display: grid; }
+  .drawer-list { display: grid; border-block-start: 1px solid var(--line); }
+  .drawer-list a {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.85rem 0.25rem; border-block-end: 1px solid var(--line);
+    color: var(--navy); font-weight: 600; text-decoration: none;
+  }
+  .drawer-foot { display: grid; gap: var(--s1); margin-block-start: auto; }
+
+  @media (max-width: 64rem) {
+    .desktop-nav, .phone span { display: none; }
+    .phone { inline-size: 2.75rem; block-size: 2.75rem; justify-content: center; border: 1px solid var(--line); border-radius: 50%; }
+    .menu-toggle { display: grid; }
+    .mega { display: none !important; }
+  }
+  @media (max-width: 30rem) {
+    .cta { display: none; }
+  }
+</style>

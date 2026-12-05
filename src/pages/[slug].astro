@@ -1,0 +1,200 @@
+---
+/**
+ * One route for two templates, so hubs (/couples) and service pages keep
+ * short, root-level URLs that match the live site (/couples-counseling-baltimore).
+ */
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import TrustRibbon from '@/components/TrustRibbon.astro';
+import Steps from '@/components/Steps.astro';
+import TherapistCard from '@/components/TherapistCard.astro';
+import Faq from '@/components/Faq.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import PhotoSlot from '@/components/PhotoSlot.astro';
+import Icon from '@/components/Icon.astro';
+import { hubs, hubBySlug, practice, type Hub } from '@/data/site';
+
+type Props =
+  | { kind: 'hub'; hub: Hub }
+  | { kind: 'service'; service: CollectionEntry<'services'> };
+
+export const getStaticPaths = (async () => {
+  const services = await getCollection('services', (s) => Boolean(s.data.page));
+  return [
+    ...hubs.map((hub) => ({ params: { slug: hub.slug }, props: { kind: 'hub' as const, hub } })),
+    ...services.map((service) => ({
+      params: { slug: service.data.slug },
+      props: { kind: 'service' as const, service },
+    })),
+  ];
+}) satisfies GetStaticPaths;
+
+const props = Astro.props as Props;
+const allServices = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const allTherapists = (await getCollection('therapists')).sort((a, b) => a.data.order - b.data.order);
+
+const hub = props.kind === 'hub' ? props.hub : hubBySlug(props.service.data.hub)!;
+const matched = allTherapists.filter((t) => t.data.hubs.includes(hub.slug)).slice(0, 3);
+const hubServices = allServices.filter((s) => s.data.hub === hub.slug);
+
+const service = props.kind === 'service' ? props.service : undefined;
+const page = service?.data.page;
+const rendered = service ? await render(service) : undefined;
+const Body = rendered?.Content;
+
+const crumbs =
+  props.kind === 'hub'
+    ? [{ label: hub.label }]
+    : [{ label: hub.label, href: `/${hub.slug}` }, { label: service!.data.title }];
+
+const breadcrumbSchema = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ label: 'Home', href: '/' }, ...crumbs].map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    ...('href' in c && c.href ? { item: new URL(c.href, practice.url).href } : {}),
+  })),
+};
+const faqSchema = page && {
+  '@type': 'FAQPage',
+  mainEntity: page.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+
+const title = page ? page.metaTitle : `${hub.title} | ${practice.name}`;
+const description = page
+  ? page.metaDescription
+  : `${hub.lede} In Pikesville and online across Maryland. Free consultation, evenings and weekends.`;
+---
+<Base title={title} description={description} schema={[breadcrumbSchema, ...(faqSchema ? [faqSchema] : [])]}>
+  {props.kind === 'hub' && (
+    <>
+      <PageHero title={hub.title} lede={hub.lede} crumbs={crumbs} eyebrow={`For ${hub.label.toLowerCase()}`}>
+        <p class="hero-cta"><a class="btn" href="/contact">Book your free consultation</a></p>
+      </PageHero>
+      <TrustRibbon />
+
+      <section class="section">
+        <div class="wrap split">
+          <div class="prose">
+            <h2>You're in the right place</h2>
+            <p>{hub.intro}</p>
+            <p>Every therapist here is licensed in Maryland and works with exactly these concerns, in person in Pikesville or online.</p>
+          </div>
+          <PhotoSlot label={`Photo for the ${hub.label.toLowerCase()} page (from the team shoot)`} ratio="5 / 4" tone="sky" />
+        </div>
+      </section>
+
+      <section class="section band-sky" aria-labelledby="issues-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="issues-title">What we help with</h2>
+          </div>
+          <ul role="list" class="grid issues" style="--min: 16rem">
+            {hubServices.map((s) => (
+              <li class="card issue">
+                <h3>{s.data.page ? <a href={`/${s.data.slug}`}>{s.data.title}</a> : s.data.title}</h3>
+                <p>{s.data.summary}</p>
+                {s.data.page && <span class="go" aria-hidden="true">Learn more <Icon name="arrow" size={18} /></span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </>
+  )}
+
+  {page && service && (
+    <>
+      <PageHero title={page.h1} crumbs={crumbs} eyebrow={hub.label}>
+        <p class="promise">{page.promise}</p>
+        <p class="hero-cta"><a class="btn" href="/contact">Book your free consultation</a></p>
+      </PageHero>
+      <TrustRibbon />
+
+      <section class="section">
+        <div class="wrap split">
+          <div class="prose">
+            <h2>{page.empathyTitle}</h2>
+            <p set:html={page.empathy.replace(/\*(.+?)\*/g, '<em>$1</em>')} />
+          </div>
+          <div class="card familiar">
+            <h3>Does any of this feel familiar?</h3>
+            <ul class="checklist mt-2">
+              {page.familiar.map((f) => <li><Icon name="check" /><span>{f}</span></li>)}
+            </ul>
+            <p class="mt-2 hand" aria-hidden="true">If you nodded at one, start here</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="band-sky">
+        <Steps title="How we help" steps={page.how} cta={false} />
+      </div>
+
+      <section class="section" aria-labelledby="who-title">
+        <div class="wrap">
+          <div class="section-head">
+            <h2 id="who-title">Who it's for</h2>
+            <p>Whatever your situation, you won't be the first people we've helped through it.</p>
+          </div>
+          <ul role="list" class="chips who">
+            {page.whoFor.map((w) => <li class="chip warm">{w}</li>)}
+          </ul>
+          {Body && (
+            <details class="why card mt-3">
+              <summary><h3>Why it works</h3><span class="muted small">The research, in plain English</span></summary>
+              <div class="prose mt-2"><Body /></div>
+            </details>
+          )}
+        </div>
+      </section>
+    </>
+  )}
+
+  {matched.length > 0 && (
+    <section class="section band-peach" aria-labelledby="match-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="match-title">Therapists who specialise in this</h2>
+        </div>
+        <div class="grid" style="--min: 20rem">
+          {matched.map((t) => <TherapistCard therapist={t} />)}
+        </div>
+        <p class="mt-3"><a href="/team">See the whole team</a></p>
+      </div>
+    </section>
+  )}
+
+  {page && <Faq items={page.faq} title={`Questions about ${service!.data.title.toLowerCase()}`} />}
+
+  <CtaBand />
+</Base>
+
+<style>
+  .hero-cta { margin-block-start: var(--s2); }
+  .promise { font-family: var(--font-serif); font-size: var(--step-3); color: var(--blue); font-style: italic; font-variation-settings: 'SOFT' 100; }
+  .issue { position: relative; display: grid; gap: var(--s0); align-content: start; }
+  .issue h3 a { color: inherit; text-decoration: none; }
+  .issue h3 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
+  .issue:has(a) { border-color: #b7d7ef; }
+  .issue:has(a:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .issue:has(a):hover h3 a { text-decoration: underline; }
+  .go { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--action); font-weight: 650; }
+  .familiar { background: var(--peach); border-color: #f1e2da; box-shadow: none; }
+  .familiar .hand { rotate: -2deg; }
+  .who { gap: var(--s1); }
+  .who .chip { font-size: 1rem; padding: 0.4em 1em; }
+  .why summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1rem; cursor: pointer; list-style: none; position: relative; padding-inline-end: 2rem; }
+  .why summary::-webkit-details-marker { display: none; }
+  .why summary::after {
+    content: ''; position: absolute; inset-inline-end: 0.25rem; inset-block-start: 0.45rem;
+    inline-size: 0.6rem; aspect-ratio: 1; border-inline-end: 2px solid var(--action); border-block-end: 2px solid var(--action);
+    rotate: 45deg; transition: rotate 0.2s var(--ease);
+  }
+  .why[open] summary::after { rotate: 225deg; inset-block-start: 0.7rem; }
+  .why summary h3 { display: inline; }
+  .why[open] summary { margin-block-end: var(--s1); }
+</style>

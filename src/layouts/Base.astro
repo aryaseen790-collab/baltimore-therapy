@@ -1,0 +1,110 @@
+---
+import '@fontsource-variable/figtree';
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource/caveat/600.css';
+import '@/styles/global.css';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import Icon from '@/components/Icon.astro';
+import { practice } from '@/data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Extra JSON-LD nodes for this page (FAQPage, Person, BreadcrumbList...). */
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+  /** Hide the sticky mobile CTA (e.g. on the contact page itself). */
+  hideStickyCta?: boolean;
+}
+const { title, description, schema = [], noindex = false, hideStickyCta = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href.replace(/\/$/, '') || practice.url;
+const a = practice.address;
+
+const business = {
+  '@type': 'MedicalBusiness',
+  '@id': `${practice.url}/#practice`,
+  name: practice.name,
+  slogan: practice.tagline,
+  url: practice.url,
+  telephone: '+1-443-598-2821',
+  priceRange: '$$',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: a.street,
+    addressLocality: a.mailingLocality,
+    addressRegion: a.region,
+    postalCode: a.postalCode,
+    addressCountry: a.country,
+  },
+  areaServed: { '@type': 'State', name: 'Maryland' },
+  openingHoursSpecification: [{
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: practice.hours.opens,
+    closes: practice.hours.closes,
+  }],
+};
+const jsonLd = { '@context': 'https://schema.org', '@graph': [business, ...schema] };
+---
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#0f3d7a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={practice.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <!--
+      Analytics: if added, load on public pages only and never on /contact or
+      /contact/thanks (see plan: tracking tools must not see consultation requests).
+    -->
+  </head>
+  <body class:list={{ 'has-sticky': !hideStickyCta }}>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    {!hideStickyCta && (
+      <div class="sticky-cta" role="region" aria-label="Quick contact">
+        <a class="btn" href="/contact">Free consultation</a>
+        <a class="btn secondary call" href={practice.phone.href} aria-label={`Call ${practice.phone.display}`}><Icon name="phone" size={20} /></a>
+      </div>
+    )}
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute; inset-inline-start: 1rem; inset-block-start: -10rem; z-index: 100;
+    padding: 0.75rem 1rem; border-radius: var(--radius-sm); background: var(--navy); color: #fff; font-weight: 650;
+  }
+  .skip:focus { inset-block-start: 1rem; }
+  main:focus { outline: none; }
+  .sticky-cta { display: none; }
+  @media (max-width: 48rem) {
+    .has-sticky { padding-block-end: 5rem; }
+    .sticky-cta {
+      position: fixed; inset: auto 0 0 0; z-index: 40;
+      display: flex; gap: var(--s0);
+      padding: 0.75rem var(--gutter) calc(0.75rem + env(safe-area-inset-bottom));
+      background: rgb(255 255 255 / 0.95); backdrop-filter: blur(8px);
+      border-block-start: 1px solid var(--line);
+    }
+    .sticky-cta .btn:first-child { flex: 1; }
+    .sticky-cta .call { padding-inline: 0; inline-size: 3rem; background: #fff; }
+  }
+</style>

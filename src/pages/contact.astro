@@ -1,0 +1,223 @@
+---
+/**
+ * Tier 1 of the plan's two-tier intake: contact details and scheduling only.
+ * No clinical questions here, because this form is not covered by a HIPAA BAA.
+ * Clinical intake happens after the consultation call, in the practice's
+ * HIPAA-ready system (tier 2).
+ */
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import { practice } from '@/data/site';
+---
+<Base
+  title={`Book a Free Consultation | ${practice.name}`}
+  description="Book a free, no-obligation consultation with a Baltimore therapist. We'll get back to you within one business day."
+  hideStickyCta
+>
+  <PageHero title="Book your free consultation" lede={`Tell us how to reach you. We'll call or write back ${practice.responseTime} to find the right therapist.`} crumbs={[{ label: 'Contact' }]} />
+
+  <section class="section">
+    <div class="wrap layout">
+      <form
+        class="card form"
+        name="consultation"
+        method="POST"
+        action="/contact/thanks"
+        data-netlify="true"
+        netlify-honeypot="company"
+        novalidate
+      >
+        <input type="hidden" name="form-name" value="consultation" />
+        <p class="hp" aria-hidden="true"><label>Company <input name="company" tabindex="-1" autocomplete="off" /></label></p>
+
+        <div class="error-summary" role="alert" tabindex="-1" hidden>
+          <h2><Icon name="alert" size={20} /> Please fix the following</h2>
+          <ul></ul>
+        </div>
+
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" required aria-describedby="name-error" />
+          <p class="error" id="name-error" hidden></p>
+        </div>
+
+        <fieldset class="field">
+          <legend>How can we reach you? <span class="hint">At least one, please</span></legend>
+          <div class="two">
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" aria-describedby="contact-error" />
+            </div>
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="contact-error" />
+            </div>
+          </div>
+          <p class="error" id="contact-error" hidden></p>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Preferred way to contact you</legend>
+          <div class="options">
+            <label class="opt"><input type="radio" name="method" value="Call" checked /> Call</label>
+            <label class="opt"><input type="radio" name="method" value="Text" /> Text</label>
+            <label class="opt"><input type="radio" name="method" value="Email" /> Email</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Best times <span class="hint">Optional</span></legend>
+          <div class="options">
+            {['Mornings', 'Afternoons', 'Evenings', 'Weekends'].map((t) => (
+              <label class="opt"><input type="checkbox" name="times" value={t} /> {t}</label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Sessions</legend>
+          <div class="options">
+            <label class="opt"><input type="radio" name="format" value="In person" /> In person (Pikesville)</label>
+            <label class="opt"><input type="radio" name="format" value="Online" /> Online</label>
+            <label class="opt"><input type="radio" name="format" value="Either" checked /> Either</label>
+          </div>
+          <p class="hint">Online sessions are for {practice.onlineServiceArea}.</p>
+        </fieldset>
+
+        <div class="field">
+          <label for="note">Anything else? <span class="hint">Optional</span></label>
+          <p class="hint" id="note-hint">Please don't include health details here. We'll talk about what's going on during your call.</p>
+          <textarea id="note" name="note" rows="3" maxlength="400" aria-describedby="note-hint"></textarea>
+        </div>
+
+        <button class="btn submit" type="submit">Request my free consultation</button>
+        <p class="hint center">
+          <Icon name="alert" size={16} /> This form is not for emergencies. In a crisis, call or text <a href="tel:988">988</a> or call 911.
+        </p>
+      </form>
+
+      <aside class="side stack" style="--space: var(--s3)">
+        <div>
+          <h2>What happens next</h2>
+          <ol role="list" class="timeline">
+            <li><strong>We reply {practice.responseTime}</strong> by your preferred method.</li>
+            <li><strong>A short, free call</strong> to hear what you need and match you with a therapist.</li>
+            <li><strong>You choose a time</strong>, often the same or next day, and get a short secure intake form.</li>
+          </ol>
+        </div>
+        <ul class="checklist">
+          <li><Icon name="check" /><span>No obligation, no commitment</span></li>
+          <li><Icon name="check" /><span>Evenings and weekends available</span></li>
+          <li><Icon name="check" /><span>In person in Pikesville or online</span></li>
+        </ul>
+        <div class="card prefer">
+          <h2 class="h3">Prefer to talk now?</h2>
+          <a class="btn secondary" href={practice.phone.href}><Icon name="phone" size={18} /> {practice.phone.display}</a>
+          <p class="small muted">{practice.hours.label}</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('form.form');
+  if (form) {
+    const summary = form.querySelector<HTMLElement>('.error-summary')!;
+    const list = summary.querySelector('ul')!;
+    const name = form.querySelector<HTMLInputElement>('#name')!;
+    const email = form.querySelector<HTMLInputElement>('#email')!;
+    const phone = form.querySelector<HTMLInputElement>('#phone')!;
+
+    const setError = (input: HTMLElement, errId: string, msg: string) => {
+      const el = form.querySelector<HTMLElement>(`#${errId}`)!;
+      el.textContent = msg;
+      el.hidden = !msg;
+      input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    };
+
+    const validate = () => {
+      const errors: { id: string; msg: string }[] = [];
+      const nameMsg = name.value.trim() ? '' : 'Enter your name.';
+      setError(name, 'name-error', nameMsg);
+      if (nameMsg) errors.push({ id: 'name', msg: nameMsg });
+
+      let contactMsg = '';
+      const digits = phone.value.replace(/\D/g, '');
+      if (!email.value.trim() && !phone.value.trim()) contactMsg = 'Enter an email address or a phone number.';
+      else if (email.value.trim() && !email.validity.valid) contactMsg = 'Enter an email address like name@example.com.';
+      else if (phone.value.trim() && (digits.length < 10 || digits.length > 11)) contactMsg = 'Enter a 10-digit phone number.';
+      setError(email, 'contact-error', contactMsg);
+      phone.setAttribute('aria-invalid', contactMsg ? 'true' : 'false');
+      if (contactMsg) errors.push({ id: email.value.trim() || !phone.value.trim() ? 'email' : 'phone', msg: contactMsg });
+      return errors;
+    };
+
+    form.addEventListener('submit', (e) => {
+      const errors = validate();
+      if (errors.length === 0) { summary.hidden = true; return; }
+      e.preventDefault();
+      list.replaceChildren(...errors.map((er) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `#${er.id}`;
+        a.textContent = er.msg;
+        li.append(a);
+        return li;
+      }));
+      summary.hidden = false;
+      summary.focus();
+    });
+
+    // Re-validate a field group once the user has seen an error for it.
+    form.addEventListener('input', () => { if (!summary.hidden) validate(); });
+  }
+</script>
+
+<style>
+  .layout { display: grid; gap: var(--s5); align-items: start; }
+  @media (min-width: 60rem) { .layout { grid-template-columns: 1.25fr 1fr; } }
+  .form { display: grid; gap: var(--s3); padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
+  .field { display: grid; gap: 0.4rem; border: 0; padding: 0; min-inline-size: 0; }
+  label, legend { font-weight: 650; color: var(--navy); }
+  legend { padding: 0; margin-block-end: 0.4rem; }
+  .hint { font-weight: 400; color: var(--muted); font-size: var(--step-0); }
+  input:not([type='radio'], [type='checkbox']), textarea {
+    inline-size: 100%; min-block-size: 3rem; padding: 0.6rem 0.85rem;
+    border: 1.5px solid #8f8a86; border-radius: var(--radius-sm); background: #fff;
+  }
+  textarea { resize: vertical; }
+  input:focus-visible, textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; border-color: var(--focus); }
+  [aria-invalid='true'] { border-color: var(--error) !important; }
+  .two { display: grid; gap: var(--s1); grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+  .two label { font-weight: 550; display: block; margin-block-end: 0.3rem; }
+  .options { display: flex; flex-wrap: wrap; gap: var(--s0); }
+  .opt {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    min-block-size: 2.75rem; padding: 0.4rem 1rem;
+    border: 1.5px solid var(--line); border-radius: var(--pill);
+    font-weight: 550; color: var(--ink); cursor: pointer;
+  }
+  .opt:has(input:checked) { border-color: var(--blue); background: var(--sky); color: var(--navy); }
+  .opt:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .opt input { accent-color: var(--blue); inline-size: 1.1rem; block-size: 1.1rem; }
+  .error { color: var(--error); font-weight: 600; font-size: var(--step-0); }
+  .error::before { content: '⚠ '; }
+  .error-summary { border: 2px solid var(--error); border-radius: var(--radius-sm); padding: var(--s2); background: #fdf3f2; }
+  .error-summary h2 { display: flex; gap: 0.5rem; align-items: center; font-size: var(--step-1); color: var(--error); margin-block-end: 0.5rem; }
+  .error-summary a { color: var(--error); font-weight: 600; }
+  .submit { inline-size: 100%; }
+  .hp { position: absolute; inset-inline-start: -10000px; }
+  .center { text-align: center; display: flex; gap: 0.35rem; justify-content: center; align-items: center; flex-wrap: wrap; }
+  .side h2 { font-size: var(--step-3); }
+  .h3 { font-size: var(--step-2) !important; }
+  .timeline { margin-block-start: var(--s2); display: grid; gap: var(--s2); counter-reset: t; }
+  .timeline li { position: relative; padding-inline-start: 3rem; counter-increment: t; }
+  .timeline li::before {
+    content: counter(t); position: absolute; inset-inline-start: 0; inset-block-start: -0.1rem;
+    display: grid; place-items: center; inline-size: 2rem; aspect-ratio: 1; border-radius: 50%;
+    background: var(--cyan-tint); color: var(--blue); font-weight: 700;
+  }
+  .prefer { display: grid; gap: var(--s1); justify-items: start; background: var(--peach); border-color: #f1e2da; box-shadow: none; }
+</style>

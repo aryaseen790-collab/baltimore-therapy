@@ -1,0 +1,26 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import { practice } from '@/data/site';
+// Migrate the practice's existing policy documents here (phase 4).
+const sections = [
+  { id: 'privacy', title: 'Privacy policy', note: 'How the website and our forms handle your information.' },
+  { id: 'cancellation', title: 'Cancellation policy', note: 'Notice period and late-cancellation fees.' },
+  { id: 'telehealth', title: 'Telehealth', note: `Online sessions are available to ${practice.onlineServiceArea}.` },
+  { id: 'notice-of-privacy-practices', title: 'Notice of Privacy Practices (HIPAA)', note: 'How we use and protect your health information.' },
+];
+---
+<Base title={`Policies & Privacy | ${practice.name}`} description="Privacy, cancellation, telehealth and HIPAA policies for Baltimore Therapy Center.">
+  <PageHero title="Policies &amp; privacy" crumbs={[{ label: 'Policies' }]} />
+  <section class="section">
+    <div class="wrap-narrow stack" style="--space: var(--s3)">
+      {sections.map((s) => (
+        <section id={s.id} class="prose">
+          <h2>{s.title}</h2>
+          <p>{s.note}</p>
+          <p class="sample-flag">Full text to be migrated from the current site</p>
+        </section>
+      ))}
+    </div>
+  </section>
+</Base>

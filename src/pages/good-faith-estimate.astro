@@ -1,0 +1,23 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import { practice } from '@/data/site';
+---
+<Base title={`Good Faith Estimate Notice | ${practice.name}`} description="Your right to receive a Good Faith Estimate of the cost of therapy under the No Surprises Act.">
+  <PageHero title="Your right to a Good Faith Estimate" crumbs={[{ label: 'Rates', href: '/rates' }, { label: 'Good Faith Estimate' }]} />
+  <section class="section">
+    <div class="wrap-narrow prose">
+      <!-- Standard No Surprises Act notice wording. Confirm with the practice's compliance adviser. -->
+      <p>You have the right to receive a "Good Faith Estimate" explaining how much your medical care will cost.</p>
+      <p>Under the law, health care providers need to give patients who don't have insurance or who are not using insurance an estimate of the bill for medical items and services.</p>
+      <ul>
+        <li>You have the right to receive a Good Faith Estimate for the total expected cost of any non-emergency items or services. This includes related costs like medical tests, prescription drugs, equipment, and hospital fees.</li>
+        <li>Make sure your health care provider gives you a Good Faith Estimate in writing at least 1 business day before your medical service or item. You can also ask your health care provider, and any other provider you choose, for a Good Faith Estimate before you schedule an item or service.</li>
+        <li>If you receive a bill that is at least $400 more than your Good Faith Estimate, you can dispute the bill.</li>
+        <li>Make sure to save a copy or picture of your Good Faith Estimate.</li>
+      </ul>
+      <p>For questions or more information about your right to a Good Faith Estimate, visit <a href="https://www.cms.gov/nosurprises" rel="noopener">www.cms.gov/nosurprises</a> or call 1-800-985-3059.</p>
+      <p>To request your estimate from us, call <a href={practice.phone.href}>{practice.phone.display}</a> or ask during your free consultation.</p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,18 @@
+---
+import Base from '@/layouts/Base.astro';
+import { hubs, practice } from '@/data/site';
+---
+<Base title={`Page not found | ${practice.name}`} description="This page could not be found." noindex>
+  <section class="section">
+    <div class="wrap-narrow center stack" style="--space: var(--s2)">
+      <p class="hand" aria-hidden="true">Well, this is awkward.</p>
+      <h1>We couldn't find that page</h1>
+      <p class="lede">It may have moved. These might help:</p>
+      <ul role="list" class="chips" style="justify-content:center">
+        {hubs.map((h) => <li><a class="chip" href={`/${h.slug}`}>{h.label}</a></li>)}
+        <li><a class="chip" href="/team">Our team</a></li>
+        <li><a class="chip" href="/contact">Contact</a></li>
+      </ul>
+    </div>
+  </section>
+</Base>

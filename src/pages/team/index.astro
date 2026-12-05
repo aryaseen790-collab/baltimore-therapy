@@ -1,0 +1,70 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import TherapistCard from '@/components/TherapistCard.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { getCollection } from 'astro:content';
+import { hubs, practice } from '@/data/site';
+
+const team = (await getCollection('therapists')).sort((a, b) => a.data.order - b.data.order);
+// Plan: filters only earn their place with roughly 8+ clinicians.
+const showFilters = team.length >= 8;
+---
+<Base title={`Our Therapists | ${practice.name}`} description="Meet our Maryland-licensed therapists for individuals, couples and families. See specialties, availability and online or in-person options.">
+  <PageHero title="Meet our therapists" lede="Warm, practical, licensed in Maryland, and refreshingly human." crumbs={[{ label: 'Team' }]} />
+
+  <section class="section">
+    <div class="wrap">
+      {showFilters && (
+        <form class="filters" aria-label="Filter therapists">
+          <label>Who is it for?
+            <select name="hub">
+              <option value="">Anyone</option>
+              {hubs.map((h) => <option value={h.slug}>{h.label}</option>)}
+            </select>
+          </label>
+          <label>Format
+            <select name="format"><option value="">Any</option><option>In person</option><option>Online</option></select>
+          </label>
+          <label>When
+            <select name="when"><option value="">Any time</option><option>Daytime</option><option>Evenings</option><option>Weekends</option></select>
+          </label>
+          <p class="small muted" aria-live="polite" data-count></p>
+        </form>
+      )}
+      <div class="grid team" style="--min: 20rem">
+        {team.map((t) => <TherapistCard therapist={t} headingLevel="h2" />)}
+      </div>
+      <p class="mt-3 muted">Not sure who to pick? That's what the free consultation is for: we'll match you.</p>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.filters');
+  if (form) {
+    const cards = [...document.querySelectorAll<HTMLElement>('.team .therapist')];
+    const count = form.querySelector<HTMLElement>('[data-count]')!;
+    const apply = () => {
+      const d = new FormData(form);
+      const hub = String(d.get('hub') ?? ''), fmt = String(d.get('format') ?? ''), when = String(d.get('when') ?? '');
+      let shown = 0;
+      for (const c of cards) {
+        const ok = (!hub || c.dataset.hubs?.split(' ').includes(hub))
+          && (!fmt || c.dataset.formats?.split('|').includes(fmt))
+          && (!when || c.dataset.availability?.split('|').includes(when));
+        c.hidden = !ok;
+        if (ok) shown++;
+      }
+      count.textContent = `${shown} therapist${shown === 1 ? '' : 's'} shown`;
+    };
+    form.addEventListener('change', apply);
+  }
+</script>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: end; margin-block-end: var(--s3); }
+  .filters label { display: grid; gap: 0.25rem; font-weight: 600; font-size: var(--step-0); }
+  .filters select { min-block-size: 2.75rem; padding-inline: 0.75rem; border: 1px solid #8f8a86; border-radius: var(--radius-sm); background: #fff; }
+</style>

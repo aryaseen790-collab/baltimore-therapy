@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /contact/thanks
+
+Sitemap: https://baltimoretherapycenter.com/sitemap-index.xml

@@ -1,0 +1,20 @@
+---
+import Base from '@/layouts/Base.astro';
+import Icon from '@/components/Icon.astro';
+import { practice } from '@/data/site';
+---
+<Base title={`Thank you | ${practice.name}`} description="We received your consultation request." noindex hideStickyCta>
+  <section class="section">
+    <div class="wrap-narrow center stack" style="--space: var(--s2)">
+      <span class="icon-circle done"><Icon name="check" /></span>
+      <h1>Thank you. You've taken the first step.</h1>
+      <p class="lede">We'll be in touch {practice.responseTime}. If it's urgent, call us at <a href={practice.phone.href}>{practice.phone.display}</a>.</p>
+      <p class="muted">In a crisis, call or text <a href="tel:988">988</a> or call 911.</p>
+      <p><a class="btn secondary" href="/team">Meet our therapists while you wait</a></p>
+    </div>
+  </section>
+</Base>
+<style>
+  .done { inline-size: 5rem; margin-inline: auto; }
+  .done :global(svg) { inline-size: 2.2rem; block-size: 2.2rem; }
+</style>

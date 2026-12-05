@@ -1,0 +1,64 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import Icon from '@/components/Icon.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { hubBySlug, practice } from '@/data/site';
+
+export const getStaticPaths = (async () =>
+  (await getCollection('therapists')).map((t) => ({ params: { id: t.id }, props: { therapist: t } }))
+) satisfies GetStaticPaths;
+
+const { therapist } = Astro.props;
+const t = therapist.data;
+const { Content } = await render(therapist);
+const first = t.name.split(' ')[0];
+
+const person = t.sample ? [] : [{
+  '@type': 'Person',
+  name: t.name,
+  jobTitle: t.credentials,
+  worksFor: { '@id': `${practice.url}/#practice` },
+  knowsAbout: t.specialties,
+}];
+---
+<Base
+  title={`${t.name}, ${t.credentials} | ${practice.name}`}
+  description={`${t.name} works with ${t.specialties.join(', ').toLowerCase()}. ${t.formats.join(' and ')} sessions. Book a free consultation.`}
+  schema={person}
+  noindex={t.sample}
+>
+  <PageHero title={t.name} lede={t.credentials} crumbs={[{ label: 'Team', href: '/team' }, { label: t.name }]}>
+    {t.sample && <p><span class="sample-flag">Sample profile: replace before launch</span></p>}
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap profile">
+      <div class="prose"><Content /></div>
+      <aside class="card facts" aria-label={`About ${first}`}>
+        <dl>
+          <div><dt>Works with</dt><dd>{t.hubs.map((h) => hubBySlug(h)?.label).join(', ')}</dd></div>
+          <div><dt>Specialties</dt><dd><ul role="list" class="chips">{t.specialties.map((s) => <li class="chip">{s}</li>)}</ul></dd></div>
+          {t.approaches.length > 0 && <div><dt>Approaches</dt><dd>{t.approaches.join(', ')}</dd></div>}
+          <div><dt>Sessions</dt><dd><Icon name="video" size={18} /> {t.formats.join(' & ')}</dd></div>
+          {t.availability.length > 0 && <div><dt>Availability</dt><dd><Icon name="clock" size={18} /> {t.availability.join(', ')}</dd></div>}
+          {t.rate && <div><dt>Rate</dt><dd>${t.rate} per session</dd></div>}
+          <div><dt>Licensed in</dt><dd>{t.licensedIn.join(', ')}{t.licence && <span class="muted"> · {t.licence}</span>}</dd></div>
+        </dl>
+        <a class="btn" href="/contact">Free consultation with {first}</a>
+      </aside>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+
+<style>
+  .profile { display: grid; gap: var(--s4); align-items: start; }
+  @media (min-width: 56rem) { .profile { grid-template-columns: 1fr 22rem; } .facts { position: sticky; inset-block-start: calc(var(--header-h) + 1.5rem); } }
+  dl { display: grid; gap: var(--s1); margin-block-end: var(--s2); }
+  dt { font-size: var(--step-0); font-weight: 650; color: var(--muted); }
+  dd { margin: 0.15rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+  .facts .btn { inline-size: 100%; }
+</style>

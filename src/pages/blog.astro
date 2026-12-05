@@ -1,0 +1,14 @@
+---
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import { practice } from '@/data/site';
+---
+<Base title={`Blog | ${practice.name}`} description="Articles from our therapists on relationships, anxiety, parenting and more." noindex>
+  <PageHero title="From our therapists" lede="Practical articles on relationships, anxiety, parenting and more." crumbs={[{ label: 'Blog' }]} />
+  <section class="section">
+    <div class="wrap-narrow prose">
+      <p class="sample-flag">Blog migration is phase 4</p>
+      <p>Posts from the current site move here with their existing URLs, author cards and category filters matching the audience hubs.</p>
+    </div>
+  </section>
+</Base>

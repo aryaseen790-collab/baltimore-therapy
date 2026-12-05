@@ -1,0 +1,31 @@
+---
+interface Props { inverse?: boolean }
+const { inverse = false } = Astro.props;
+---
+<a href="/" class:list={['logo', { inverse }]}>
+  <span class="name">Baltimore <span>Therapy Center</span></span>
+  <span class="tag">Better relationships. Better you.</span>
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--navy);
+    line-height: 1.05;
+  }
+  .name {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 1.3rem;
+    letter-spacing: -0.01em;
+    font-variation-settings: 'SOFT' 100;
+  }
+  .name span { color: var(--blue); }
+  .name { white-space: nowrap; }
+  @media (max-width: 26rem) { .name { font-size: 1.08rem; } .tag { font-size: 0.72rem; } }
+  .tag { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.02em; margin-block-start: 0.2rem; }
+  .inverse, .inverse .name span { color: #fff; }
+  .inverse .tag { color: #d6e2f3; }
+</style>
