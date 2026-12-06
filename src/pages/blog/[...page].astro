@@ -1,0 +1,51 @@
+---
+/**
+ * Blog index at the same URLs as on Wix: /blog, /blog/page/2, ... 15 posts a page in
+ * rows of three; page one opens with the newest post, shown large, above them.
+ */
+import Base from '@/layouts/Base.astro';
+import Banner from '@/components/Banner.astro';
+import PostIndex from '@/components/PostIndex.astro';
+import TopicNav from '@/components/TopicNav.astro';
+import CtaStrip from '@/components/CtaStrip.astro';
+import { getPosts, paginate, topics, type Page, type Topic } from '@/lib/blog';
+import { practice } from '@/data/site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const all = topics(posts);
+  return paginate(posts).map((page) => ({
+    params: { page: page.n === 1 ? undefined : `page/${page.n}` },
+    props: { page, all },
+  }));
+}
+
+const { page, all } = Astro.props as { page: Page; all: Topic[] };
+const { n, pages } = page;
+const title = n === 1 ? 'Blog | Practical posts on therapy, relationships and more' : `Blog, page ${n} of ${pages} | Baltimore Therapy Center`;
+const description = 'Practical posts on therapy, relationships, parenting and mental health from the therapists at the Baltimore Therapy Center.';
+const schema = [{
+  '@type': 'Blog',
+  '@id': `${practice.url}/blog#blog`,
+  name: `${practice.name} Blog`,
+  url: `${practice.url}/blog`,
+  publisher: { '@id': `${practice.url}/#practice` },
+}];
+---
+<Base title={title} description={description} schema={schema}>
+  <Banner title="Blog" subtitle="Practical posts on therapy, relationships and more" />
+
+  <section class="section blog" aria-labelledby="posts-h">
+    <div class="wrap-wide">
+      <h2 id="posts-h" class="visually-hidden">{n === 1 ? 'Latest posts' : `Posts, page ${n}`}</h2>
+      <TopicNav topics={all} />
+      <PostIndex {...page} base="/blog" label="Blog pages" />
+    </div>
+  </section>
+
+  <CtaStrip>Schedule a <strong>free consultation</strong> with an expert therapist in Baltimore today!</CtaStrip>
+</Base>
+
+<style>
+  .blog { background: linear-gradient(180deg, #f5fbff, #fff 30rem); }
+</style>

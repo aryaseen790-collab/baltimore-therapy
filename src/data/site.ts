@@ -4,6 +4,9 @@
  * (captured December 2026) so the rebuild stays true to the original.
  */
 import type { ImageMetadata } from 'astro';
+import { getCollection } from 'astro:content';
+import redirectsFile from '../../public/_redirects?raw';
+import { follow, parseRedirects, tagHref } from '@/lib/urls.mjs';
 import serviceText from './service-text.json';
 
 const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/site/*', { eager: true });
@@ -17,7 +20,7 @@ export function img(file: string): ImageMetadata {
 export const practice = {
   name: 'Baltimore Therapy Center',
   tagline: 'Counseling for individuals, couples & families',
-  url: 'https://baltimoretherapycenter.com',
+  url: 'https://www.baltimoretherapycenter.com',
   phone: { display: '(443) 598-2821', href: 'tel:+14435982821', schema: '+1-443-598-2821' },
   email: 'info@baltimoretherapycenter.com',
   address: {
@@ -47,12 +50,25 @@ export const practice = {
  */
 const built = new Set([
   '/', '/couples-counseling-baltimore', '/staff', '/rates-payments', '/contact', '/faq', '/good-faith-estimate',
+  '/testimonials', '/policies-forms', '/blog', '/forms/dss-referral',
   // Every service page that has a data file in src/data/services/ (rendered by src/pages/[service].astro).
   ...Object.keys(import.meta.glob('./services/*.json')).map((f) => '/' + f.slice('./services/'.length, -'.json'.length)),
+  // Imported articles (src/content/): blog posts sit at the root, as on Wix.
+  ...(await getCollection('blog')).flatMap((p) => [`/${p.id}`, ...p.data.tags.map(tagHref)]),
+  ...(await getCollection('blogposts')).map((p) => `/blogposts/${p.id}`),
+  ...(await getCollection('legal')).map((p) => `/legal/${p.id}`),
 ]);
 const live = 'https://www.baltimoretherapycenter.com';
-export const href = (path: string) => (built.has(path) || path.startsWith('/#') ? path : `${live}${path}`);
-export const isBuilt = (path: string) => built.has(path);
+/** Old addresses (public/_redirects), so links go straight to the final page. */
+const redirects = parseRedirects(redirectsFile);
+/** A link to a page of the site: rebuilt pages stay here; the rest go to the live site until rebuilt. */
+export const href = (path: string) => {
+  if (path.startsWith('/#') || path.startsWith('/_files/')) return path;
+  const to = follow(redirects, path);
+  if (/^https?:/.test(to) || to.startsWith('/_files/')) return to;
+  return built.has(to.replace(/[?#].*$/s, '')) ? to : `${live}${to}`;
+};
+export const isBuilt = (path: string) => built.has(follow(redirects, path));
 
 /** Trust ribbon: same five badges and icons as the original. */
 export const trustBadges = (who = 'clients') => [
@@ -351,6 +367,8 @@ const oldSite = /^https?:\/\/(?:www\.)?baltimoretherapycenter\.com/;
 export const localUrl = (url: string) => {
   if (!oldSite.test(url)) return url;
   const path = url.replace(oldSite, '').replace(/[?#].*$/, '').replace(/\/$/, '') || '/';
+  // The practice's PDFs are copied to public/_files/ugd/, at the same paths as on Wix.
+  if (path.startsWith('/_files/')) return path;
   return href(path);
 };
 /** Same for every link inside a run of HTML; links to other sites get rel="noopener". */

@@ -1,0 +1,67 @@
+# Redirects (Netlify / Cloudflare Pages format: from  to  status). One source of truth:
+# src/data/site.ts and src/lib/markdown-links.mjs also read this file, so links inside the
+# site go straight to the final page instead of through a redirect.
+#
+# Before launch, export the full list from Wix (Dashboard > Marketing & SEO > SEO >
+# URL Redirect Manager) and add any old addresses missing here: once the domain points
+# at this site, Wix stops answering for them.
+
+# Wix 301s, as the live site answered on 2026-12-06 (old WordPress-era addresses still linked from posts)
+/1-marriage-counselor                             /best-marriage-counselor-baltimore  301
+/addiction-recovery                               /addiction-counseling-baltimore  301
+/anger-management                                 /anger-management-baltimore  301
+/boundaries-inside-and-out                        /individual-therapy-baltimore  301
+/catch-cheating-husband                           /signs-of-cheating  301
+/coparenting-baltimore                            /coparenting-counseling-baltimore  301
+/counseling-for-families-baltimore                /family-therapy-baltimore  301
+/counseling-services                              /individual-therapy-baltimore  301
+/couples-counseling-options                       /couples-counseling-baltimore  301
+/couples-counseling-success-story                 /couples-counseling-baltimore  301
+/dog-named-depression                             /depression-sadness  301
+/eight-truths-about-domestic-violence-victims     /are-you-in-an-abusive-relationship  301
+/family-therapy                                   /family-therapy-baltimore  301
+/forms/anger-management-terms                     /legal/anger-management-terms  301
+/four-ways-identify-bad-therapist                 /5-signs-of-a-bad-therapist  301
+/free-consultation                                /free-consultation-post  301
+/friendship-therapy                               /friendship-therapy-baltimore  301
+/how-to-be-married-to-a-man                       /married-woman  301
+/individual-therapy                               /individual-therapy-baltimore  301
+/individuals                                      /individual-therapy-baltimore  301
+/infidelity                                       /infidelity-counseling-baltimore  301
+/infidelity-dealing-with-an-affair                /infidelity-counseling-baltimore  301
+/insurance-and-marriage-counseling                /does-insurance-pay-for-couples-counseling  301
+/intake                                           https://form.jotform.com/223578285701158  301
+/life-coaching                                    /life-coach-baltimore  301
+/long-distance-relationship                       /long-distance-relationships  301
+/love-adultery                                    /can-an-affair-help-the-relationship  301
+/marriage-couples-counseling                      /couples-counseling-baltimore  301
+/modern-communication                             /parent-coaching-baltimore  301
+/online                                           /online-prep  301
+/online-counseling                                /online-prep  301
+/our-staff                                        /staff  301
+/parent-coaching                                  /parent-coaching-baltimore  301
+/parenting-classes                                /parenting-classes-baltimore  301
+/parenting-help-baltimore                         /parent-coaching-baltimore  301
+/psychological-evaluations-for-bariatric-surgery  /psychological-evaluations-bariatric-surgery-baltimore  301
+/ramifications-of-getting-divorced                /ramifications-of-getting-a-divorce  301
+/recover-affair-youre-cheater                     /after-affair  301
+/recovering-affair                                /can-he-cheat-and-still-love-me  301
+/tag/adverse-childhood-experiences                /blog/tags/trauma  301
+/therapy-for-addiction-recovery-in-baltimore      /addiction-counseling-baltimore  301
+/therapy-for-depression-baltimore                 /depression-therapy-baltimore  301
+/time-management-busy-moms-others                 /home-management-baltimore  301
+/weve-moved-and-its-not-easy                      /we-8217-ve-moved-and-it-8217-s-not-easy  301
+/workplace-mediation                              /workplace-mediation-baltimore  301
+
+# Fixes: links that were already broken on the Wix site, and duplicate Wix pages
+/co-parenting              /coparenting-counseling-baltimore  301
+/forms/NPP.pdf             /_files/ugd/85e7be_8d7327f6538e4e0c9c046a26e02a27b7.pdf  301
+/blog/categories/_blog     /blog  301
+/copy-of-family-therapy    /family-therapy-baltimore  301
+
+# --- Guest articles whose Wix addresses held ? : or ’ (written by scripts/wix-import/convert-articles.mjs) ---
+/blogposts/feeling-stressed%3F-print-a-custom-shirt-for-a-creative-mood-boost /blogposts/feeling-stressed-print-a-custom-shirt-for-a-creative-mood-boost 301
+/blogposts/how-to-support-your-child%E2%80%99s-healing-after-trauma-or-abuse /blogposts/how-to-support-your-childs-healing-after-trauma-or-abuse 301
+/blogposts/select-family-science-101%3A-what-it-is-and-why-it-matters--family-science-101%3A-what-it-is-and-why-it-matters /blogposts/select-family-science-101-what-it-is-and-why-it-matters-family-science-101-what-it-is-and-why-it-matters 301
+/blogposts/understanding-the-gottman-method%3A-an-overview-for-couples /blogposts/understanding-the-gottman-method-an-overview-for-couples 301
+# --- end of guest articles ---

@@ -1,11 +1,17 @@
 ---
 import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import Icon from './Icon.astro';
 import { aboutMenu, href, img, practice, whatWeDoMenu } from '@/data/site';
 
-const path = Astro.url.pathname;
+// The build sees /staff.html and /index.html; match against the public paths (/staff, /).
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/(^|\/)index$/, '/');
 const inServices = whatWeDoMenu.some((g) => g.items.some((s) => s.path === path));
 const inAbout = aboutMenu.some((a) => a.path === path);
+// The blog index, topic pages, guest articles and posts (which sit at the root, as on Wix).
+const posts = new Set((await getCollection('blog')).map((p) => `/${p.id}`));
+const inBlog = path === '/blog' || path.startsWith('/blog/') || path.startsWith('/blogposts/') || posts.has(path);
+const blogCurrent = path === '/blog' ? 'page' : undefined;
 const logo = img('baltimore-therapy-center-logo.avif');
 ---
 <header class="site-header">
@@ -24,7 +30,7 @@ const logo = img('baltimore-therapy-center-logo.avif');
         <li><a class="nav-link" href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a></li>
         <li><button type="button" class:list={['nav-link', { active: inServices }]} popovertarget="menu-what" data-hover>What We Do</button></li>
         <li><button type="button" class:list={['nav-link', { active: inAbout }]} popovertarget="menu-about" data-hover style="anchor-name: --about">About</button></li>
-        <li><a class="nav-link" href={href('/blog')}>Blog</a></li>
+        <li><a class:list={['nav-link', { active: inBlog }]} href={href('/blog')} aria-current={blogCurrent}>Blog</a></li>
       </ul>
     </nav>
 
@@ -104,7 +110,7 @@ const logo = img('baltimore-therapy-center-logo.avif');
             </ul>
           </details>
         </li>
-        <li><a href={href('/blog')}>Blog</a></li>
+        <li><a href={href('/blog')} aria-current={blogCurrent}>Blog</a></li>
       </ul>
     </nav>
     <div class="drawer-foot">

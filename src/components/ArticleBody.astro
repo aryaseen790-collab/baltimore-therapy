@@ -1,0 +1,64 @@
+---
+/**
+ * Typography for imported long-form content: blog posts, guest articles and legal pages.
+ * The Markdown comes from src/content/; this sets its reading measure and rhythm.
+ */
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<div class:list={['article', cls]}><slot /></div>
+
+<style>
+  .article { font-size: 1.0625rem; line-height: 1.72; color: var(--ink); }
+  .article > :global(* + *) { margin-block-start: 1.1em; }
+  .article :global(:is(h2, h3, h4)) { color: var(--navy); scroll-margin-block-start: calc(var(--header-h) + 1.5rem); text-wrap: balance; }
+  .article :global(h2) { font-size: var(--step-3); line-height: 1.2; margin-block-start: 2em; }
+  .article :global(h3) { font-size: var(--step-2); line-height: 1.25; margin-block-start: 1.75em; }
+  .article :global(h4) { font-size: 1.125rem; margin-block-start: 1.5em; }
+  .article :global(:is(h2, h3, h4) + *) { margin-block-start: 0.6em; }
+  .article > :global(:first-child) { margin-block-start: 0; }
+
+  .article :global(:is(ul, ol)) { padding-inline-start: 1.4em; }
+  .article :global(li + li) { margin-block-start: 0.45em; }
+  .article :global(li > :is(ul, ol)) { margin-block-start: 0.45em; }
+  .article :global(ul li::marker) { color: var(--blue); }
+  .article :global(ol li::marker) { color: var(--blue); font-weight: 700; }
+
+  .article :global(a:not(.btn)) { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+  .article :global(a:not(.btn):hover) { text-decoration-thickness: 2px; }
+
+  .article :global(img) {
+    inline-size: 100%; block-size: auto; margin-inline: auto; border-radius: 14px;
+    box-shadow: 0 22px 44px -28px rgb(11 42 85 / 0.55);
+  }
+  .article :global(p:has(> img)) { margin-block: 1.75em; }
+  /* Photo credits (Wix figure captions) sit under their image. */
+  .article :global(p > img ~ em) { display: block; margin-block-start: 0.6em; text-align: center; font-size: 0.875rem; color: var(--muted); }
+
+  .article :global(blockquote) {
+    margin-inline: 0; padding: 1rem 1.25rem; border-inline-start: 4px solid var(--cyan);
+    border-radius: 0 12px 12px 0; background: var(--sky); color: var(--navy);
+  }
+  .article :global(hr) { border: 0; block-size: 1px; background: var(--line); margin-block: 2.5em; }
+  /* The small italic "Learn more about..." lines Wix set in tiny headings. */
+  .article :global(.note) { padding: 0.85rem 1.1rem; border-radius: 12px; background: var(--peach); font-size: 0.975rem; }
+
+  .article :global(.table-scroll) { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+  .article :global(table) { inline-size: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.5; }
+  .article :global(:is(th, td)) { padding: 0.7rem 0.9rem; text-align: start; vertical-align: top; border-block-end: 1px solid var(--line); }
+  .article :global(th) { background: var(--sky); color: var(--navy); font-weight: 700; }
+  .article :global(tr:last-child td) { border-block-end: 0; }
+  .article :global(td + td), .article :global(th + th) { border-inline-start: 1px solid var(--line); }
+
+  .article :global(.video) { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--navy); }
+  .article :global(.video iframe) { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; border: 0; }
+  .article :global(iframe.embed) { inline-size: 100%; block-size: 50rem; border: 0; }
+
+  /* Where the original embedded its contact form: a consultation call-out. */
+  .article :global(.post-cta) {
+    display: grid; justify-items: center; gap: 0.9rem; margin-block: 2.25em; padding: clamp(1.25rem, 1rem + 2vw, 2rem);
+    border-radius: 18px; text-align: center; background: linear-gradient(135deg, var(--sky), #e9f7ff 60%, var(--peach));
+    box-shadow: inset 0 0 0 1px rgb(21 81 163 / 0.12);
+  }
+  .article :global(.post-cta-title) { margin: 0; max-inline-size: 26em; color: var(--navy); font-size: var(--step-2); font-weight: 700; line-height: 1.3; }
+</style>

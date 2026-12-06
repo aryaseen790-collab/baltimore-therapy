@@ -1,0 +1,63 @@
+---
+/**
+ * One page of a post listing: the count, the large lead post (page one only), the grid
+ * and the pager. Used by the blog index (/blog) and the topic pages (/blog/tags/<topic>).
+ */
+import PostCard from './PostCard.astro';
+import { pageHref, type Page } from '@/lib/blog';
+
+interface Props extends Page {
+  /** Address of page one; later pages are <base>/page/<n>. */
+  base: string;
+  /** Name for the pager landmark, e.g. "Blog pages". */
+  label: string;
+}
+const { posts, n, pages, total, base, label } = Astro.props;
+const [lead, ...rest] = n === 1 ? posts : [undefined, ...posts];
+// Page links: first, last, and the two either side of the current page.
+const nums = [...new Set([1, n - 2, n - 1, n, n + 1, n + 2, pages])].filter((p) => p >= 1 && p <= pages).sort((a, b) => a - b);
+---
+<p class="count muted">{total} {total === 1 ? 'post' : 'posts'}{n > 1 && <> · page {n} of {pages}</>}</p>
+{lead && <div class="lead reveal"><PostCard post={lead} featured eager headingLevel={3} /></div>}
+{rest.length > 0 && (
+  <ul role="list" class="grid stagger">
+    {rest.filter(Boolean).map((p, i) => <li><PostCard post={p!} headingLevel={3} eager={n > 1 && i < 3} /></li>)}
+  </ul>
+)}
+
+{pages > 1 && (
+  <nav class="pager" aria-label={label}>
+    {n > 1 ? <a class="step" href={pageHref(n - 1, base)} rel="prev"><span aria-hidden="true">←</span> Newer</a> : <span class="step off" aria-hidden="true">← Newer</span>}
+    <ol role="list">
+      {nums.map((p, i) => (
+        <>
+          {i > 0 && p - nums[i - 1]! > 1 && <li class="gap" aria-hidden="true">…</li>}
+          <li>{p === n
+            ? <a href={pageHref(p, base)} aria-current="page" aria-label={`Page ${p}`}>{p}</a>
+            : <a href={pageHref(p, base)} aria-label={`Page ${p}`}>{p}</a>}</li>
+        </>
+      ))}
+    </ol>
+    {n < pages ? <a class="step" href={pageHref(n + 1, base)} rel="next">Older <span aria-hidden="true">→</span></a> : <span class="step off" aria-hidden="true">Older →</span>}
+  </nav>
+)}
+
+<style>
+  .count { margin-block-end: var(--s2); font-size: 0.9375rem; text-align: center; }
+  .lead { margin-block-end: var(--s3); }
+  .grid { display: grid; gap: clamp(1.25rem, 0.8rem + 1.5vw, 2rem); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+  .grid > li { display: grid; }
+
+  .pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.75rem 1.25rem; margin-block-start: var(--s4); }
+  .pager ol { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
+  .pager ol a {
+    display: grid; place-items: center; min-inline-size: 2.75rem; block-size: 2.75rem; padding-inline: 0.5rem;
+    border-radius: 999px; font-weight: 600; text-decoration: none; color: var(--blue); transition: background-color 0.2s, color 0.2s;
+  }
+  .pager ol a:hover { background: var(--sky); }
+  .pager ol a[aria-current='page'] { background: var(--blue); color: #fff; }
+  .gap { display: grid; place-items: center; min-inline-size: 1.5rem; color: var(--muted); }
+  .step { display: inline-flex; align-items: center; gap: 0.4rem; min-block-size: 2.75rem; padding-inline: 1rem; border: 1px solid var(--line); border-radius: 999px; font-weight: 600; text-decoration: none; color: var(--blue); }
+  a.step:hover { border-color: var(--blue); background: var(--sky); }
+  .step.off { color: var(--muted); border-style: dashed; opacity: 0.8; }
+</style>

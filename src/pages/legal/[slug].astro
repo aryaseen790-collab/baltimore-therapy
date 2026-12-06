@@ -1,0 +1,118 @@
+---
+/**
+ * Terms, consents and policies (/legal/<slug>), from src/content/legal/<slug>.md.
+ * Long documents get an "On this page" index and a print button.
+ */
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import ArticleBody from '@/components/ArticleBody.astro';
+import { practice } from '@/data/site';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('legal');
+  return docs.map((doc) => ({ params: { slug: doc.id }, props: { doc } }));
+}
+
+const { doc } = Astro.props as { doc: CollectionEntry<'legal'> };
+const { Content, headings } = await render(doc);
+const d = doc.data;
+const toc = headings.filter((h) => h.depth === 2);
+// Some originals set every heading in capitals; the index reads better in sentence case.
+const label = (t: string) => (t === t.toUpperCase() ? t.charAt(0) + t.slice(1).toLowerCase() : t);
+const schema = [{
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: practice.url },
+    { '@type': 'ListItem', position: 2, name: 'Policies & Forms', item: `${practice.url}/policies-forms` },
+    { '@type': 'ListItem', position: 3, name: d.title },
+  ],
+}];
+---
+<Base title={`${d.title} | Baltimore Therapy Center`} description={d.description} schema={schema}>
+  <header class="doc-head">
+    <div class="wrap-wide">
+      <nav aria-label="Breadcrumb" class="crumbs">
+        <ol role="list"><li><a href="/">Home</a></li><li><a href="/policies-forms">Policies &amp; Forms</a></li><li aria-current="page">{d.title}</li></ol>
+      </nav>
+      <h1>{d.title}</h1>
+      {(d.updated || d.effective) && (
+        <p class="dates">
+          {d.updated && <span>Last updated: {d.updated}</span>}
+          {d.effective && <span>Effective: {d.effective}</span>}
+        </p>
+      )}
+      <button type="button" class="print" data-print>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 3h10v5H7zM5 9h14a2 2 0 0 1 2 2v6h-4v4H7v-4H3v-6a2 2 0 0 1 2-2zm4 7v3h6v-3z" fill="currentColor" /></svg>
+        Print or save as PDF
+      </button>
+    </div>
+  </header>
+
+  <div class:list={['wrap-wide', 'doc', { 'has-toc': toc.length >= 3 }]}>
+    {toc.length >= 3 && (
+      <nav class="toc" aria-labelledby="toc-h">
+        <details open>
+          <summary id="toc-h">On this page</summary>
+          <ol role="list">
+            {toc.map((h) => <li><a href={`#${h.slug}`}>{label(h.text)}</a></li>)}
+          </ol>
+        </details>
+      </nav>
+    )}
+    <ArticleBody class="doc-body"><Content /></ArticleBody>
+  </div>
+
+  <aside class="questions" aria-label="Questions">
+    <div class="wrap-narrow">
+      <p>Questions about this document? Call <a href={practice.phone.href}>{practice.phone.display}</a> or email <a href={`mailto:${practice.email}`}>{practice.email}</a>.</p>
+      <p><a href="/policies-forms">← All policies &amp; forms</a></p>
+    </div>
+  </aside>
+</Base>
+
+<script>
+  document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+  // The index starts open on wide screens and folded on phones.
+  const toc = document.querySelector<HTMLDetailsElement>('.toc details');
+  if (toc && matchMedia('(max-width: 63.99rem)').matches) toc.open = false;
+</script>
+
+<style>
+  .doc-head { padding-block: clamp(1.5rem, 1rem + 2.5vw, 3rem) var(--s3); background: linear-gradient(180deg, var(--sky), #f4fbff 70%, #fff); }
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; font-size: 0.875rem; color: var(--muted); }
+  .crumbs li { display: inline-flex; gap: 0.5rem; }
+  .crumbs li + li::before { content: '›'; color: var(--blue); }
+  .crumbs a { color: var(--blue); }
+  h1 { margin-block-start: var(--s1); font-size: clamp(2rem, 1.5rem + 2.2vw, 3.25rem); color: var(--navy); letter-spacing: -0.01em; }
+  .dates { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin-block-start: 0.6rem; font-size: 0.9375rem; color: var(--muted); }
+  .print {
+    display: inline-flex; align-items: center; gap: 0.5rem; margin-block-start: var(--s2); min-block-size: 2.75rem; padding: 0.45rem 1rem;
+    border: 1px solid rgb(21 81 163 / 0.35); border-radius: 999px; background: #fff; color: var(--blue); font-size: 0.9375rem; font-weight: 600; cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .print:hover { background: var(--sky); border-color: var(--blue); }
+
+  .doc { padding-block: var(--s3) var(--section); }
+  .has-toc { display: grid; gap: var(--s3); }
+  .doc-body { max-inline-size: 48rem; }
+  .toc { font-size: 0.9375rem; }
+  .toc details { border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+  .toc summary { padding: 0.8rem 1rem; font-weight: 700; color: var(--navy); cursor: pointer; }
+  .toc ol { display: grid; gap: 0.1rem; padding: 0 0.6rem 0.8rem; }
+  .toc a { display: block; padding: 0.35rem 0.5rem; border-inline-start: 2px solid var(--line); border-radius: 0 8px 8px 0; color: var(--ink); text-decoration: none; line-height: 1.35; }
+  .toc a:hover { border-color: var(--blue); background: var(--sky); color: var(--blue); }
+  @media (min-width: 64rem) {
+    .has-toc { grid-template-columns: 17rem minmax(0, 1fr); gap: clamp(2rem, 1rem + 3vw, 4rem); align-items: start; }
+    .toc { position: sticky; inset-block-start: calc(var(--header-h) + 1.5rem); max-block-size: calc(100dvh - var(--header-h) - 3rem); overflow-y: auto; }
+  }
+
+  .questions { padding-block: var(--s3); background: var(--peach); text-align: center; }
+  .questions p + p { margin-block-start: 0.5rem; }
+
+  @media print {
+    :global(.site-header), :global(.site-footer), :global(.sticky-cta), :global(.skip), .print, .toc, .crumbs, .questions { display: none !important; }
+    .doc-head { background: none; padding: 0; }
+    .has-toc { display: block; }
+    .doc { padding: 0; }
+  }
+</style>

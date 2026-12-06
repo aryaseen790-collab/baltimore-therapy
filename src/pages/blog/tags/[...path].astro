@@ -1,0 +1,62 @@
+---
+/**
+ * Topic pages at Wix's addresses: /blog/tags/infidelity, /blog/tags/infidelity/page/2...
+ * Every topic in the posts' front matter (tags) gets one, laid out like the blog index.
+ */
+import Base from '@/layouts/Base.astro';
+import Banner from '@/components/Banner.astro';
+import PostIndex from '@/components/PostIndex.astro';
+import TopicNav from '@/components/TopicNav.astro';
+import CtaStrip from '@/components/CtaStrip.astro';
+import { getPosts, paginate, topics, type Page, type Topic } from '@/lib/blog';
+import { practice } from '@/data/site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const all = topics(posts);
+  return all.flatMap((topic) =>
+    paginate(posts.filter((p) => p.data.tags.includes(topic.name))).map((page) => ({
+      params: { path: page.n === 1 ? topic.slug : `${topic.slug}/page/${page.n}` },
+      props: { topic, page, all },
+    })),
+  );
+}
+
+const { topic, page, all } = Astro.props as { topic: Topic; page: Page; all: Topic[] };
+const { n, pages } = page;
+const title = `${topic.name}${n > 1 ? `, page ${n} of ${pages}` : ''} | Baltimore Therapy Center Blog`;
+const description = `${topic.count} posts on ${topic.name.toLowerCase()} from the therapists at the Baltimore Therapy Center: practical advice you can use today.`;
+const schema = [
+  {
+    '@type': 'CollectionPage',
+    name: `${topic.name} | ${practice.name} Blog`,
+    url: `${practice.url}${topic.href}`,
+    isPartOf: { '@id': `${practice.url}/blog#blog` },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: practice.url },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${practice.url}/blog` },
+      { '@type': 'ListItem', position: 3, name: topic.name },
+    ],
+  },
+];
+---
+<Base title={title} description={description} schema={schema}>
+  <Banner title={topic.name} subtitle={`Posts from our therapists on ${topic.name.toLowerCase()}`} />
+
+  <section class="section blog" aria-labelledby="posts-h">
+    <div class="wrap-wide">
+      <h2 id="posts-h" class="visually-hidden">{topic.name} posts{n > 1 && `, page ${n}`}</h2>
+      <TopicNav topics={all} current={topic.slug} />
+      <PostIndex {...page} base={topic.href} label={`${topic.name} pages`} />
+    </div>
+  </section>
+
+  <CtaStrip>Schedule a <strong>free consultation</strong> with an expert therapist in Baltimore today!</CtaStrip>
+</Base>
+
+<style>
+  .blog { background: linear-gradient(180deg, #f5fbff, #fff 30rem); }
+</style>

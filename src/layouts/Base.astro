@@ -16,9 +16,15 @@ interface Props {
   noindex?: boolean;
   /** Hide the sticky mobile CTA (on the contact page itself). */
   hideStickyCta?: boolean;
+  /** Social share image (a path or URL) and page type, for blog posts. */
+  image?: string | undefined;
+  type?: 'website' | 'article';
 }
-const { title, description, schema = [], noindex = false, hideStickyCta = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site).href.replace(/\/$/, '') || practice.url;
+const { title, description, schema = [], noindex = false, hideStickyCta = false, image, type = 'website' } = Astro.props;
+const shareImage = image ? new URL(image, Astro.site).href : undefined;
+// With build.format 'file', the build sees /staff.html and /index.html; the public URLs are /staff and /.
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/(^|\/)index$/, '/');
+const canonical = new URL(path, Astro.site).href.replace(/\/$/, '');
 const a = practice.address;
 const business = {
   '@type': 'MedicalBusiness',
@@ -52,12 +58,13 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [business, ...schem
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#1551a3" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:site_name" content={practice.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    {shareImage && <meta property="og:image" content={shareImage} />}
+    <meta name="twitter:card" content={shareImage ? 'summary_large_image' : 'summary'} />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <!-- Analytics, if added: never on /contact (the form page). -->
   </head>

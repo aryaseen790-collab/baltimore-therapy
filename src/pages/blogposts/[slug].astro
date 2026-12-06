@@ -1,0 +1,85 @@
+---
+/**
+ * Guest articles from the old site's "blogposts" collection (/blogposts/<slug>),
+ * from src/content/blogposts/<slug>.md. Same reading layout as the blog, without a byline.
+ */
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
+import Base from '@/layouts/Base.astro';
+import ArticleBody from '@/components/ArticleBody.astro';
+import CtaStrip from '@/components/CtaStrip.astro';
+import PostCard from '@/components/PostCard.astro';
+import { getPosts } from '@/lib/blog';
+import { practice } from '@/data/site';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('blogposts');
+  return docs.map((doc) => ({ params: { slug: doc.id }, props: { doc } }));
+}
+
+const { doc } = Astro.props as { doc: CollectionEntry<'blogposts'> };
+const { Content } = await render(doc);
+const d = doc.data;
+const latest = (await getPosts()).slice(0, 3);
+const share = d.cover ? (await getImage({ src: d.cover, width: 1200, format: 'jpg', quality: 75 })).src : undefined;
+const schema = [
+  {
+    '@type': 'Article',
+    headline: d.title,
+    description: d.description,
+    mainEntityOfPage: `${practice.url}/blogposts/${doc.id}`,
+    publisher: { '@id': `${practice.url}/#practice` },
+    ...(share && { image: new URL(share, practice.url).href }),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: practice.url },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${practice.url}/blog` },
+      { '@type': 'ListItem', position: 3, name: d.title },
+    ],
+  },
+];
+---
+<Base title={`${d.title} | Baltimore Therapy Center`} description={d.description} schema={schema} image={share} type="article">
+  <article>
+    <header class="head">
+      <div class="wrap-narrow">
+        <nav aria-label="Breadcrumb" class="crumbs">
+          <ol role="list"><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li><li aria-current="page">{d.title}</li></ol>
+        </nav>
+        <h1>{d.title}</h1>
+      </div>
+    </header>
+    <div class="wrap-narrow body">
+      <ArticleBody><Content /></ArticleBody>
+      <p class="back"><a href="/blog"><span aria-hidden="true">←</span> Back to the blog</a></p>
+    </div>
+  </article>
+
+  <CtaStrip>Schedule a <strong>free consultation</strong> with an expert therapist in Baltimore today!</CtaStrip>
+
+  <section class="section more" aria-labelledby="latest-h">
+    <div class="wrap-wide">
+      <h2 id="latest-h" class="center">Latest from our therapists</h2>
+      <ul role="list" class="grid stagger">
+        {latest.map((p) => <li><PostCard post={p} headingLevel={3} /></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head { padding-block: clamp(1.5rem, 1rem + 2.5vw, 3rem) var(--s3); background: linear-gradient(180deg, var(--sky), #f4fbff 70%, #fff); }
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; font-size: 0.875rem; color: var(--muted); }
+  .crumbs li { display: inline-flex; gap: 0.5rem; min-inline-size: 0; }
+  .crumbs li + li::before { content: '›'; color: var(--blue); }
+  .crumbs li[aria-current] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-inline-size: 22rem; }
+  .crumbs a { color: var(--blue); }
+  h1 { margin-block-start: var(--s1); font-size: clamp(2rem, 1.55rem + 2vw, 3rem); line-height: 1.12; color: var(--navy); letter-spacing: -0.01em; }
+  .body { padding-block: var(--s2) var(--section); }
+  .back { margin-block-start: var(--s4); font-weight: 600; }
+  .more { background: #f6fbff; }
+  .grid { display: grid; gap: clamp(1.25rem, 0.8rem + 1.5vw, 2rem); margin-block-start: var(--s3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+  .grid > li { display: grid; }
+</style>

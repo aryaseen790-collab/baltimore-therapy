@@ -1,0 +1,151 @@
+---
+/**
+ * A blog post, at the same root-level URL it had on Wix (/how-to-deal-with-toxic-parents).
+ * Content: src/content/blog/<slug>.md. Byline, dates and topics come from its front matter.
+ */
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import ArticleBody from '@/components/ArticleBody.astro';
+import PostCard from '@/components/PostCard.astro';
+import CtaStrip from '@/components/CtaStrip.astro';
+import { author, getPosts, longDate, related, tagHref, type Post } from '@/lib/blog';
+import { practice } from '@/data/site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { post: post.id }, props: { post, more: related(post, posts) } }));
+}
+
+const { post, more } = Astro.props as { post: Post; more: Post[] };
+const { Content } = await render(post);
+const d = post.data;
+const by = author(d.author);
+const url = `${practice.url}/${post.id}`;
+const edited = d.updated.toDateString() !== d.published.toDateString();
+// A 1200px JPEG of the cover for link previews (social sites don't all read WebP).
+const share = d.cover ? (await getImage({ src: d.cover, width: 1200, format: 'jpg', quality: 75 })).src : undefined;
+const schema = [
+  {
+    '@type': 'BlogPosting',
+    '@id': `${url}#post`,
+    headline: d.title,
+    description: d.description,
+    datePublished: d.published.toISOString(),
+    dateModified: d.updated.toISOString(),
+    author: by.href ? { '@type': 'Person', name: d.author, url: `${practice.url}${by.href}` } : { '@id': `${practice.url}/#practice` },
+    publisher: { '@id': `${practice.url}/#practice` },
+    mainEntityOfPage: url,
+    isPartOf: { '@id': `${practice.url}/blog#blog` },
+    ...(d.tags.length && { keywords: d.tags.join(', ') }),
+    ...(share && { image: new URL(share, practice.url).href }),
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: practice.url },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${practice.url}/blog` },
+      { '@type': 'ListItem', position: 3, name: d.title },
+    ],
+  },
+];
+const title = `${d.seoTitle ?? d.title} | Baltimore Therapy Center`;
+---
+<Base title={title} description={d.description} schema={schema} image={share} type="article">
+  <article class="post">
+    <header class="post-head">
+      <div class="wrap-narrow">
+        <nav aria-label="Breadcrumb" class="crumbs">
+          <ol role="list"><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li><li aria-current="page">{d.title}</li></ol>
+        </nav>
+        {d.tags.length > 0 && <p class="topics enter">{d.tags.map((t, i) => <>{i > 0 && ' · '}<a href={tagHref(t)}>{t}</a></>)}</p>}
+        <h1 class="enter enter-2">{d.title}</h1>
+        <div class="byline enter enter-3">
+          <Image src={by.photo} alt="" width={48} height={48} class="avatar" loading="eager" />
+          <p>
+            <span class="who">{by.href ? <a href={by.href}>{by.name}</a> : by.name}</span>
+            <span class="meta">
+              <time datetime={d.published.toISOString()}>{longDate(d.published)}</time>
+              {d.readTime && <> · {d.readTime} min read</>}
+              {edited && <> · Updated <time datetime={d.updated.toISOString()}>{longDate(d.updated)}</time></>}
+            </span>
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap-narrow body">
+      <ArticleBody><Content /></ArticleBody>
+
+      {by.href && (
+        <aside class="author" aria-label="About the author">
+          <Image src={by.photo} alt="" width={88} height={88} class="author-photo" />
+          <div>
+            <p class="author-kicker">Written by</p>
+            <p class="author-name">{by.name}{by.role && <span>, {by.role.split(',')[0]}</span>}</p>
+            <p class="author-link"><a href={by.href}>Meet {by.name.split(' ')[0]} and book a free consultation <span aria-hidden="true">→</span></a></p>
+          </div>
+        </aside>
+      )}
+    </div>
+  </article>
+
+  <CtaStrip>Schedule a <strong>free consultation</strong> with an expert therapist in Baltimore today!</CtaStrip>
+
+  {more.length > 0 && (
+    <section class="section more" aria-labelledby="more-h">
+      <div class="wrap-wide">
+        <h2 id="more-h" class="center">Keep reading</h2>
+        <ul role="list" class="more-grid stagger">
+          {more.map((p) => <li><PostCard post={p} headingLevel={3} /></li>)}
+        </ul>
+        <p class="btn-row"><a class="btn" href="/blog">See all posts</a></p>
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .post-head { padding-block: clamp(1.5rem, 1rem + 2.5vw, 3rem) var(--s3); background: linear-gradient(180deg, var(--sky), #f4fbff 70%, #fff); }
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; font-size: 0.875rem; color: var(--muted); }
+  .crumbs li { display: inline-flex; gap: 0.5rem; min-inline-size: 0; }
+  .crumbs li + li::before { content: '›'; color: var(--blue); }
+  .crumbs li[aria-current] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-inline-size: 22rem; }
+  .crumbs a { color: var(--blue); }
+  .topics { margin-block-start: var(--s2); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); }
+  .topics a { color: inherit; text-decoration: underline; text-decoration-color: rgb(21 81 163 / 0.35); text-underline-offset: 0.25em; }
+  .topics a:hover { text-decoration-color: currentColor; }
+  h1 { margin-block-start: 0.5rem; font-size: clamp(2rem, 1.55rem + 2vw, 3rem); line-height: 1.12; color: var(--navy); letter-spacing: -0.01em; }
+  .byline { display: flex; align-items: center; gap: 0.8rem; margin-block-start: var(--s2); }
+  .avatar { inline-size: 3rem; block-size: 3rem; border-radius: 50%; object-fit: cover; background: #fff; box-shadow: 0 0 0 3px #fff, 0 6px 14px -6px rgb(11 42 85 / 0.5); }
+  .byline p { display: grid; line-height: 1.35; }
+  .who { font-weight: 700; color: var(--ink); }
+  .who a { color: var(--blue); text-decoration: none; }
+  .who a:hover { text-decoration: underline; }
+  .meta { font-size: 0.875rem; color: var(--muted); }
+
+  .body { padding-block: var(--s3) var(--section); }
+
+  .author {
+    display: flex; align-items: center; gap: 1.1rem; margin-block-start: var(--s4); padding: 1.25rem 1.4rem;
+    border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(135deg, #fff, #f3faff);
+  }
+  .author-photo { flex: none; inline-size: 5.5rem; block-size: 5.5rem; border-radius: 50%; object-fit: cover; background: var(--sky); }
+  .author-kicker { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); }
+  .author-name { font-size: 1.1875rem; font-weight: 700; color: var(--navy); }
+  .author-name span { font-weight: 400; color: var(--muted); font-size: 1rem; }
+  .author-link { margin-block-start: 0.25rem; font-size: 0.9375rem; }
+  .author-link a { font-weight: 600; }
+  @media (max-width: 30rem) { .author { flex-direction: column; text-align: center; } }
+
+  .more { background: #f6fbff; }
+  .more-grid { display: grid; gap: clamp(1.25rem, 0.8rem + 1.5vw, 2rem); margin-block-start: var(--s3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+  .more-grid > li { display: grid; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .enter { animation: rise 0.7s var(--ease) both; }
+    .enter-2 { animation-delay: 0.08s; }
+    .enter-3 { animation-delay: 0.16s; }
+    @keyframes rise { from { opacity: 0; translate: 0 0.75rem; } }
+  }
+</style>

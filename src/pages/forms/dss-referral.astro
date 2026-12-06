@@ -1,0 +1,16 @@
+---
+/** DSS referral: on the old site, a page with a single button to this Google Form. */
+import Base from '@/layouts/Base.astro';
+import Banner from '@/components/Banner.astro';
+
+const form = 'https://docs.google.com/forms/d/e/1FAIpQLSc6CeJJmCQEhpr-6Gwf3P1HqhmSg_jl0SiLW60h6Z_WVBZemg/viewform';
+---
+<Base title="DSS referral | Baltimore Therapy Center" description="Referral form for the Department of Social Services (DSS) to refer a client to the Baltimore Therapy Center.">
+  <Banner title="DSS referral" />
+  <section class="section">
+    <div class="wrap-narrow center">
+      <p>The referral form opens in Google Forms.</p>
+      <p class="btn-row"><a class="btn" href={form} rel="noopener">Open the DSS referral form</a></p>
+    </div>
+  </section>
+</Base>

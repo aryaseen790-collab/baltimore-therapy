@@ -1,0 +1,56 @@
+---
+/**
+ * Topic chips above a post listing: "All posts" plus every topic, most posts first.
+ * One row that scrolls sideways on narrow screens, with soft edges hinting there is more.
+ */
+import type { Topic } from '@/lib/blog';
+
+interface Props {
+  topics: Topic[];
+  /** Slug of the topic being shown; none on the main blog index. */
+  current?: string | undefined;
+}
+const { topics, current } = Astro.props;
+---
+<nav class="topics" aria-label="Blog topics">
+  <ul role="list">
+    <li><a href="/blog" aria-current={current ? undefined : 'page'}>All posts</a></li>
+    {topics.map((t) => (
+      <li><a href={t.href} aria-current={t.slug === current ? 'page' : undefined}>{t.name} <span class="n">{t.count}</span></a></li>
+    ))}
+  </ul>
+</nav>
+
+<script>
+  // Narrow screens: start the row with the current topic in view (sideways only, no page jump).
+  for (const list of document.querySelectorAll<HTMLElement>('.topics ul')) {
+    const current = list.querySelector<HTMLElement>('[aria-current="page"]')?.parentElement;
+    if (current && list.scrollWidth > list.clientWidth) list.scrollLeft = current.offsetLeft - (list.clientWidth - current.offsetWidth) / 2;
+  }
+</script>
+
+<style>
+  .topics {
+    margin-block-end: var(--s3);
+    mask-image: linear-gradient(90deg, transparent, #000 1rem, #000 calc(100% - 2.5rem), transparent);
+  }
+  .topics ul {
+    position: relative; display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.35rem 2.5rem 0.6rem 1rem;
+    scroll-padding-inline: 1rem; scrollbar-width: thin;
+  }
+  @media (min-width: 64rem) {
+    .topics { mask-image: none; }
+    .topics ul { flex-wrap: wrap; justify-content: center; overflow: visible; padding-inline: 0; }
+  }
+  .topics li { flex: none; }
+  .topics a {
+    display: inline-flex; align-items: center; gap: 0.45rem; min-block-size: 2.5rem; padding-inline: 1rem;
+    border: 1px solid var(--line); border-radius: 999px; background: #fff;
+    font-size: 0.9375rem; font-weight: 600; color: var(--navy); text-decoration: none; white-space: nowrap;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .topics a:hover { border-color: var(--blue); color: var(--blue); }
+  .topics a[aria-current='page'] { border-color: var(--blue); background: var(--blue); color: #fff; }
+  .n { font-size: 0.8125rem; font-weight: 500; color: var(--muted); }
+  [aria-current='page'] .n { color: rgb(255 255 255 / 0.85); }
+</style>

@@ -1,0 +1,162 @@
+---
+/**
+ * Testimonials: the original's slideshow of client words (src/data/testimonials.json),
+ * rebuilt as a swipeable carousel. Every slide is in the page, so all reviews can be read
+ * without JavaScript, by keyboard (arrow keys scroll the strip) and by screen readers.
+ * It never moves on its own.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from '@/layouts/Base.astro';
+import Banner from '@/components/Banner.astro';
+import CtaStrip from '@/components/CtaStrip.astro';
+import { img } from '@/data/site';
+import reviews from '@/data/testimonials.json';
+
+const photos = import.meta.glob<{ default: ImageMetadata }>('/src/assets/testimonials/*', { eager: true });
+const photo = (f: string) => photos[`/src/assets/testimonials/${f}`]!.default;
+---
+<Base title="Testimonials | Best Therapists in Baltimore are at the Baltimore Therapy Center" description="Read what clients say about counseling with the therapists at the Baltimore Therapy Center: couples, individuals and families in Baltimore and across Maryland.">
+  <Banner title="Testimonials" image={img('banner-testimonials.jpg')} />
+
+  <section class="section reviews" aria-labelledby="reviews-h">
+    <div class="wrap-wide">
+      <h2 id="reviews-h" class="visually-hidden">What our clients say</h2>
+      <div class="carousel reveal" role="region" aria-roledescription="carousel" aria-label="Client testimonials">
+        <button type="button" class="nav prev" data-step="-1" aria-label="Previous testimonial">
+          <svg viewBox="0 0 21 41" aria-hidden="true"><path d="M20.3 40.8 0 20.5 20.3.2l.7.7L1.3 20.5 21 40.1z" /></svg>
+        </button>
+        <div class="track" tabindex="0">
+          {reviews.map((r, i) => (
+            <div class="slide" id={`t${i + 1}`} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${reviews.length}`}>
+              <figure>
+                <div class="who">
+                  <Image src={photo(r.photo)} alt="" width={200} height={200} class="face" loading={i < 2 ? 'eager' : 'lazy'} />
+                  <figcaption>{r.name}</figcaption>
+                </div>
+                <blockquote class:list={{ short: r.quote.join(' ').length < 120 }}>
+                  {r.quote.map((p, j) => (
+                    <p>{j === 0 && <span aria-hidden="true">“</span>}{p}{j === r.quote.length - 1 && <span aria-hidden="true">”</span>}</p>
+                  ))}
+                </blockquote>
+              </figure>
+            </div>
+          ))}
+        </div>
+        <button type="button" class="nav next" data-step="1" aria-label="Next testimonial">
+          <svg viewBox="0 0 21 41" aria-hidden="true"><path d="M20.3 40.8 0 20.5 20.3.2l.7.7L1.3 20.5 21 40.1z" /></svg>
+        </button>
+        <ol role="list" class="dots">
+          {reviews.map((r, i) => <li><a href={`#t${i + 1}`} aria-label={`Testimonial ${i + 1}: ${r.name}`} aria-current={i === 0 ? 'true' : undefined}></a></li>)}
+        </ol>
+        <p class="counter" aria-hidden="true"><span data-current>1</span> / {reviews.length}</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaStrip label="Speak with a therapist">Schedule a <strong>free consultation</strong> with an expert therapist in Baltimore today!</CtaStrip>
+</Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.carousel');
+  const track = root?.querySelector<HTMLElement>('.track');
+  if (root && track) {
+    const slides = [...track.querySelectorAll<HTMLElement>('.slide')];
+    const dots = [...root.querySelectorAll<HTMLAnchorElement>('.dots a')];
+    const counter = root.querySelector('[data-current]');
+    let current = 0;
+    const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+    const go = (i: number) => {
+      const n = (i + slides.length) % slides.length; // wraps round, like the original
+      track.scrollTo({ left: n * track.clientWidth, behavior: smooth() });
+    };
+    root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => go(current + Number(b.dataset.step))));
+    dots.forEach((d, i) => d.addEventListener('click', (e) => { e.preventDefault(); go(i); }));
+
+    // On phones the strip takes the height of the review on show, not of the longest one.
+    const narrow = matchMedia('(max-width: 40rem)');
+    const fit = () => {
+      track.classList.toggle('fit', narrow.matches);
+      track.style.blockSize = narrow.matches ? `${slides[current]!.offsetHeight}px` : '';
+    };
+    // Keep the dots and counter in step with whatever is showing (swipe, scroll, buttons).
+    const update = () => {
+      const i = Math.min(slides.length - 1, Math.max(0, Math.round(track.scrollLeft / track.clientWidth)));
+      if (i === current) return;
+      current = i;
+      dots.forEach((d, j) => (j === current ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+      if (counter) counter.textContent = String(current + 1);
+      fit();
+    };
+    let frame = 0;
+    track.addEventListener('scroll', () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(update); }, { passive: true });
+    narrow.addEventListener('change', fit);
+    addEventListener('resize', fit);
+    fit();
+  }
+</script>
+
+<style>
+  .reviews { background: radial-gradient(60rem 30rem at 50% 0%, #eef8ff, #fff 70%); }
+  .carousel {
+    position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'prev track next' '. dots .' '. counter .';
+    align-items: center; column-gap: clamp(0.5rem, 0.2rem + 1.5vw, 2rem);
+  }
+  .track {
+    grid-area: track; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    scrollbar-width: none; border-radius: 22px;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .track.fit { align-items: flex-start; overflow-y: hidden; transition: block-size 0.35s var(--ease); }
+  .track.fit figure { block-size: auto; }
+  .track:focus-visible { outline-offset: 6px; }
+  @media (prefers-reduced-motion: no-preference) { .track { scroll-behavior: smooth; } }
+  .slide { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; display: grid; justify-items: center; padding: clamp(0.5rem, 0.3rem + 1vw, 1rem); }
+
+  figure {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1.5rem, 1rem + 2.5vw, 3.5rem); align-items: center;
+    /* Every card takes the height of the longest review, so the arrows and dots stay put. */
+    inline-size: min(100%, 56rem); block-size: 100%; padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); border-radius: 22px; background: #fff;
+    box-shadow: 0 30px 60px -40px rgb(11 42 85 / 0.55), 0 0 0 1px rgb(21 81 163 / 0.08);
+  }
+  .who { display: grid; justify-items: center; gap: 0.9rem; }
+  .face { inline-size: clamp(7.5rem, 5rem + 8vw, 12.5rem); block-size: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 6px var(--sky), 0 16px 30px -18px rgb(11 42 85 / 0.6); }
+  figcaption { font-size: 1.375rem; font-weight: 700; color: var(--ink); text-align: center; }
+  blockquote { margin: 0; position: relative; font-size: 1.0625rem; line-height: 1.75; color: var(--ink); }
+  blockquote::before {
+    content: '“'; position: absolute; inset: -2.6rem auto auto -0.6rem; font-family: Georgia, serif; font-size: 6rem; line-height: 1;
+    color: var(--cyan); opacity: 0.35; pointer-events: none;
+  }
+  blockquote p + p { margin-block-start: 0.8em; }
+  blockquote.short { font-size: var(--step-3); line-height: 1.35; font-weight: 600; color: var(--navy); }
+  @media (max-width: 40rem) {
+    figure { grid-template-columns: 1fr; text-align: center; }
+    blockquote::before { inset-inline-start: 50%; translate: -50% 0; }
+  }
+
+  .nav {
+    display: grid; place-items: center; inline-size: 3rem; block-size: 3rem; padding: 0; border: 0; border-radius: 50%;
+    background: #fff; color: var(--ink); cursor: pointer; box-shadow: 0 8px 20px -10px rgb(11 42 85 / 0.5);
+    transition: background-color 0.2s, color 0.2s, translate 0.2s var(--ease);
+  }
+  .nav svg { inline-size: 0.8rem; block-size: 1.6rem; fill: currentColor; }
+  .next svg { scale: -1 1; }
+  .prev { grid-area: prev; }
+  .next { grid-area: next; }
+  @media (hover: hover) {
+    .nav:hover { background: var(--blue); color: #fff; }
+    .prev:hover { translate: -2px 0; }
+    .next:hover { translate: 2px 0; }
+  }
+  @media (max-width: 40rem) {
+    .carousel { grid-template-areas: 'track track track' 'prev dots next' '. counter .'; row-gap: 1rem; }
+  }
+
+  .dots { grid-area: dots; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.15rem; margin-block-start: var(--s2); }
+  .dots a { display: grid; place-items: center; inline-size: 1.5rem; block-size: 1.5rem; }
+  .dots a::before { content: ''; inline-size: 0.5rem; block-size: 0.5rem; border-radius: 999px; background: #9aa4b2; transition: inline-size 0.3s var(--ease), background-color 0.3s; }
+  .dots a:hover::before { background: var(--blue); }
+  .dots a[aria-current]::before { inline-size: 1.25rem; background: var(--blue); }
+  @media (max-width: 40rem) { .dots { margin: 0; } .dots li:not(:has([aria-current])) { display: none; } .dots li:has([aria-current]) a::before { inline-size: 1.25rem; } }
+  .counter { grid-area: counter; margin-block-start: 0.35rem; text-align: center; font-size: 0.875rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+</style>

@@ -7,8 +7,18 @@ import { AxeBuilder } from '@axe-core/playwright';
 import { mkdir, readdir } from 'node:fs/promises';
 
 const base = process.env.BASE_URL ?? 'http://localhost:4321';
-const services = (await readdir('src/data/services')).filter((f) => f.endsWith('.json')).map((f) => '/' + f.slice(0, -5));
-const pages = ['/', '/couples-counseling-baltimore', '/staff', '/rates-payments', '/contact', '/faq', '/good-faith-estimate', '/404', ...services];
+const slugs = async (dir, ext) => (await readdir(dir)).filter((f) => f.endsWith(ext)).map((f) => f.slice(0, -ext.length));
+const services = (await slugs('src/data/services', '.json')).map((s) => '/' + s);
+const legal = (await slugs('src/content/legal', '.md')).map((s) => '/legal/' + s);
+const guest = (await slugs('src/content/blogposts', '.md')).map((s) => '/blogposts/' + s);
+// 217 blog posts share one template: by default check a sample that covers every kind of
+// content (videos, embeds, call-outs, captions, quotes, no cover photo). ALL_POSTS=1 checks them all.
+const allPosts = (await slugs('src/content/blog', '.md')).map((s) => '/' + s);
+const samplePosts = ['/how-to-deal-with-toxic-parents', '/depression-sadness', '/normal-relationship-age-gap', '/why-uncertainty-causes-anxiety',
+  '/five-love-languages-receiving-gifts', '/words-for-private-parts', '/parenting-issue-children-ipads', '/reddit-marriage-counseling'];
+const posts = process.env.ALL_POSTS ? allPosts : samplePosts;
+const pages = ['/', '/couples-counseling-baltimore', '/staff', '/rates-payments', '/contact', '/faq', '/good-faith-estimate', '/404', ...services,
+  '/testimonials', '/policies-forms', '/forms/dss-referral', '/blog', '/blog/page/2', '/blog/page/15', '/blog/tags/infidelity', '/blog/tags/marriage-relationships/page/2', ...legal, ...guest, ...posts];
 const viewports = { desktop: { width: 1280, height: 800 }, mobile: { width: 390, height: 844 } };
 
 await mkdir('screenshots', { recursive: true });
