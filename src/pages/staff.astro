@@ -28,9 +28,9 @@ const people = team.map((c) => ({
         const email = `${c.first.toLowerCase()}@baltimoretherapycenter.com`;
         const photo = img(c.photo);
         return (
-          <li class="card member" id={c.first.toLowerCase()}>
+          <li class="card member reveal" id={c.first.toLowerCase()}>
             <div class="aside">
-              <Image src={photo} alt={`${c.name}, ${c.credentials}`} widths={[240, 480]} sizes="15rem" class="photo" />
+              <span class="photo-wrap"><Image src={photo} alt={`${c.name}, ${c.credentials}`} widths={[240, 480]} sizes="15rem" class="photo" /></span>
               <a href={`mailto:${email}`}>{email}</a>
               <a class="consult" href="/contact">Free Consultation with {c.first}</a>
               {c.license && <p class="license">MD license #{c.license}</p>}
@@ -48,7 +48,7 @@ const people = team.map((c) => ({
               {c.bio.map((p) => <p>{p}</p>)}
               {c.note && <p class="note">{c.note}</p>}
               <h3 class="help">You want to meet with {c.first} if you need help with:</h3>
-              <ul role="list" class="help-list">
+              <ul role="list" class="help-list stagger">
                 {c.helpWith.map((h) => (
                   <li>{h.path ? <a href={href(h.path)}>{h.label}</a> : h.label}</li>
                 ))}
@@ -63,16 +63,22 @@ const people = team.map((c) => ({
 
 <style>
   .team { background: var(--sky); }
-  .list { display: grid; gap: var(--s4); }
-  .member { display: grid; grid-template-columns: 15rem 1fr; gap: var(--s4); padding: var(--s4) clamp(1.25rem, 3vw, 3rem); border-radius: 0; }
+  .list { display: grid; gap: var(--s3); }
+  .member { display: grid; grid-template-columns: 15rem 1fr; gap: clamp(2rem, 1rem + 3vw, 3.5rem); padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); border-radius: 14px; box-shadow: 0 24px 50px -32px rgb(11 42 85 / 0.5); scroll-margin-block-start: calc(var(--header-h) + 1rem); }
   @media (max-width: 52rem) { .member { grid-template-columns: 1fr; gap: var(--s3); } .aside { justify-self: center; } }
-  .aside { display: grid; justify-items: center; align-content: start; gap: 0.6rem; inline-size: 15rem; text-align: center; font-size: 0.95rem; }
+  .aside { display: grid; justify-items: center; align-content: start; gap: 0.7rem; inline-size: 15rem; text-align: center; font-size: 0.95rem; }
+  /* On wide screens the photo and booking box stay in view while the bio scrolls. */
+  @media (min-width: 52rem) { .aside { position: sticky; inset-block-start: calc(var(--header-h) + 1.5rem); align-self: start; } }
+  .photo-wrap { display: block; inline-size: 100%; overflow: hidden; border-radius: 10px; }
+  .photo { transition: transform 0.5s var(--ease); }
+  .member:hover .photo { transform: scale(1.04); }
   .photo { inline-size: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
   .consult {
     display: inline-block; padding: 0.55rem 1.2rem; border-radius: 999px;
     background: var(--staff-blue); color: #fff; text-decoration: none; letter-spacing: 0.03em;
   }
-  .consult:hover { background: var(--blue); color: #fff; }
+  .consult { transition: background-color 0.2s, transform 0.2s var(--ease); }
+  .consult:hover { background: var(--blue); color: #fff; transform: translateY(-2px); }
   .license { font-style: italic; font-size: 0.85rem; }
   .avail {
     inline-size: 100%; text-align: start; margin-block-start: var(--s1); padding: var(--s1);
@@ -88,6 +94,8 @@ const people = team.map((c) => ({
   .note { font-style: italic; }
   .help { text-transform: uppercase; font-size: 1.1rem; margin-block-start: var(--s3); }
   .help-list { display: grid; gap: 0.9rem; font-weight: 700; }
+  .help-list li { transition: transform 0.2s var(--ease); }
+  .help-list li:hover { transform: translateX(4px); }
   .help-list li::before { content: '➤'; color: var(--cyan); margin-inline-end: 0.5rem; }
   .help-list a { color: #1a0dab; }
 </style>

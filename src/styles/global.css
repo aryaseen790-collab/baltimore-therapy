@@ -44,7 +44,7 @@
     --step-0: 0.9375rem;
 
     --s-1: 0.25rem; --s0: 0.5rem; --s1: 1rem; --s2: 1.5rem; --s3: 2rem; --s4: 3rem; --s5: 4rem;
-    --section: clamp(3rem, 2.4rem + 2.6vw, 4.5rem);
+    --section: clamp(3.5rem, 2.6rem + 3.2vw, 5.5rem);
     --gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
     --wrap: 62rem;
     --measure: 70ch;
@@ -91,30 +91,44 @@
   .band-blue { background: var(--blue); color: #fff; }
   .band-blue :is(h1, h2, h3) { color: #fff; }
   .center { text-align: center; }
+  /* Centred running text reads best at a narrower measure. */
+  .center > p:not(.btn-row) { max-inline-size: 46rem; margin-inline: auto; }
   .flow > * + * { margin-block-start: var(--flow, 1em); }
-  .split { display: grid; gap: var(--s3); align-items: center; }
+  .flow > :is(h2, h3) + * { margin-block-start: 0.75em; }
+  .flow > * + :is(h2, h3) { margin-block-start: 1.6em; }
+  .split { display: grid; gap: clamp(1.5rem, 1rem + 3vw, 3.5rem); align-items: center; }
   @media (min-width: 52rem) {
     .split { grid-template-columns: 1fr 1fr; }
     .split.reverse > :first-child { order: 2; }
   }
+  /* Consistent gap between a section title and what follows. */
+  .section-title { margin-block-end: var(--s3); }
 }
 
 /* ---------- components ---------- */
 @layer components {
   /* The original's signature button: violet, Sriracha, 10px radius. */
   .btn {
+    position: relative; overflow: hidden; isolation: isolate;
     display: inline-flex; align-items: center; justify-content: center;
-    min-block-size: 2.75rem; padding: 0.45em 1.4em;
+    min-block-size: 2.75rem; padding: 0.5em 1.5em;
     border: 0; border-radius: var(--radius);
     background: var(--violet); color: #fff;
     font-family: var(--font-script); font-size: 1.0625rem; letter-spacing: 0.06em; line-height: 1.2;
     text-decoration: none; cursor: pointer;
-    transition: background-color 0.2s var(--ease), transform 0.2s var(--ease);
+    box-shadow: 0 6px 16px -8px rgb(77 6 255 / 0.7);
+    transition: background-color 0.2s var(--ease), translate 0.2s var(--ease), box-shadow 0.2s var(--ease);
   }
-  .btn:hover { background: var(--violet-hover); color: #fff; }
-  .btn:active { transform: translateY(1px); }
+  /* A soft sheen sweeps across on hover. */
+  .btn::after {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.28) 50%, transparent 70%);
+    translate: -120% 0; transition: translate 0.6s var(--ease);
+  }
+  .btn:hover { background: var(--violet-hover); color: #fff; translate: 0 -2px; box-shadow: 0 10px 20px -8px rgb(77 6 255 / 0.75); }
+  .btn:hover::after { translate: 120% 0; }
+  .btn:active { translate: 0 0; }
   .btn-row { margin-block-start: var(--s3); text-align: center; }
-
 
   .h-blue { color: var(--blue); }
   .lede { font-size: var(--step-2); }
@@ -127,6 +141,38 @@
   .rounded { border-radius: var(--radius); }
   .shadow { box-shadow: 0 6px 24px rgb(0 0 0 / 0.18); }
   .cover { inline-size: 100%; block-size: 100%; object-fit: cover; }
+  /* Gentle lift for cards that link or invite a look. */
+  .lift { transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease); }
+  .lift:hover { transform: translateY(-4px); box-shadow: 0 16px 30px -16px rgb(21 81 163 / 0.45); }
+}
+
+/* ---------- scroll animations ----------
+   CSS scroll-driven animations: no JavaScript, nothing is hidden in browsers
+   without support, and everything stays still for reduced-motion users.
+   .reveal        fade up as the element enters the viewport
+   .reveal-left / .reveal-right / .reveal-zoom   variants
+   .stagger       the same, child by child                                  */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal, .reveal-left, .reveal-right, .reveal-zoom, .stagger > * {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    .reveal-left { animation-name: reveal-left; }
+    .reveal-right { animation-name: reveal-right; }
+    .reveal-zoom { animation-name: reveal-zoom; }
+    .stagger > :nth-child(3n + 2) { animation-range: entry 8% entry 92%; }
+    .stagger > :nth-child(3n + 3) { animation-range: entry 16% entry 100%; }
+    @keyframes reveal-up { from { opacity: 0; translate: 0 2.25rem; } }
+    @keyframes reveal-left { from { opacity: 0; translate: -3rem 0; } }
+    @keyframes reveal-right { from { opacity: 0; translate: 3rem 0; } }
+    @keyframes reveal-zoom { from { opacity: 0; scale: 0.92; } }
+
+    /* Background photos drift slightly slower than the page. */
+    .parallax { animation: parallax linear both; animation-timeline: view(); }
+    @keyframes parallax { from { translate: 0 -6%; scale: 1.12; } to { translate: 0 6%; scale: 1.12; } }
+  }
 }
 
 @layer utilities {

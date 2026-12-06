@@ -44,9 +44,9 @@ const priceSchema = {
 
   <section class="section">
     <div class="wrap">
-      <h2 class="center">How much is happiness worth?</h2>
+      <h2 class="center reveal">How much is happiness worth?</h2>
       <div class="split mt-3 worth">
-        <div class="flow">
+        <div class="flow reveal-left">
           <p>Answer: happiness is worth a lot.</p>
           <p>How much would you spend to save your marriage? Your family? Your kids?</p>
           <p>What are you willing to pay to set your life straight?</p>
@@ -54,15 +54,15 @@ const priceSchema = {
           <p>Paying for therapy will probably cost you a few hundred dollars a month. That might be pretty significant for your personal financial situation.</p>
           <p>Is it more significant than this problem you are trying to fix?</p>
         </div>
-        <Image src={img('what-does-therapy-cost.webp')} alt="A smiling couple embracing in a field" widths={[480, 1000]} sizes="(min-width: 52rem) 30rem, 100vw" />
+        <Image src={img('what-does-therapy-cost.webp')} alt="A smiling couple embracing in a field" widths={[480, 1000]} sizes="(min-width: 52rem) 30rem, 100vw" class="reveal-right" />
       </div>
-      <div class="flow mt-3">
+      <div class="flow mt-3 reveal">
         <p>We understand that you don’t want to throw your money away. We understand it’s a hard decision. We also understand how much people want their relationships, their families, their mental health. We’ll help you get there.</p>
         <p>We don’t accept insurance. Here’s why:</p>
       </div>
-      <ul role="list" class="reasons">
+      <ul role="list" class="reasons stagger">
         {reasons.map((r) => (
-          <li>
+          <li class="lift">
             <Icon name={r.icon} size={56} />
             <h3>{r.title}</h3>
             {r.text.map((t) => <p>{t}</p>)}
@@ -75,11 +75,11 @@ const priceSchema = {
   <CtaStrip label="Schedule a free consultation">On the fence? Talk to a specialist to get a better feel for who we are.</CtaStrip>
 
   <section class="section" aria-labelledby="rates-title">
-    <div class="wrap flow">
+    <div class="wrap flow reveal">
       <h2 id="rates-title">Rates</h2>
       <p>Here are the rates for a session with our various providers. A session lasts 45-50 minutes.</p>
       <p>We do not accept insurance. (<a href="#why">Why not?</a>) We do provide you with the help you need to achieve the happiness you’re looking for!</p>
-      <ul class="rates">
+      <ul class="rates stagger">
         {rates.map((r) => <li><strong>{r.name} – ${r.rate}</strong></li>)}
       </ul>
       <p class="center fair"><em>Our rates are in line with expected costs suggested by <a href="https://www.fairhealthconsumer.org/" rel="noopener">FAIR Health</a>.</em></p>
@@ -88,7 +88,7 @@ const priceSchema = {
   </section>
 
   <section class="section pay" aria-labelledby="pay-title">
-    <div class="wrap flow">
+    <div class="wrap flow reveal">
       <h2 id="pay-title" class="center">Payment</h2>
       <p>Cash, check and all major credit cards (including HSA cards) are accepted for payment. To make a payment with your credit card, click Pay Now. You’ll be taken to a secure website where you can enter your credit card information. (If you are looking to begin services with us, please go to <a href={href('/signup')}>www.baltimoretherapycenter.com/signup</a> first.)</p>
       <p>Advance payments will be refunded in full for appointments cancelled 24 hours before the start of the appointment.</p>
@@ -98,7 +98,7 @@ const priceSchema = {
   </section>
 
   <section class="section">
-    <div class="wrap flow policies">
+    <div class="wrap flow policies reveal">
       <h2>Cancellation Policy</h2>
       <p>Clients are required to cancel at least 24 hours before the start of their appointment. Clients who cancel within 24 hours of the appointment or do not show up as scheduled are required to pay the full session fee.</p>
 
@@ -137,15 +137,16 @@ const priceSchema = {
 
 <style>
   .worth p { font-size: 0.98rem; }
-  .worth img { inline-size: 100%; }
+  .worth img { inline-size: 100%; border-radius: 12px; box-shadow: 0 20px 40px -22px rgb(0 0 0 / 0.5); }
   .reasons { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--s3); margin-block-start: var(--s3); }
   .reasons li {
     display: grid; justify-items: center; align-content: start; gap: 0.75rem; text-align: center;
-    padding: var(--s2); border: 1px solid #555; border-radius: 4px; box-shadow: var(--shadow); color: var(--ink);
+    padding: var(--s3) var(--s2); border: 1px solid #555; border-radius: 6px; box-shadow: var(--shadow); color: var(--ink); background: #fff;
   }
   .reasons :global(svg) { color: #1f7fb0; }
   .reasons h3 { font-size: 1.05rem; }
   .rates { padding-inline-start: 1.5em; display: grid; gap: 0.7rem; font-size: 1.1rem; }
+  .rates li::marker { color: var(--blue); }
   .fair { font-size: 1.15rem; }
   .pay { background: var(--cyan); color: var(--navy); }
   .pay h2 { color: var(--navy); }

@@ -22,7 +22,7 @@ const perks = [
 
   <section class="section contact">
     <div class="wrap grid">
-      <div class="side">
+      <div class="side reveal-left">
         <div class="box easy">
           <h2>Finding the right therapist can be hard. We'll make it easy.</h2>
           <ul role="list">
@@ -46,7 +46,7 @@ const perks = [
         </p>
       </div>
 
-      <div class="form">
+      <div class="form reveal-right">
         <!-- The practice's existing HIPAA-capable Jotform. -->
         <iframe src={practice.contactForm} title="Free consultation request form" loading="eager" allow="geolocation; microphone; camera"></iframe>
         <p class="fallback"><em>Not seeing a contact form here? <a href={practice.contactForm} rel="noopener">Click here</a> instead.</em></p>
@@ -62,7 +62,7 @@ const perks = [
   .contact { background: #f1f2fb; }
   .grid { display: grid; gap: var(--s3); grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); align-items: start; }
   @media (max-width: 50rem) { .grid { grid-template-columns: 1fr; } .form { order: -1; } }
-  .box { border: 1px solid #333; border-radius: 4px; padding: var(--s1); }
+  .box { border: 1px solid #333; border-radius: 6px; padding: var(--s2); box-shadow: 0 14px 28px -20px rgb(0 0 0 / 0.5); }
   .box h2 { font-size: 1.35rem; margin-block-end: var(--s1); }
   .easy { background: linear-gradient(180deg, #efe4da, var(--peach) 35%); }
   .easy li { padding-block: 0.15rem; }
@@ -73,7 +73,7 @@ const perks = [
   .quick a { color: #fff; }
   .quick dd { margin: 0 0 var(--s1); }
   .alt { margin-block-start: var(--s2); }
-  .form iframe { inline-size: 100%; block-size: 1150px; border: 0; background: #fff; border-radius: var(--radius); }
+  .form iframe { inline-size: 100%; block-size: 1150px; border: 0; background: #fff; border-radius: 14px; box-shadow: 0 24px 50px -30px rgb(11 42 85 / 0.5); }
   .fallback { text-align: center; font-size: 1.15rem; margin-block-start: var(--s1); }
   .crisis { text-align: center; margin-block-start: var(--s0); }
 </style>

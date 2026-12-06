@@ -27,7 +27,7 @@ const faqSchema = {
 
   <section class="section">
     <div class="wrap-narrow">
-      <div class="head">
+      <div class="head reveal">
         <h2>Frequently asked questions</h2>
         <label class="search">
           <span class="visually-hidden">Search the questions</span>
@@ -36,7 +36,7 @@ const faqSchema = {
       </div>
       <p class="no-results" role="status" aria-live="polite"></p>
       {groups.map((g) => (
-        <section class="group" aria-labelledby={`g-${g.id}`}>
+        <section class="group reveal" aria-labelledby={`g-${g.id}`}>
           <h3 id={`g-${g.id}`} class="group-title">{g.label}</h3>
           <Faq items={g.items} name={`faq-${g.id}`} />
         </section>
@@ -45,8 +45,8 @@ const faqSchema = {
   </section>
 
   <section class="cta">
-    <Image src={img('four-blurry-silhouettes-of-people-agains.jpg')} alt="" widths={[640, 1280, 2000]} sizes="100vw" class="bg" />
-    <div class="wrap center">
+    <Image src={img('four-blurry-silhouettes-of-people-agains.jpg')} alt="" widths={[640, 1280, 2000]} sizes="100vw" class="bg parallax" />
+    <div class="wrap center reveal">
       <p class="title">Schedule a <strong>Free Consultation</strong> Today!</p>
       <a class="btn" href="/contact">Contact Us</a>
     </div>
@@ -79,7 +79,7 @@ const faqSchema = {
   .no-results { min-block-size: 1.5em; margin-block: var(--s1); color: var(--muted); }
   .group + .group { margin-block-start: var(--s4); }
   .group-title { color: #0e7c7b; font-size: 1.25rem; margin-block-end: var(--s1); }
-  .cta { position: relative; isolation: isolate; padding-block: var(--s5); background: var(--cyan); }
+  .cta { position: relative; isolation: isolate; overflow: clip; padding-block: var(--s5); background: var(--cyan); }
   .cta .bg { position: absolute; inset: 0; z-index: -2; inline-size: 100%; block-size: 100%; object-fit: cover; opacity: 0.3; mix-blend-mode: multiply; }
   .cta::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(64 201 255 / 0.6); }
   .title { color: var(--navy); font-size: var(--step-3); margin-block-end: var(--s1); }

@@ -62,38 +62,38 @@ const cta = '<a class="btn" href="/contact">Connect with a specialist</a>';
 
   <!-- 3. Feature image -->
   <section class="feature wrap">
-    <div class="feature-img">
+    <div class="feature-img reveal-zoom">
       <Image src={img('marriage-counseling-baltimore.jpg')} alt="A smiling couple embracing outdoors at sunset" widths={[640, 1280, 1800]} sizes="(min-width: 62rem) 62rem, 100vw" loading="eager" />
       <p class="overlay" aria-hidden="true">Decrease conflict.<br /><em>Increase connection.</em></p>
     </div>
-    <p class="caption center">If you and your partner keep having the same arguments or feel stuck in patterns you can’t break, couples counseling in Baltimore can help you communicate more clearly, reduce conflict, and move forward together.</p>
+    <p class="caption center reveal">If you and your partner keep having the same arguments or feel stuck in patterns you can’t break, couples counseling in Baltimore can help you communicate more clearly, reduce conflict, and move forward together.</p>
   </section>
 
   <!-- 4. Painful pattern -->
   <section class="section pattern-intro">
     <div class="wrap-narrow flow">
-      <h2>For Couples Stuck in the Same Painful Pattern</h2>
-      <p>You keep trying to fix things, but the same fights, distance, and disconnection keep coming back.</p>
-      <p>You know that all relationships go through hard times. But this feels different. Somehow you’ve gotten <strong>stuck in a pattern</strong> you can’t seem to get out of. Neither of you is happy anymore.</p>
-      <p>You know that your <a href={href('/blog')}>communication with each other</a> needs a lot of work. You can’t seem to talk about anything without it <strong>turning into an argument</strong>. The fights are really wearing on you, but you don’t want to give this relationship up.</p>
-      <p>When it’s good, it’s good, but when it’s bad, it’s really bad. Something has to change. Maybe at this point you don’t even have arguments – you just don’t talk anymore. <strong>You feel like roommates instead of romantic partners.</strong></p>
-      <p>The love feels like it's dying. <strong>The sex isn’t there anymore.</strong></p>
-      <h2>You want to feel close again.</h2>
-      <p>You want to feel <strong>attracted and excited</strong> about each other like you used to, but don’t know how.</p>
-      <p>More than anything you want to have what you had in the beginning, when it was fun, satisfying, connected. It seems like things have gone way off track since then. You wonder if you can get it back.</p>
-      <p>If you can relate to any of these problems, <a href="/contact">help is available</a>. You can see your marriage or relationship flourish again. You can experience <strong>the love you once had</strong> and the connection you always wanted.</p>
-      <p class="btn-row" set:html={cta} />
+      <h2 class="reveal">For Couples Stuck in the Same Painful Pattern</h2>
+      <p class="reveal">You keep trying to fix things, but the same fights, distance, and disconnection keep coming back.</p>
+      <p class="reveal">You know that all relationships go through hard times. But this feels different. Somehow you’ve gotten <strong>stuck in a pattern</strong> you can’t seem to get out of. Neither of you is happy anymore.</p>
+      <p class="reveal">You know that your <a href={href('/blog')}>communication with each other</a> needs a lot of work. You can’t seem to talk about anything without it <strong>turning into an argument</strong>. The fights are really wearing on you, but you don’t want to give this relationship up.</p>
+      <p class="reveal">When it’s good, it’s good, but when it’s bad, it’s really bad. Something has to change. Maybe at this point you don’t even have arguments – you just don’t talk anymore. <strong>You feel like roommates instead of romantic partners.</strong></p>
+      <p class="reveal">The love feels like it's dying. <strong>The sex isn’t there anymore.</strong></p>
+      <h2 class="reveal">You want to feel close again.</h2>
+      <p class="reveal">You want to feel <strong>attracted and excited</strong> about each other like you used to, but don’t know how.</p>
+      <p class="reveal">More than anything you want to have what you had in the beginning, when it was fun, satisfying, connected. It seems like things have gone way off track since then. You wonder if you can get it back.</p>
+      <p class="reveal">If you can relate to any of these problems, <a href="/contact">help is available</a>. You can see your marriage or relationship flourish again. You can experience <strong>the love you once had</strong> and the connection you always wanted.</p>
+      <p class="btn-row reveal" set:html={cta} />
     </div>
   </section>
 
   <!-- 5. Does any of this feel familiar? -->
   <section class="section familiar" aria-labelledby="familiar-title">
-    <Image src={img('heart-shaped-hands.jpg')} alt="" widths={[640, 1280, 2000]} sizes="100vw" class="bg" />
+    <Image src={img('heart-shaped-hands.jpg')} alt="" widths={[640, 1280, 2000]} sizes="100vw" class="bg parallax" />
     <div class="wrap">
-      <h2 id="familiar-title" class="center">Does any of this feel familiar?</h2>
+      <h2 id="familiar-title" class="center reveal">Does any of this feel familiar?</h2>
       <p class="center">For many couples, the pattern starts to sound like this.</p>
-      <ul role="list" class="cards">
-        {familiar.map((f) => <li><Image src={img('checkbox-png.png')} alt="" width={28} height={28} /><span>{f}</span></li>)}
+      <ul role="list" class="cards stagger">
+        {familiar.map((f) => <li class="lift"><Image src={img('checkbox-png.png')} alt="" width={28} height={28} /><span>{f}</span></li>)}
       </ul>
     </div>
   </section>
@@ -101,30 +101,30 @@ const cta = '<a class="btn" href="/contact">Connect with a specialist</a>';
   <!-- 6. Couples Counseling Works -->
   <section class="section">
     <div class="wrap split">
-      <div class="flow">
+      <div class="flow reveal-left">
         <h2 class="big">Couples Counseling Works</h2>
         <p><em>"Can therapy really help us?"</em></p>
         <p>It's one of the most common questions couples ask before scheduling their first appointment. Fair enough. By that point, you've probably replayed the same conversation from every possible angle, promised to communicate better, and maybe even declared, "We're never doing this again." Then life happens, emotions run high, and somehow you're back in familiar territory.</p>
         <p>The good news? Research offers plenty of reasons for optimism.</p>
       </div>
-      <Image src={img('couples-counseling-1-640x426-avif.avif')} alt="A therapist talking with a couple in her office" widths={[480, 960]} sizes="(min-width: 52rem) 30rem, 100vw" class="rounded shadow" />
+      <Image src={img('couples-counseling-1-640x426-avif.avif')} alt="A therapist talking with a couple in her office" widths={[480, 960]} sizes="(min-width: 52rem) 30rem, 100vw" class="rounded shadow reveal-right" />
     </div>
   </section>
 
   <!-- 7. Not stuck in place -->
   <section class="section pt-0">
     <div class="wrap-narrow flow">
-      <h2>Your Relationship Isn't Stuck in Place</h2>
-      <p>Scientists have spent decades studying neuroplasticity, the brain's ability to adapt and form new pathways throughout life. In other words, the habits you've practiced for years aren't permanent fixtures. Communication styles, emotional responses, and conflict patterns can all change with the right guidance and consistent practice.</p>
-      <p>That's one of the reasons couples counseling is effective. Rather than revisiting the same argument for the hundredth time, couples learn practical ways to interrupt old patterns and replace them with healthier ones.</p>
-      <p class="btn-row" set:html={cta} />
+      <h2 class="reveal">Your Relationship Isn't Stuck in Place</h2>
+      <p class="reveal">Scientists have spent decades studying neuroplasticity, the brain's ability to adapt and form new pathways throughout life. In other words, the habits you've practiced for years aren't permanent fixtures. Communication styles, emotional responses, and conflict patterns can all change with the right guidance and consistent practice.</p>
+      <p class="reveal">That's one of the reasons couples counseling is effective. Rather than revisiting the same argument for the hundredth time, couples learn practical ways to interrupt old patterns and replace them with healthier ones.</p>
+      <p class="btn-row reveal" set:html={cta} />
     </div>
   </section>
 
   <!-- 8. Help with (video slot) -->
   <section class="section band-peach center">
     <div class="wrap">
-      <h2 class="h-blue video-title">What Can Couples Counseling in Baltimore Help You With?
+      <h2 class="h-blue video-title reveal">What Can Couples Counseling in Baltimore Help You With?
         <Image src={img('blue-curved-arrow-pointing-down-color-2.png')} alt="" width={44} height={58} class="curl" />
       </h2>
       <p class="mt-3">Watch our videos on <a href={practice.social.find((s) => s.label === 'YouTube')!.href} rel="noopener">our YouTube channel</a>, or talk it through with a specialist.</p>
@@ -135,8 +135,8 @@ const cta = '<a class="btn" href="/contact">Connect with a specialist</a>';
   <!-- 9. Break the pattern -->
   <section class="section" aria-labelledby="break-title">
     <div class="wrap">
-      <h2 id="break-title" class="center">How Couples Counseling in Baltimore Helps You Break the Pattern</h2>
-      <ol role="list" class="circles">
+      <h2 id="break-title" class="center reveal">How Couples Counseling in Baltimore Helps You Break the Pattern</h2>
+      <ol role="list" class="circles stagger">
         {pattern.map((p) => (
           <li>
             <Image src={img(p.image)} alt="" width={180} height={180} />
@@ -145,7 +145,7 @@ const cta = '<a class="btn" href="/contact">Connect with a specialist</a>';
           </li>
         ))}
       </ol>
-      <div class="wrap-narrow flow italic">
+      <div class="wrap-narrow flow italic reveal">
         <p>There’s no magic bullet in most situations. Your problems didn’t come up overnight, and they’re not going away overnight. Instead, we need to take a good look at where things are right now in your marriage or relationship and figure out what the problem really is.</p>
         <p>The truth is, few people ever learned as children or adolescents what it takes to make a relationship work. Good relationships don’t happen by themselves – they happen by people making choices every day.</p>
         <p>Part of what we’ll do is help you see what you’re doing that isn’t working, and offer ways to do things differently.</p>
@@ -155,11 +155,11 @@ const cta = '<a class="btn" href="/contact">Connect with a specialist</a>';
 
   <!-- 10. Who it's for -->
   <section class="section who" aria-labelledby="who-title">
-    <Image src={img('couple-walking-outdoors.jpg')} alt="" widths={[640, 1280, 2000]} sizes="100vw" class="bg" />
+    <Image src={img('couple-walking-outdoors.jpg')} alt="" widths={[640, 1280, 2000]} sizes="100vw" class="bg parallax" />
     <div class="wrap center">
-      <h2 id="who-title">Who couples counseling is for</h2>
+      <h2 id="who-title" class="reveal">Who couples counseling is for</h2>
       <p>Couples therapy in Baltimore can help at different stages of a relationship:</p>
-      <ul role="list" class="hearts">
+      <ul role="list" class="hearts stagger">
         {whoFor.map((w) => <li>{w}</li>)}
       </ul>
       <p class="btn-row" set:html={cta} />
@@ -168,8 +168,8 @@ const cta = '<a class="btn" href="/contact">Connect with a specialist</a>';
 
   <!-- 11. Lead magnet -->
   <section class="lead" aria-labelledby="lead-title">
-    <Image src={img('communicating-edited-jpg.jpg')} alt="" widths={[640, 1280, 2000]} sizes="100vw" class="bg" />
-    <div class="wrap center">
+    <Image src={img('communicating-edited-jpg.jpg')} alt="" widths={[640, 1280, 2000]} sizes="100vw" class="bg parallax" />
+    <div class="wrap center reveal">
       <h2 id="lead-title">Want to stop arguing and start communicating?</h2>
       <p class="lede">Download our 5 tips Relationship Cheat Sheet by leaving your name and email below.</p>
       <p class="small">You'll be added to our once-a-month email newsletter.</p>
@@ -180,8 +180,8 @@ const cta = '<a class="btn" href="/contact">Connect with a specialist</a>';
   <!-- 12. Testimonial -->
   <section class="section" aria-labelledby="say-title">
     <div class="wrap">
-      <h2 id="say-title" class="center">What couples say about working with us</h2>
-      <figure class="quote">
+      <h2 id="say-title" class="center reveal">What couples say about working with us</h2>
+      <figure class="quote reveal-zoom">
         <div class="who-said">
           <Image src={img('summer.jpg')} alt="" width={170} height={170} />
           <figcaption>Summer H.</figcaption>
@@ -194,12 +194,12 @@ const cta = '<a class="btn" href="/contact">Connect with a specialist</a>';
 
   <!-- 13. Talk with a therapist -->
   <section class="section talk" aria-labelledby="talk-title">
-    <Image src={img('beach.jpg')} alt="" widths={[640, 1280, 2000]} sizes="100vw" class="bg" />
+    <Image src={img('beach.jpg')} alt="" widths={[640, 1280, 2000]} sizes="100vw" class="bg parallax" />
     <div class="wrap-narrow">
-      <h2 id="talk-title" class="center">Talk with a Couples Therapist in Baltimore</h2>
+      <h2 id="talk-title" class="center reveal">Talk with a Couples Therapist in Baltimore</h2>
       <p class="center small">When you’re ready, this can be the first step.</p>
-      <Image src={img('marriage-counselling-png.png')} alt="A couple talking with a therapist on a sofa" widths={[480, 900]} sizes="(min-width: 46rem) 26rem, 100vw" class="rounded shadow talk-img" />
-      <div class="flow talk-text">
+      <Image src={img('marriage-counselling-png.png')} alt="A couple talking with a therapist on a sofa" widths={[480, 900]} sizes="(min-width: 46rem) 26rem, 100vw" class="rounded shadow talk-img reveal-zoom" />
+      <div class="flow talk-text reveal">
         <p>If things have been feeling harder than they should, talking with a couples therapist can help you get clearer about what’s been happening and what needs to change.</p>
         <p>You don’t need to have everything figured out before you reach out.</p>
         <p>You just need a <a href="/contact">place to start</a>.</p>
@@ -211,7 +211,7 @@ const cta = '<a class="btn" href="/contact">Connect with a specialist</a>';
 
   <!-- 14. What you'll get -->
   <section class="section band-blue get">
-    <div class="wrap-wide get-card">
+    <div class="wrap-wide get-card reveal">
       <div class="flow get-text">
         <h2>What You'll Get from Couples Counseling Baltimore</h2>
         <ul>
@@ -229,15 +229,15 @@ const cta = '<a class="btn" href="/contact">Connect with a specialist</a>';
   <!-- 15. Results -->
   <section class="section band-sky">
     <div class="wrap">
-      <h2 class="center">Couples Counseling: Results</h2>
+      <h2 class="center reveal">Couples Counseling: Results</h2>
       <div class="split mt-3">
-        <div class="flow">
+        <div class="flow reveal-left">
           <p>Couples counseling/marriage counseling can help you turn things around. We have worked with thousands of couples to improve communication, restore harmony, build trust, resolve conflicts, and address the wide range of problems people come to us with.</p>
           <p>Whether it is the small day-to-day problems of who takes out the trash, or major upheavals like the revelation of an affair, we can help to save, repair, and refresh your relationships, as we’ve done for many others. We’d love for you to be our next success story and walk out of our office feeling like you got back the relationship you always wanted.</p>
         </div>
-        <Image src={img('mariage-counseling-baltimore-png.png')} alt="A happy couple laughing together" widths={[480, 700]} sizes="(min-width: 52rem) 28rem, 100vw" class="rounded" />
+        <Image src={img('mariage-counseling-baltimore-png.png')} alt="A happy couple laughing together" widths={[480, 700]} sizes="(min-width: 52rem) 28rem, 100vw" class="rounded reveal-right" />
       </div>
-      <div class="wrap-narrow flow mt-3">
+      <div class="wrap-narrow flow mt-3 reveal">
         <p>George Vaillant, former director of the longest-running study of human development in recorded history, has shared a five-word summary of what nearly a century’s worth of data have shown: <strong>“Happiness is love. Full stop.”</strong> We’re inclined to agree.</p>
         <p>Let us help you get there too. Reach out today to a <a href="/contact">marriage counselor in Baltimore</a> for more information on how you can get started changing your relationship for the better.</p>
         <p class="btn-row" set:html={cta} />
@@ -248,7 +248,7 @@ const cta = '<a class="btn" href="/contact">Connect with a specialist</a>';
   <!-- 16. Help is available -->
   <section class="section">
     <div class="wrap split reverse">
-      <div class="flow">
+      <div class="flow reveal-right">
         <h2>Help for Couples is Available For You and Your Partner</h2>
         <p>At the Baltimore Therapy Center, we have experienced therapists who work exclusively with couples.</p>
         <h3 class="h-blue">We know that relationships can be restored.</h3>
@@ -260,16 +260,16 @@ const cta = '<a class="btn" href="/contact">Connect with a specialist</a>';
           <li>You want to stop going through the same frustrating cycles you’ve been going through and haven’t been able to escape – we can help you achieve it.</li>
         </ul>
       </div>
-      <Image src={img('couple-embracing-smiling.jpg')} alt="A couple embracing and smiling" widths={[480, 960, 1300]} sizes="(min-width: 52rem) 30rem, 100vw" class="rounded" />
+      <Image src={img('couple-embracing-smiling.jpg')} alt="A couple embracing and smiling" widths={[480, 960, 1300]} sizes="(min-width: 52rem) 30rem, 100vw" class="rounded reveal-left" />
     </div>
   </section>
 
   <!-- 17. In action -->
   <section class="section action" aria-labelledby="action-title">
-    <Image src={img('imgi-1-abstract-cyan-color-gradient-geom.jpg')} alt="" widths={[640, 1280, 2000]} sizes="100vw" class="bg" />
+    <Image src={img('imgi-1-abstract-cyan-color-gradient-geom.jpg')} alt="" widths={[640, 1280, 2000]} sizes="100vw" class="bg parallax" />
     <div class="wrap-wide">
-      <h2 id="action-title" class="center">Baltimore Couples Therapy in Action</h2>
-      <ul role="list" class="vignettes">
+      <h2 id="action-title" class="center reveal">Baltimore Couples Therapy in Action</h2>
+      <ul role="list" class="vignettes stagger">
         {vignettes.map((v) => (
           <li>
             <Image src={img(v.image)} alt={v.alt} widths={[400, 800]} sizes="(min-width: 60rem) 22rem, 100vw" />
@@ -283,8 +283,8 @@ const cta = '<a class="btn" href="/contact">Connect with a specialist</a>';
   <!-- 18. FAQ -->
   <section class="section" aria-labelledby="faq-title">
     <div class="wrap-narrow">
-      <h2 id="faq-title" class="center">FAQs about Marriage &amp; Couples Counseling in Baltimore</h2>
-      <div class="mt-3"><Faq items={faqs.couples} name="couples-faq" /></div>
+      <h2 id="faq-title" class="center reveal">FAQs about Marriage &amp; Couples Counseling in Baltimore</h2>
+      <div class="mt-3 reveal"><Faq items={faqs.couples} name="couples-faq" /></div>
       <p class="btn-row"><a class="btn" href="/faq">View more FAQs</a></p>
     </div>
   </section>
@@ -292,45 +292,51 @@ const cta = '<a class="btn" href="/contact">Connect with a specialist</a>';
 
 <style>
   section { position: relative; isolation: isolate; }
+  section:has(> .bg) { overflow: clip; }
   .bg { position: absolute; inset: 0; z-index: -2; inline-size: 100%; block-size: 100%; object-fit: cover; }
   .pt-0 { padding-block-start: 0; }
   h2 { letter-spacing: 0.02em; }
   .big { font-size: var(--step-5); }
   .italic { font-style: italic; }
 
-  .feature { padding-block-start: 0; }
-  .feature-img { position: relative; box-shadow: 0 2px 10px rgb(0 0 0 / 0.2); }
+  .feature { padding-block-start: var(--s3); }
+  .feature-img { position: relative; overflow: hidden; border-radius: 14px; box-shadow: 0 24px 50px -28px rgb(0 0 0 / 0.55); }
   .feature-img img { inline-size: 100%; aspect-ratio: 16 / 8.6; object-fit: cover; }
   .overlay {
     position: absolute; inset-inline-end: 3%; inset-block-start: 40%; text-align: end;
     font-weight: 700; font-size: clamp(1.1rem, 0.6rem + 2.6vw, 2.4rem); line-height: 1.05; letter-spacing: 0.04em; color: #000;
   }
   .overlay em { color: var(--blue); }
-  .caption { font-size: 0.95rem; margin-block-start: 0.5rem; }
-  .pattern-intro { padding-block-start: var(--s2); }
+  .caption { font-size: 1rem; max-inline-size: 50rem; margin: var(--s2) auto 0; color: var(--muted); }
+  .pattern-intro { padding-block-start: var(--s4); }
   .pattern-intro h2 { font-size: var(--step-3); }
 
   .familiar { background: #59c3ea; }
   .familiar .bg { opacity: 0.35; mix-blend-mode: multiply; }
   .familiar::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(89 195 234 / 0.6); }
+  .familiar h2 + p { margin-block-start: 0.5rem; }
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--s1) var(--s2); margin-block-start: var(--s3); grid-auto-flow: row; }
   @media (min-width: 46rem) { .cards { grid-template-rows: repeat(5, auto); grid-auto-flow: column; } }
-  .cards li { display: flex; align-items: center; gap: var(--s1); background: #fff; border-radius: 8px; padding: 0.75rem 1rem; box-shadow: 0 4px 10px rgb(0 0 0 / 0.12); font-size: 0.95rem; }
+  .cards li { display: flex; align-items: center; gap: var(--s1); background: #fff; border-radius: 8px; padding: 0.9rem 1.1rem; box-shadow: 0 6px 14px -6px rgb(0 0 0 / 0.25); font-size: 0.98rem; }
   .cards img { flex: none; }
 
   .video-title { position: relative; display: inline-block; font-size: var(--step-3); }
   .curl { position: absolute; inset-inline-end: -3rem; inset-block-end: -2.6rem; }
   @media (max-width: 48rem) { .curl { display: none; } }
 
-  .circles { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--s3); margin-block: var(--s3); text-align: center; }
+  .circles { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--s3); margin-block: var(--s4); text-align: center; }
   .circles li { display: grid; justify-items: center; gap: 0.5rem; }
-  .circles img { inline-size: 180px; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+  .circles img { inline-size: 180px; aspect-ratio: 1; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 6px #fff, 0 0 0 8px var(--sky); transition: transform 0.4s var(--ease); }
+  .circles li:hover img { transform: scale(1.05); }
   .circles h3 { font-size: 1.2rem; }
 
   .who { background: #dff2fb; }
   .who .bg { opacity: 0.25; }
   .hearts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.75rem; margin-block-start: var(--s2); max-inline-size: 52rem; margin-inline: auto; }
-  .hearts li { font-family: var(--font-script); font-size: 1.2rem; }
+  .hearts li { font-family: var(--font-script); font-size: 1.2rem; transition: transform 0.2s var(--ease); }
+  .hearts li:hover { transform: scale(1.06); }
+  .hearts li:hover::before { animation: beat 0.6s var(--ease); display: inline-block; }
+  @keyframes beat { 30% { scale: 1.35; } }
   .hearts li::before { content: '♥ '; color: #c8102e; }
 
   .lead { padding-block: var(--s4); color: #fff; background: var(--blue); }
@@ -338,7 +344,9 @@ const cta = '<a class="btn" href="/contact">Connect with a specialist</a>';
   .lead h2 { color: #fff; font-size: var(--step-3); }
   .lead iframe { inline-size: min(100%, 34rem); block-size: 460px; border: 0; margin: var(--s2) auto 0; background: #fff; border-radius: var(--radius); }
 
-  .quote { display: grid; grid-template-columns: auto 1fr; gap: var(--s3); align-items: center; max-inline-size: 48rem; margin: var(--s3) auto var(--s2); }
+  .quote { display: grid; grid-template-columns: auto 1fr; gap: var(--s3); align-items: center; max-inline-size: 52rem; margin: var(--s3) auto var(--s2); padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); background: var(--peach); border-radius: 18px; }
+  blockquote { position: relative; }
+  blockquote::before { content: '“'; position: absolute; inset: -2.2rem auto auto -0.4rem; font-size: 5rem; line-height: 1; color: var(--cyan); font-family: Georgia, serif; }
   .who-said { display: grid; justify-items: center; gap: 0.5rem; font-weight: 700; }
   .who-said img { border-radius: 50%; inline-size: 170px; aspect-ratio: 1; object-fit: cover; }
   blockquote { font-size: 1.05rem; line-height: 1.8; }
@@ -349,7 +357,7 @@ const cta = '<a class="btn" href="/contact">Connect with a specialist</a>';
   .talk-img { inline-size: min(100%, 26rem); margin: var(--s2) auto; }
   .talk-text { max-inline-size: 26rem; margin-inline: auto; }
 
-  .get-card { display: grid; grid-template-columns: 1.1fr 0.9fr; background: #fff; color: var(--ink); }
+  .get-card { display: grid; grid-template-columns: 1.1fr 0.9fr; background: #fff; color: var(--ink); border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6); }
   .get-text { padding: var(--s3) clamp(1.25rem, 4vw, 4rem); }
   .get-text h2 { color: var(--ink); font-size: var(--step-3); }
   .get-text ul { padding-inline-start: 1.2em; }
@@ -364,6 +372,7 @@ const cta = '<a class="btn" href="/contact">Connect with a specialist</a>';
   .action::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(11 42 85 / 0.55); }
   .action h2 { color: #fff; }
   .vignettes { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--s3); margin-block-start: var(--s3); }
+  .vignettes li { background: rgb(255 255 255 / 0.08); border-radius: 12px; padding: var(--s1); }
   .vignettes img { inline-size: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; margin-block-end: var(--s1); }
   .vignettes p { font-size: 0.95rem; }
 </style>

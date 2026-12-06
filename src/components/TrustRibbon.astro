@@ -10,7 +10,7 @@ const { who = 'clients', heading } = Astro.props;
 ---
 <section class="ribbon" aria-label={heading ? undefined : 'Why clients choose us'}>
   {heading && <p class="heading">{heading}</p>}
-  <ul role="list">
+  <ul role="list" class="stagger">
     {trustBadges(who).map((b) => (
       <li><Image src={img(b.icon)} alt="" width={b.w} height={20} style={`height:20px;width:auto`} />{b.label}</li>
     ))}
@@ -18,8 +18,8 @@ const { who = 'clients', heading } = Astro.props;
 </section>
 
 <style>
-  .ribbon { background: var(--peach); padding: 0.85rem var(--gutter); text-align: center; }
+  .ribbon { background: var(--peach); padding: 1.1rem var(--gutter) 1.2rem; text-align: center; border-block-end: 1px solid #f1e3d3; }
   .heading { font-weight: 700; font-size: var(--step-2); margin-block-end: 0.5rem; }
-  ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.6rem; font-size: 0.92rem; }
+  ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 2rem; font-size: 0.92rem; }
   li { display: inline-flex; align-items: center; gap: 0.4rem; }
 </style>

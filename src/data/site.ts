@@ -117,6 +117,49 @@ export const serviceGroups: { id: string; label: string; services: Service[] }[]
   ] },
 ];
 
+/** "What We Do" mega menu: names, order and icons exactly as on the live site's menu. */
+export const whatWeDoMenu: { label: string; icon: string; iconW: number; items: { label: string; path: string }[] }[] = [
+  { label: 'For Individuals', icon: 'menu-individuals.png', iconW: 32, items: [
+    { label: 'Individual Therapy', path: '/individual-therapy-baltimore' },
+    { label: 'Therapy for Anxiety', path: '/anxiety-therapy-baltimore' },
+    { label: 'Therapy for Depression', path: '/depression-therapy-baltimore' },
+    { label: 'Life Coaching', path: '/life-coach-baltimore' },
+    { label: 'Anger Management', path: '/anger-management-baltimore' },
+    { label: 'Adoption Counseling', path: '/adoption-counseling-baltimore' },
+    { label: 'Addiction Counseling', path: '/addiction-counseling-baltimore' },
+    { label: 'Dating Coaching', path: '/dating-coaching-baltimore' },
+    { label: 'Emotional Support Animal (ESA) Letters', path: '/emotional-support-animal-letters-baltimore' },
+    { label: 'Psychological Evaluations For Bariatric Surgery', path: '/psychological-evaluations-bariatric-surgery-baltimore' },
+    { label: 'Other Services', path: '/other-services' },
+  ] },
+  { label: 'For Couples', icon: 'menu-couples.png', iconW: 32, items: [
+    { label: 'Marriage & Couples Counseling', path: '/couples-counseling-baltimore' },
+    { label: 'Infidelity: Recovering from Betrayal', path: '/infidelity-counseling-baltimore' },
+    { label: 'Premarital Counseling', path: '/premarital-counseling-baltimore' },
+    { label: 'Co-Parenting Counseling', path: '/coparenting-counseling-baltimore' },
+    { label: 'Long-Distance Relationships', path: '/long-distance-relationships' },
+  ] },
+  { label: 'For Families', icon: 'menu-families.png', iconW: 32, items: [
+    { label: 'Family Therapy', path: '/family-therapy-baltimore' },
+    { label: 'Sibling Therapy', path: '/sibling-therapy-baltimore' },
+    { label: 'Parent Coaching', path: '/parent-coaching-baltimore' },
+    { label: 'Help With the In-Laws', path: '/parents-in-laws-baltimore' },
+    { label: 'Parenting Classes', path: '/parenting-classes-baltimore' },
+  ] },
+  { label: 'For Groups', icon: 'menu-groups.png', iconW: 32, items: [
+    { label: 'Friendship Therapy', path: '/friendship-therapy-baltimore' },
+    { label: 'Keep the Change Post-AIP Group', path: '/keep-the-change-post-aip-group' },
+    { label: 'Practical Home Management', path: '/home-management-baltimore' },
+    { label: 'Workplace Mediation', path: '/workplace-mediation-baltimore' },
+  ] },
+  { label: 'For Professionals', icon: 'menu-professionals.png', iconW: 16, items: [
+    { label: 'Supervision & Consultation', path: '/supervision-and-consultation' },
+    { label: 'Webinars', path: '/webinars' },
+    { label: 'Therapy for Therapists', path: '/therapy-for-therapists' },
+    { label: "We're hiring!", path: '/careers' },
+  ] },
+];
+
 export const aboutMenu = [
   { label: 'Our Team', path: '/staff' },
   { label: 'Testimonials', path: '/testimonials' },
@@ -125,6 +168,7 @@ export const aboutMenu = [
   { label: 'Policies & Forms', path: '/policies-forms' },
   { label: 'Our Office', path: '/our-office' },
   { label: 'Directions', path: '/directions' },
+  { label: 'Contact Us', path: '/contact' },
 ];
 
 export const quickLinks = [

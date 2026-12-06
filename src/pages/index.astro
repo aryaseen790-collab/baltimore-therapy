@@ -25,9 +25,9 @@ const steps = [
   <section class="hero">
     <Image src={img('hero-avif-avif.avif')} alt="" widths={[640, 1280, 1920, 2400]} sizes="100vw" class="bg" loading="eager" fetchpriority="high" />
     <div class="wrap">
-      <h1>Better relationships.<br /><span>Better you.</span></h1>
-      <p>At the Baltimore Therapy Center you'll get a clear path to the life, the relationships, and the <em>you</em> that you truly want.</p>
-      <a class="btn" href="/contact">Connect with a specialist</a>
+      <h1><span class="enter">Better relationships.</span><br /><span class="enter enter-2">Better you.</span></h1>
+      <p class="enter enter-3">At the Baltimore Therapy Center you'll get a clear path to the life, the relationships, and the <em>you</em> that you truly want.</p>
+      <a class="btn enter enter-4" href="/contact">Connect with a specialist</a>
     </div>
   </section>
 
@@ -38,20 +38,20 @@ const steps = [
   <section class="section change" aria-labelledby="change-title">
     <div class="wrap center flow">
       <Swoosh id="change-title">Change Is Possible</Swoosh>
-      <p>If something in your life isn't going the way you'd hoped, we can help you make a change.</p>
-      <p>Are you suffering from <a href={href('/depression-therapy-baltimore')}>depression</a>, <a href={href('/anxiety-therapy-baltimore')}>anxiety</a>, or something you can’t even name? We’ll help. (Check out our options for <a href={href('/individual-therapy-baltimore')}>individual therapy</a> in Baltimore.)</p>
-      <p>Are you having problems in your marriage, your parenting, your family relationships, your social life?</p>
-      <p>We can show you how to turn things around. (Call us up for <a href={href('/family-therapy-baltimore')}>family therapy</a> or <a href="/couples-counseling-baltimore">couples counseling</a> in Baltimore.)</p>
-      <p>Join the thousands of clients who have experienced the change they were looking for at the Baltimore Therapy Center!</p>
-      <p class="btn-row"><a class="btn" href="/contact">Connect with a specialist</a></p>
+      <p class="reveal">If something in your life isn't going the way you'd hoped, we can help you make a change.</p>
+      <p class="reveal">Are you suffering from <a href={href('/depression-therapy-baltimore')}>depression</a>, <a href={href('/anxiety-therapy-baltimore')}>anxiety</a>, or something you can’t even name? We’ll help. (Check out our options for <a href={href('/individual-therapy-baltimore')}>individual therapy</a> in Baltimore.)</p>
+      <p class="reveal">Are you having problems in your marriage, your parenting, your family relationships, your social life?</p>
+      <p class="reveal">We can show you how to turn things around. (Call us up for <a href={href('/family-therapy-baltimore')}>family therapy</a> or <a href="/couples-counseling-baltimore">couples counseling</a> in Baltimore.)</p>
+      <p class="reveal">Join the thousands of clients who have experienced the change they were looking for at the Baltimore Therapy Center!</p>
+      <p class="btn-row reveal"><a class="btn" href="/contact">Connect with a specialist</a></p>
     </div>
   </section>
 
   <!-- 4. As Seen On (static grid instead of the original carousel) -->
   <section class="seen" aria-labelledby="seen-title">
     <div class="wrap-wide center">
-      <h2 id="seen-title" class="h-blue">As Seen On:</h2>
-      <ul role="list" class="logos">
+      <h2 id="seen-title" class="h-blue reveal">As Seen On:</h2>
+      <ul role="list" class="logos stagger">
         {mentions.map(([file, name]) => {
           const m = img(file);
           return <li><Image src={m} alt={name} height={58} width={Math.round(58 * m.width / m.height)} /></li>;
@@ -63,12 +63,12 @@ const steps = [
   <!-- 5. Video -->
   <section class="section band-peach" aria-labelledby="video-title">
     <div class="wrap center">
-      <h2 id="video-title" class="video-title">
+      <h2 id="video-title" class="video-title reveal">
         What will you get at the Baltimore Therapy Center?<br />
         <span>Find out in less than two minutes.</span>
         <Image src={img('blue-curved-arrow-pointing-down-color-2.png')} alt="" width={48} height={64} class="curl" />
       </h2>
-      <div class="video" data-video-id={videoId}>
+      <div class="video reveal-zoom" data-video-id={videoId}>
         <Image src={img('rebuild-trust-png.png')} alt="" widths={[480, 900]} sizes="(min-width: 62rem) 56rem, 100vw" class="poster" />
         {videoId
           ? <button type="button" class="play"><Icon name="play" size={64} /><span>Play the 2-minute video</span></button>
@@ -81,18 +81,18 @@ const steps = [
   <section class="section band-sky" aria-labelledby="help-title">
     <div class="wrap-narrow flow">
       <Swoosh id="help-title">Help Looks Like This</Swoosh>
-      <p>We’ll address your concerns together in a nonjudgmental and compassionate way.</p>
-      <p>We'll give you the strength to take responsibility for the things you can change, and to point your life in the direction you really want it to go. You're not just going to sit and talk - you're going to see <em>results</em>.</p>
-      <p>Reaching out for therapy can be hard. We're going to make the process easier for you! We're here for you with in-person or online counseling. <a href="/contact">Connect with a specialist</a> today for a free consultation to get your life and your relationships on track!</p>
-      <p class="btn-row"><a class="btn" href="/contact">Connect with a specialist</a></p>
+      <p class="reveal">We’ll address your concerns together in a nonjudgmental and compassionate way.</p>
+      <p class="reveal">We'll give you the strength to take responsibility for the things you can change, and to point your life in the direction you really want it to go. You're not just going to sit and talk - you're going to see <em>results</em>.</p>
+      <p class="reveal">Reaching out for therapy can be hard. We're going to make the process easier for you! We're here for you with in-person or online counseling. <a href="/contact">Connect with a specialist</a> today for a free consultation to get your life and your relationships on track!</p>
+      <p class="btn-row reveal"><a class="btn" href="/contact">Connect with a specialist</a></p>
     </div>
   </section>
 
   <!-- 7. What Therapy Offers -->
   <section class="section" aria-labelledby="offers-title">
     <div class="wrap split offers">
-      <Image src={img('rebuild-trust-png.png')} alt="A couple holding hands while talking on a sofa" widths={[480, 900]} sizes="(min-width: 52rem) 28rem, 100vw" />
-      <div class="flow">
+      <Image src={img('rebuild-trust-png.png')} alt="A couple holding hands while talking on a sofa" widths={[480, 900]} sizes="(min-width: 52rem) 28rem, 100vw" class="offers-img reveal-left" />
+      <div class="flow reveal-right">
         <h2 id="offers-title">What Therapy Offers</h2>
         <p>Therapy should give you practical tools, a fresh perspective, and the confidence to handle life's challenges long after each session ends. Together, we'll focus on meaningful change, helping you strengthen your relationships, break unhelpful patterns, and build a life that feels more aligned with the person you want to be.</p>
         <p>Taking the first step isn't always easy, but finding the right support shouldn't add to the stress. Whether you prefer to meet in person or online, our licensed therapists in Baltimore make it easy to get started.</p>
@@ -105,25 +105,25 @@ const steps = [
   <section class="section get-started" aria-labelledby="start-title">
     <div class="wrap center">
       <Swoosh id="start-title">Get Started</Swoosh>
-      <ol role="list" class="steps">
+      <ol role="list" class="steps stagger">
         {steps.map((s, i) => (
           <li>
-            <Image src={img(s.icon)} alt="" width={64} height={64} />
+            <span class="step-icon"><Image src={img(s.icon)} alt="" width={52} height={52} /></span>
             <h3>Step {i + 1}</h3>
             <p>{s.text}</p>
           </li>
         ))}
       </ol>
-      <p class="btn-row"><a class="btn" href="/contact">Connect with a specialist</a></p>
+      <p class="btn-row reveal"><a class="btn" href="/contact">Connect with a specialist</a></p>
     </div>
   </section>
 
   <!-- 9. Our Services (ARIA tabs; without JS every group stays visible) -->
   <section class="services" aria-labelledby="services-title">
-    <Image src={img('jin-qin-lmhumc4t1ts-unsplash-jpg.jpg')} alt="" widths={[640, 1280, 2000]} sizes="100vw" class="bg" />
+    <Image src={img('jin-qin-lmhumc4t1ts-unsplash-jpg.jpg')} alt="" widths={[640, 1280, 2000]} sizes="100vw" class="bg parallax" />
     <div class="wrap">
-      <h2 id="services-title" class="h-blue center">Our Services</h2>
-      <div class="tabs" role="tablist" aria-label="Services by audience" hidden>
+      <h2 id="services-title" class="h-blue center reveal">Our Services</h2>
+      <div class="tabs reveal" role="tablist" aria-label="Services by audience" hidden>
         {serviceGroups.map((g, i) => (
           <button type="button" role="tab" id={`tab-${g.id}`} aria-controls={`panel-${g.id}`}
             aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{g.label}</button>
@@ -134,8 +134,8 @@ const steps = [
           <h3 class="panel-label">{g.label}</h3>
           <ul role="list">
             {g.services.map((s) => (
-              <li class="service">
-                <Image src={img(s.image)} alt="" widths={[320, 640]} sizes="(min-width: 48rem) 15rem, 100vw" />
+              <li class="service reveal">
+                <span class="service-img"><Image src={img(s.image)} alt="" widths={[320, 640]} sizes="(min-width: 48rem) 15rem, 100vw" /></span>
                 <div>
                   <h4><a href={href(s.slug)}>{s.title}</a></h4>
                   <p>{s.text}</p>
@@ -197,59 +197,103 @@ const steps = [
 </script>
 
 <style>
-  .hero { position: relative; isolation: isolate; color: #fff; padding-block: clamp(3rem, 2rem + 5vw, 5.5rem); }
+  /* 1. Hero */
+  .hero { position: relative; isolation: isolate; overflow: clip; color: #fff; padding-block: clamp(3.5rem, 2.2rem + 6vw, 7rem); }
   .hero .bg, .services .bg { position: absolute; inset: 0; z-index: -2; inline-size: 100%; block-size: 100%; object-fit: cover; }
   .hero .bg { object-position: 70% 30%; }
   /* Left-weighted scrim keeps the white text readable over the photo. */
   .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(10 25 50 / 0.72), rgb(10 25 50 / 0.45) 55%, rgb(10 25 50 / 0.1)); }
-  .hero h1 { color: #fff; font-size: clamp(2.3rem, 1.7rem + 2.8vw, 3.6rem); text-shadow: 0 2px 8px rgb(0 0 0 / 0.35); }
-  .hero h1 span { color: var(--cyan); }
-  .hero p { max-inline-size: 26em; font-size: var(--step-2); margin-block: var(--s3) var(--s2); }
+  .hero h1 { color: #fff; font-size: clamp(2.4rem, 1.7rem + 3vw, 3.9rem); line-height: 1.08; text-shadow: 0 2px 8px rgb(0 0 0 / 0.35); }
+  .hero h1 span { display: inline-block; }
+  .hero h1 span + br + span { color: var(--cyan); }
+  .hero p { max-inline-size: 27em; font-size: var(--step-2); line-height: 1.5; margin-block: var(--s3) var(--s3); }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero .bg { animation: settle 2s var(--ease) both; }
+    .enter { animation: rise 0.9s var(--ease) both; }
+    .enter-2 { animation-delay: 0.2s; }
+    .enter-3 { animation-delay: 0.4s; }
+    .enter-4 { animation-delay: 0.6s; }
+    @keyframes rise { from { opacity: 0; translate: 0 1.25rem; } }
+    @keyframes settle { from { scale: 1.08; } }
+  }
 
-  .seen { padding-block: var(--s2) var(--s4); }
-  .seen h2 { margin-block-end: var(--s2); }
-  .logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s2) var(--s3); }
-  .logos img { block-size: 58px; inline-size: auto; }
+  /* 4. As Seen On */
+  .seen { padding-block: var(--s2) var(--section); }
+  .seen h2 { margin-block-end: var(--s3); }
+  .logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s3) clamp(1.5rem, 1rem + 2vw, 2.75rem); }
+  .logos img { block-size: 58px; inline-size: auto; transition: transform 0.25s var(--ease); }
+  .logos li:hover img { transform: scale(1.08); }
 
+  /* 5. Video */
   .video-title { color: var(--blue); font-size: var(--step-3); position: relative; display: inline-block; }
-  @media (max-width: 48rem) { .curl { display: none; } }
   .curl { position: absolute; inset-inline-end: -3.2rem; inset-block-end: -2.5rem; }
-  .video { position: relative; margin: var(--s4) auto 0; max-inline-size: 56rem; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: var(--navy); box-shadow: var(--shadow); }
+  @media (max-width: 48rem) { .curl { display: none; } }
+  .video { position: relative; margin: var(--s4) auto 0; max-inline-size: 56rem; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--navy); box-shadow: 0 24px 50px -24px rgb(11 42 85 / 0.6); }
   .video :global(iframe), .poster { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; border: 0; object-fit: cover; }
+  .poster { transition: transform 0.6s var(--ease); }
+  .video:hover .poster { transform: scale(1.04); }
   .play {
     position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--s1);
     border: 0; background: rgb(11 42 85 / 0.55); color: #fff; font-weight: 700; font-size: var(--step-2); cursor: pointer; text-decoration: none;
+    transition: background-color 0.3s var(--ease);
   }
-  .play:hover { background: rgb(11 42 85 / 0.45); color: #fff; }
+  .play :global(svg) { transition: transform 0.3s var(--ease); }
+  .play:hover { background: rgb(11 42 85 / 0.4); color: #fff; }
+  .play:hover :global(svg) { transform: scale(1.12); }
 
-  .offers { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr); }
-  .offers img { inline-size: 100%; }
+  /* 7. What Therapy Offers */
+  .offers { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr); }
+  .offers-img { inline-size: 100%; border-radius: 12px; box-shadow: 0 20px 40px -22px rgb(0 0 0 / 0.5); }
   .offers h2 { font-size: var(--step-3); }
   @media (max-width: 52rem) { .offers { grid-template-columns: 1fr; } }
 
-  .get-started { padding-block-start: var(--s2); }
-  .steps { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); margin-block-start: var(--s2); }
-  .steps li { display: grid; justify-items: center; gap: 0.3rem; }
-  .steps img { inline-size: 84px; block-size: 84px; padding: 16px; border-radius: 50%; background: var(--cyan); }
-  .steps h3 { font-size: 1.05rem; text-transform: uppercase; margin-block-start: var(--s1); }
+  /* 8. Get Started */
+  .get-started { padding-block-start: 0; }
+  .steps { position: relative; display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+  /* Dashed path linking the three steps on wide screens. */
+  @media (min-width: 46rem) {
+    .steps::before { content: ''; position: absolute; inset: 42px 16% auto; border-block-start: 2px dashed #9fdcf5; z-index: -1; }
+  }
+  .steps li { display: grid; justify-items: center; gap: 0.35rem; }
+  .step-icon {
+    display: grid; place-items: center; inline-size: 84px; aspect-ratio: 1; border-radius: 50%;
+    background: var(--cyan); box-shadow: 0 0 0 8px #fff, 0 10px 20px -10px rgb(21 81 163 / 0.6);
+    transition: transform 0.3s var(--ease);
+  }
+  .steps li:hover .step-icon { transform: translateY(-4px) rotate(-4deg); }
+  .steps h3 { font-size: 1.05rem; letter-spacing: 0.06em; text-transform: uppercase; margin-block-start: var(--s1); }
+  .steps p { max-inline-size: 17rem; }
 
-  .services { position: relative; isolation: isolate; padding-block: var(--s4); }
+  /* 9. Our Services */
+  .services { position: relative; isolation: isolate; overflow: clip; padding-block: var(--section); }
   .services::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(255 255 255 / 0.15); }
-  .services h2 { margin-block-end: var(--s2); }
-  .tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-block-end: var(--s1); }
+  .services h2 { margin-block-end: var(--s3); }
+  .tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-block-end: var(--s2); }
   .tabs[hidden] { display: none; }
-  [role='tab'] { flex: 1 1 9rem; padding: 0.55rem 1rem; border: 0; border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; font-size: 0.95rem; }
+  [role='tab'] {
+    flex: 1 1 9rem; padding: 0.6rem 1rem; border: 0; border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; font-size: 0.95rem;
+    box-shadow: 0 4px 12px -6px rgb(0 0 0 / 0.35); transition: background-color 0.2s, color 0.2s, transform 0.2s var(--ease);
+  }
   [role='tab'][aria-selected='true'] { background: #000; color: #fff; }
-  [role='tab']:hover:not([aria-selected='true']) { background: var(--sky); }
-  .panel { background: rgb(255 255 255 / 0.95); border-radius: 22px; padding: var(--s2); margin-block-end: var(--s2); }
+  [role='tab']:hover:not([aria-selected='true']) { background: var(--sky); transform: translateY(-2px); }
+  .panel { background: rgb(255 255 255 / 0.95); border-radius: 22px; padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem); margin-block-end: var(--s2); box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.5); }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .panel:not([hidden]) { animation: panel-in 0.4s var(--ease); }
+    @keyframes panel-in { from { opacity: 0; translate: 0 10px; } }
+  }
   .js .panel-label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .panel-label { color: var(--blue); margin-block-end: var(--s1); }
-  .panel ul { display: grid; gap: var(--s2); }
-  .service { display: grid; grid-template-columns: 15rem 1fr; gap: var(--s2); align-items: start; }
-  .service img { inline-size: 100%; aspect-ratio: 5 / 3; object-fit: cover; border-radius: 8px; }
+  .panel ul { display: grid; gap: 0; }
+  .service { display: grid; grid-template-columns: 15rem 1fr; gap: var(--s2); align-items: start; padding-block: var(--s2); }
+  .service + .service { border-block-start: 1px solid #e3ecf4; }
+  .service:first-child { padding-block-start: 0; }
+  .service:last-child { padding-block-end: 0; }
+  .service-img { display: block; overflow: hidden; border-radius: 10px; }
+  .service-img img { inline-size: 100%; aspect-ratio: 5 / 3; object-fit: cover; transition: transform 0.5s var(--ease); }
+  .service:hover .service-img img { transform: scale(1.06); }
   .service h4 { font-size: 1.35rem; font-weight: 400; margin-block-end: 0.4rem; }
   .service h4 a { color: var(--blue); text-decoration: none; }
   .service h4 a:hover { text-decoration: underline; }
   .service p { font-size: 0.95rem; }
-  @media (max-width: 40rem) { .service { grid-template-columns: 1fr; } }
+  @media (max-width: 40rem) { .service { grid-template-columns: 1fr; gap: var(--s1); } }
 </style>

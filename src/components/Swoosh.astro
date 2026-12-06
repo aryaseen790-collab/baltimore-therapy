@@ -1,18 +1,24 @@
 ---
-/** Blue section title with the hand-drawn arrow underneath (original signature). */
+/** Blue section title with the hand-drawn arrow underneath (the original's signature). The arrow draws itself in on scroll. */
 import { Image } from 'astro:assets';
 import { img } from '@/data/site';
 interface Props { id?: string; as?: 'h1' | 'h2'; class?: string }
 const { id, as: Tag = 'h2', class: cls } = Astro.props;
-const arrow = img('arrow-1551a3-avif.avif');
+const arrow = img('swoosh.png');
 ---
 <div class:list={['swoosh-wrap', cls]}>
-  <Tag id={id} class="swoosh-title"><slot /></Tag>
-  <Image src={arrow} alt="" width={320} height={Math.round(320 * arrow.height / arrow.width)} class="arrow" />
+  <Tag id={id} class="swoosh-title reveal"><slot /></Tag>
+  <Image src={arrow} alt="" width={300} height={Math.round(300 * arrow.height / arrow.width)} class="arrow" />
 </div>
 
 <style>
-  .swoosh-wrap { display: grid; justify-items: center; text-align: center; margin-block-end: var(--s2); }
+  .swoosh-wrap { display: grid; justify-items: center; text-align: center; margin-block-end: var(--s3); }
   .swoosh-title { color: var(--blue); font-size: var(--step-4); }
-  .arrow { inline-size: min(320px, 80%); margin-block: -1.6rem -1rem; pointer-events: none; }
+  .arrow { inline-size: min(300px, 75%); margin-block-start: 0.45rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .arrow { animation: draw linear both; animation-timeline: view(); animation-range: entry 20% cover 35%; }
+      @keyframes draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+    }
+  }
 </style>

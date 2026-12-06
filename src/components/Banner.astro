@@ -8,8 +8,8 @@ const { title, subtitle, image, position = 'center' } = Astro.props;
 <header class:list={['banner', { photo: image }]}>
   {image && <Image src={image} alt="" widths={[640, 1280, 1920]} sizes="100vw" class="bg" loading="eager" fetchpriority="high" style={`object-position:${position}`} />}
   <div class="wrap">
-    <h1>{title}</h1>
-    {subtitle && <p class="sub">{subtitle}</p>}
+    <h1 class="enter">{title}</h1>
+    {subtitle && <p class="sub enter enter-2">{subtitle}</p>}
   </div>
 </header>
 
@@ -20,4 +20,13 @@ const { title, subtitle, image, position = 'center' } = Astro.props;
   .photo { padding-block: clamp(2rem, 1.2rem + 3.5vw, 3.5rem); }
   h1 { color: #fff; font-weight: 400; font-size: clamp(2.2rem, 1.7rem + 2.4vw, 3.4rem); }
   .sub { font-style: italic; font-size: clamp(1.15rem, 1rem + 0.9vw, 1.75rem); margin-block-start: 0.25rem; }
+  /* Page-load entrance (not scroll): title rises in, photo settles from a slight zoom. */
+  @media (prefers-reduced-motion: no-preference) {
+    .enter { animation: rise 0.8s var(--ease) both; }
+    .enter-2 { animation-delay: 0.15s; }
+    .bg { animation: settle 1.6s var(--ease) both; }
+    @keyframes rise { from { opacity: 0; translate: 0 1rem; } }
+    @keyframes settle { from { scale: 1.08; } }
+  }
+  .banner { overflow: clip; }
 </style>

@@ -12,7 +12,9 @@ URLs, and fixes what Wix could not: speed, accessibility, mobile layout and stru
 - **Same look**: Roboto, the violet `#4D06FF` "Connect with a specialist" button in Sriracha, blue
   `#1551A3` headings with the hand-drawn swoosh arrow, peach trust ribbon, sky and cyan bands,
   the blue footer with the BTC hands logo and the map.
-- **Same navigation**: Home, What We Do (all 27 services in 5 groups), About (7 pages), Blog.
+- **Same navigation**: Home, What We Do and About open on hover like the original. The mega menu has
+  the same cyan group headers and icons, the same item names and order (including "Other Services"
+  and "We're hiring!") and column dividers. About lists the same 8 links, including Contact Us.
 - **Same data**: the 8 clinicians, their bios, licences, availability and rates ($140–$200), and the
   existing Jotform contact form and Brevo newsletter form.
 
@@ -22,7 +24,7 @@ URLs, and fixes what Wix could not: speed, accessibility, mobile layout and stru
 | --- | --- | --- |
 | Accessibility | White text on cyan (1.9:1), carousel, no tab semantics | Every page passes axe WCAG 2.2 AA; navy on cyan (7.5:1), real ARIA tabs, keyboard menus, skip link |
 | Headings | Hero headline not an H1 | One H1 per page, logical outline |
-| Motion | Auto-scrolling ribbon and logo carousel | Static, wrapping rows (nothing moves) |
+| Motion | Auto-scrolling ribbon and logo carousel | Static rows; gentle CSS scroll-reveal, swoosh arrows that draw in, light parallax on photo bands. CSS only, so no JS is needed, and all of it is off when the visitor has "reduce motion" turned on |
 | Images | Full-size uploads | AVIF/WebP, responsive `srcset`, lazy loading, total ~6.5 MB of sources |
 | SEO | Basic | JSON-LD: MedicalBusiness, Service, FAQPage, Person, OfferCatalog; sitemap; canonical URLs |
 | Mobile | Wix mobile layout | Fluid layout, sticky "Connect" + call bar |

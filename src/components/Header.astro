@@ -1,10 +1,10 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import { aboutMenu, href, img, practice, serviceGroups } from '@/data/site';
+import { aboutMenu, href, img, practice, whatWeDoMenu } from '@/data/site';
 
 const path = Astro.url.pathname;
-const inServices = serviceGroups.some((g) => g.services.some((s) => s.slug === path));
+const inServices = whatWeDoMenu.some((g) => g.items.some((s) => s.path === path));
 const inAbout = aboutMenu.some((a) => a.path === path);
 const logo = img('baltimore-therapy-center-logo.avif');
 ---
@@ -21,16 +21,8 @@ const logo = img('baltimore-therapy-center-logo.avif');
     <nav aria-label="Main" class="desktop-nav">
       <ul role="list">
         <li><a class="nav-link" href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a></li>
-        <li>
-          <button type="button" class:list={['nav-link', { active: inServices }]} popovertarget="menu-what" style="anchor-name: --what">
-            What We Do <Icon name="chevron" size={16} />
-          </button>
-        </li>
-        <li>
-          <button type="button" class:list={['nav-link', { active: inAbout }]} popovertarget="menu-about" style="anchor-name: --about">
-            About <Icon name="chevron" size={16} />
-          </button>
-        </li>
+        <li><button type="button" class:list={['nav-link', { active: inServices }]} popovertarget="menu-what" data-hover>What We Do</button></li>
+        <li><button type="button" class:list={['nav-link', { active: inAbout }]} popovertarget="menu-about" data-hover style="anchor-name: --about">About</button></li>
         <li><a class="nav-link" href={href('/blog')}>Blog</a></li>
       </ul>
     </nav>
@@ -44,21 +36,23 @@ const logo = img('baltimore-therapy-center-logo.avif');
     </div>
   </div>
 
-  <!-- Native popovers: Escape, light-dismiss and aria-expanded come for free. -->
+  <!-- Native popovers: Escape, light-dismiss and aria-expanded for free. Hover-to-open is added by the script below. -->
   <div id="menu-what" popover class="dropdown mega">
     <div class="mega-grid">
-      {serviceGroups.map((g) => (
-        <section aria-labelledby={`menu-${g.id}`}>
-          <h2 id={`menu-${g.id}`} class="menu-head">{g.label}</h2>
+      {whatWeDoMenu.map((g, i) => (
+        <section aria-labelledby={`menu-g${i}`}>
+          <h2 id={`menu-g${i}`} class="menu-head">
+            <Image src={img(g.icon)} alt="" width={g.iconW} height={32} />
+            <span>{g.label}</span>
+          </h2>
           <ul role="list">
-            {g.services.map((s) => (
-              <li><a href={href(s.slug)} aria-current={s.slug === path ? 'page' : undefined}>{s.menu}</a></li>
+            {g.items.map((s) => (
+              <li><a href={href(s.path)} aria-current={s.path === path ? 'page' : undefined}>{s.label}</a></li>
             ))}
           </ul>
         </section>
       ))}
     </div>
-    <p class="mega-foot"><a href={href('/other-services')}>Other services</a> · <a href={href('/careers')}>Careers</a></p>
   </div>
 
   <div id="menu-about" popover class="dropdown about">
@@ -71,7 +65,10 @@ const logo = img('baltimore-therapy-center-logo.avif');
 
   <div id="mobile-menu" popover class="drawer">
     <div class="drawer-head">
-      <span class="name">Menu</span>
+      <a class="brand" href="/">
+        <Image src={logo} alt="" width={40} height={Math.round(40 * logo.height / logo.width)} />
+        <span class="name">{practice.name}</span>
+      </a>
       <button type="button" class="menu-toggle" popovertarget="mobile-menu" popovertargetaction="hide" aria-label="Close menu">
         <Icon name="close" />
       </button>
@@ -80,20 +77,20 @@ const logo = img('baltimore-therapy-center-logo.avif');
       <ul role="list" class="drawer-list">
         <li><a href="/">Home</a></li>
         <li>
-          <details>
+          <details open={inServices}>
             <summary>What We Do</summary>
-            {serviceGroups.map((g) => (
-              <>
-                <p class="menu-head">{g.label}</p>
+            {whatWeDoMenu.map((g) => (
+              <div class="drawer-group">
+                <p class="menu-head"><Image src={img(g.icon)} alt="" width={Math.round(g.iconW * 0.75)} height={24} />{g.label}</p>
                 <ul role="list">
-                  {g.services.map((s) => <li><a href={href(s.slug)}>{s.menu}</a></li>)}
+                  {g.items.map((s) => <li><a href={href(s.path)}>{s.label}</a></li>)}
                 </ul>
-              </>
+              </div>
             ))}
           </details>
         </li>
         <li>
-          <details>
+          <details open={inAbout}>
             <summary>About</summary>
             <ul role="list">
               {aboutMenu.map((a) => <li><a href={href(a.path)}>{a.label}</a></li>)}
@@ -101,7 +98,6 @@ const logo = img('baltimore-therapy-center-logo.avif');
           </details>
         </li>
         <li><a href={href('/blog')}>Blog</a></li>
-        <li><a href="/contact">Contact</a></li>
       </ul>
     </nav>
     <div class="drawer-foot">
@@ -111,96 +107,157 @@ const logo = img('baltimore-therapy-center-logo.avif');
   </div>
 </header>
 
+<script>
+  // Desktop: open the menus on hover like the original, with a short grace
+  // period so the pointer can travel from the button into the panel.
+  const hoverable = matchMedia('(hover: hover) and (pointer: fine)');
+  document.querySelectorAll<HTMLButtonElement>('[data-hover][popovertarget]').forEach((btn) => {
+    const pop = document.getElementById(btn.getAttribute('popovertarget')!);
+    if (!pop) return;
+    let timer: number | undefined;
+    const open = () => {
+      if (!hoverable.matches) return;
+      clearTimeout(timer);
+      if (!pop.matches(':popover-open')) pop.showPopover();
+    };
+    const close = () => {
+      if (!hoverable.matches) return;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => { if (pop.matches(':popover-open') && !pop.contains(document.activeElement)) pop.hidePopover(); }, 220);
+    };
+    // Hovering an open menu's button should not toggle it shut on click.
+    btn.addEventListener('click', (e) => { if (hoverable.matches && pop.matches(':popover-open') && btn.matches(':hover')) { e.preventDefault(); } });
+    for (const el of [btn, pop]) {
+      el.addEventListener('pointerenter', open);
+      el.addEventListener('pointerleave', close);
+    }
+  });
+
+  // Close the mobile drawer after choosing a link (same-page anchors included).
+  document.querySelectorAll<HTMLAnchorElement>('#mobile-menu a').forEach((a) =>
+    a.addEventListener('click', () => document.getElementById('mobile-menu')?.hidePopover()));
+</script>
+
 <style>
   .site-header {
     position: sticky; inset-block-start: 0; z-index: 50;
-    background: #fff; box-shadow: 0 1px 0 rgb(0 0 0 / 0.08);
+    background: #fff;
+    transition: box-shadow 0.25s var(--ease);
+  }
+  /* A soft shadow appears once the page scrolls (scroll-driven, no JS). */
+  @supports (animation-timeline: scroll()) {
+    .site-header { animation: header-lift linear both; animation-timeline: scroll(root); animation-range: 0 80px; }
+    @keyframes header-lift { to { box-shadow: 0 6px 18px -10px rgb(21 81 163 / 0.35); } }
   }
   .bar {
     display: flex; align-items: center; justify-content: space-between; gap: var(--s2);
-    inline-size: min(100% - 2 * var(--gutter), 78rem); margin-inline: auto; min-block-size: var(--header-h);
+    inline-size: min(100% - 2 * var(--gutter), 80rem); margin-inline: auto; min-block-size: var(--header-h);
   }
-  .brand { display: flex; align-items: center; gap: 0.4rem; text-decoration: none; flex: none; }
+  .brand { display: flex; align-items: center; gap: 0.45rem; text-decoration: none; flex: none; }
   .brand > span { display: grid; line-height: 1.2; }
-  .name { color: var(--blue); font-weight: 700; font-size: 1.05rem; }
-  .tag { color: var(--blue); font-size: 0.78rem; letter-spacing: -0.01em; }
+  .name { color: var(--blue); font-weight: 700; font-size: 1.1rem; }
+  .tag { color: var(--blue); font-size: 0.8rem; letter-spacing: -0.01em; }
 
-  .desktop-nav ul { display: flex; gap: 0.25rem; }
+  .desktop-nav ul { display: flex; gap: 0.5rem; }
   .nav-link {
-    display: inline-flex; align-items: center; gap: 0.2rem; padding: 0.5rem 0.9rem;
+    position: relative; display: inline-flex; align-items: center; padding: 0.6rem 0.9rem;
     border: 0; background: none; cursor: pointer;
-    color: #3a3a3a; font-weight: 700; font-size: 1rem; letter-spacing: 0.04em; text-decoration: none;
+    color: #3f3f3f; font-weight: 700; font-size: 1.05rem; letter-spacing: 0.06em; text-decoration: none;
+  }
+  /* Underline grows from the centre on hover and marks the current section. */
+  .nav-link::after {
+    content: ''; position: absolute; inset: auto 0.9rem 0.25rem; block-size: 2px; border-radius: 2px;
+    background: var(--blue); scale: 0 1; transition: scale 0.25s var(--ease);
   }
   .nav-link:hover, .nav-link.active, .nav-link[aria-current='page'], .nav-link[aria-expanded='true'] { color: var(--blue); }
-  .nav-link svg { transition: rotate 0.2s var(--ease); }
-  .nav-link[aria-expanded='true'] svg { rotate: 180deg; }
+  .nav-link:hover::after, .nav-link.active::after, .nav-link[aria-current='page']::after, .nav-link[aria-expanded='true']::after { scale: 1 1; }
 
   .actions { display: flex; align-items: center; gap: var(--s2); }
-  .cta { min-block-size: 2.4rem; font-size: 1rem; padding-inline: 1em; }
-  .phone { color: var(--violet); font-weight: 700; white-space: nowrap; }
+  .cta { min-block-size: 2.5rem; font-size: 1rem; padding-inline: 1.1em; }
+  .phone { color: var(--violet); font-weight: 700; font-size: 1.1rem; white-space: nowrap; }
 
   .menu-toggle {
     display: none; place-items: center; inline-size: 2.75rem; block-size: 2.75rem;
     border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--blue); cursor: pointer;
   }
 
-  /* Dropdowns */
+  /* ---- Dropdowns ---- */
   .dropdown {
-    margin: 0; padding: var(--s2); border: 0; border-radius: 0 0 var(--radius) var(--radius);
-    background: #fff; box-shadow: 0 18px 30px -12px rgb(21 81 163 / 0.35);
-    opacity: 0; translate: 0 -6px;
-    transition: opacity 0.16s var(--ease), translate 0.16s var(--ease), display 0.16s allow-discrete, overlay 0.16s allow-discrete;
+    margin: 0; border: 0; background: #fff; color: var(--ink);
+    box-shadow: 0 22px 34px -18px rgb(21 81 163 / 0.4);
+    opacity: 0; translate: 0 -8px;
+    transition: opacity 0.18s var(--ease), translate 0.18s var(--ease), display 0.18s allow-discrete, overlay 0.18s allow-discrete;
   }
   .dropdown:popover-open { opacity: 1; translate: 0 0; }
-  @starting-style { .dropdown:popover-open { opacity: 0; translate: 0 -6px; } }
-  .dropdown a { color: var(--ink); text-decoration: none; display: block; padding: 0.3rem 0; }
-  .dropdown a:hover, .dropdown a[aria-current='page'] { color: var(--blue); text-decoration: underline; }
+  @starting-style { .dropdown:popover-open { opacity: 0; translate: 0 -8px; } }
 
-  .mega { position: fixed; inset: var(--header-h) 0 auto 0; inline-size: min(100%, 72rem); margin-inline: auto; }
-  .mega-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--s2); }
-  .menu-head { font-size: 1rem; color: var(--blue); margin-block-end: 0.4rem; }
-  .mega-foot { margin-block-start: var(--s1); padding-block-start: var(--s1); border-block-start: 1px solid var(--line); font-size: 0.95rem; }
-  .mega-foot a { display: inline; color: var(--blue); }
-
-  .about { position: fixed; inset: var(--header-h) auto auto 50%; translate: -50% 0; min-inline-size: 14rem; }
-  .about:popover-open { translate: -50% 0; }
-  @starting-style { .about:popover-open { translate: -50% -6px; } }
-  @supports (position-anchor: --about) {
-    .about { position-anchor: --about; inset: anchor(bottom) auto auto anchor(left); translate: 0 0; }
-    .about:popover-open { translate: 0 0; }
-    @starting-style { .about:popover-open { translate: 0 -6px; } }
+  /* What We Do: five columns under cyan header tabs, as on the original. */
+  .mega { position: fixed; inset: var(--header-h) 0 auto 0; inline-size: 100%; max-block-size: calc(100dvh - var(--header-h)); overflow-y: auto; padding: var(--s2) 0 var(--s3); }
+  .mega-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); inline-size: min(100% - 2 * var(--gutter), 80rem); margin-inline: auto; }
+  .mega-grid > section { padding-inline: 1rem; }
+  .mega-grid > section + section { border-inline-start: 1px solid #8a8a8a; }
+  .mega .menu-head {
+    display: flex; align-items: center; gap: 0.75rem; margin: 0 0 1.1rem; padding: 0.4rem 0.85rem;
+    background: var(--cyan-soft); color: #0f4086; border: 1px solid #5a7fa8; border-radius: 3px;
+    font-size: 1.2rem; font-weight: 400; line-height: 1.6;
+    box-shadow: 0 12px 10px -10px rgb(0 0 0 / 0.55);
   }
+  .mega ul { display: grid; gap: 0.15rem; }
+  .mega a { display: block; padding: 0.35rem 0; color: #111; font-size: 0.95rem; font-weight: 300; text-decoration: none; line-height: 1.35; transition: color 0.15s, translate 0.15s; }
+  .mega a:hover, .mega a:focus-visible, .mega a[aria-current='page'] { color: var(--blue); text-decoration: underline; translate: 3px 0; }
 
-  /* Mobile drawer */
+  /* About: simple white list under its button. */
+  .about { position: fixed; inset: var(--header-h) auto auto 50%; min-inline-size: 12rem; padding: 0.5rem 0; }
+  @supports (position-anchor: --about) {
+    .about { position-anchor: --about; inset: anchor(bottom) auto auto anchor(left); }
+  }
+  .about a { display: block; padding: 0.8rem 1.4rem; color: #111; letter-spacing: 0.06em; text-decoration: none; transition: background-color 0.15s, color 0.15s; }
+  .about a:hover, .about a:focus-visible, .about a[aria-current='page'] { background: var(--sky); color: var(--blue); }
+
+  /* ---- Mobile drawer ---- */
   .drawer {
-    position: fixed; inset: 0 0 0 auto; inline-size: min(100%, 22rem); block-size: 100dvh; max-block-size: none;
+    position: fixed; inset: 0 0 0 auto; inline-size: min(100%, 23rem); block-size: 100dvh; max-block-size: none;
     margin: 0; padding: var(--s2); border: 0; background: #fff;
     display: none; flex-direction: column; gap: var(--s2); overflow-y: auto;
-    translate: 100% 0; transition: translate 0.25s var(--ease), display 0.25s allow-discrete, overlay 0.25s allow-discrete;
+    translate: 100% 0; transition: translate 0.3s var(--ease), display 0.3s allow-discrete, overlay 0.3s allow-discrete;
   }
   .drawer:popover-open { display: flex; translate: 0 0; }
   @starting-style { .drawer:popover-open { translate: 100% 0; } }
-  .drawer::backdrop { background: rgb(11 42 85 / 0.4); }
+  .drawer::backdrop { background: rgb(11 42 85 / 0); transition: background-color 0.3s, display 0.3s allow-discrete, overlay 0.3s allow-discrete; }
+  .drawer:popover-open::backdrop { background: rgb(11 42 85 / 0.45); }
+  @starting-style { .drawer:popover-open::backdrop { background: rgb(11 42 85 / 0); } }
   .drawer-head { display: flex; justify-content: space-between; align-items: center; }
   .drawer-head .menu-toggle { display: grid; }
   .drawer-list { border-block-start: 1px solid var(--line); }
   .drawer-list > li { border-block-end: 1px solid var(--line); }
   .drawer-list > li > a, .drawer-list summary {
-    display: block; padding: 0.8rem 0.25rem; color: var(--blue); font-weight: 700; text-decoration: none; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 0.25rem;
+    color: #3f3f3f; font-weight: 700; letter-spacing: 0.05em; text-decoration: none; cursor: pointer; list-style: none;
   }
-  .drawer-list details ul { padding: 0 0 0.5rem 0.75rem; }
-  .drawer-list details a { display: block; padding: 0.35rem 0; color: var(--ink); }
-  .drawer-list .menu-head { padding-inline-start: 0.75rem; margin-block: 0.5rem 0; }
-  .drawer-foot { display: grid; gap: var(--s1); justify-items: center; margin-block-start: auto; }
+  .drawer-list summary::-webkit-details-marker { display: none; }
+  .drawer-list summary::after { content: '+'; font-size: 1.4rem; font-weight: 400; color: var(--blue); }
+  .drawer-list details[open] summary::after { content: '−'; }
+  .drawer-group { padding-block-end: 0.75rem; }
+  .drawer .menu-head {
+    display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.6rem; margin-block-end: 0.25rem;
+    background: var(--cyan-soft); color: var(--navy); border-radius: 3px; font-size: 1rem;
+  }
+  .drawer-list details ul { padding: 0 0 0.5rem 0.6rem; }
+  .drawer-list details a { display: block; padding: 0.45rem 0; color: var(--ink); text-decoration: none; }
+  .drawer-list details a:hover { color: var(--blue); text-decoration: underline; }
+  .drawer-foot { display: grid; gap: var(--s1); justify-items: center; margin-block-start: auto; padding-block-start: var(--s1); }
   .drawer-foot .btn { inline-size: 100%; }
 
-  @media (max-width: 68rem) {
+  @media (max-width: 70rem) {
     .desktop-nav { display: none; }
     .menu-toggle { display: grid; }
     .dropdown { display: none !important; }
   }
   @media (max-width: 40rem) {
-    .cta, .actions .phone { display: none; }
+    .bar > .actions .cta, .bar > .actions .phone { display: none; }
     .tag { font-size: 0.72rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-header { animation: none; box-shadow: 0 1px 0 rgb(0 0 0 / 0.08); }
   }
 </style>

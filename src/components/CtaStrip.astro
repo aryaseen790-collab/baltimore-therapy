@@ -6,15 +6,15 @@ interface Props { label?: string; href?: string }
 const { label = 'Connect with a specialist', href = '/contact' } = Astro.props;
 ---
 <section class="strip">
-  <Image src={img('four-blurry-silhouettes-of-people-agains.jpg')} alt="" widths={[640, 1280, 2000]} sizes="100vw" class="bg" />
-  <div class="wrap">
+  <Image src={img('four-blurry-silhouettes-of-people-agains.jpg')} alt="" widths={[640, 1280, 2000]} sizes="100vw" class="bg parallax" />
+  <div class="wrap reveal">
     <p class="title"><slot /></p>
     <a class="btn" href={href}>{label}</a>
   </div>
 </section>
 
 <style>
-  .strip { position: relative; isolation: isolate; background: var(--cyan); text-align: center; padding-block: var(--s3); }
+  .strip { overflow: clip; position: relative; isolation: isolate; background: var(--cyan); text-align: center; padding-block: clamp(2.5rem, 2rem + 2vw, 3.5rem); }
   .bg { position: absolute; inset: 0; z-index: -2; inline-size: 100%; block-size: 100%; object-fit: cover; opacity: 0.35; mix-blend-mode: multiply; }
   .strip::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(64 201 255 / 0.55); }
   /* Navy on cyan (7.5:1). The original's white-on-cyan failed contrast at 1.9:1. */

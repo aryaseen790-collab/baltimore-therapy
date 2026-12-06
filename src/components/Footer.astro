@@ -6,7 +6,7 @@ const logo = img('logo-baltimore.png');
 const map = img('image-png.png');
 ---
 <footer class="site-footer">
-  <div class="wrap-wide grid">
+  <div class="wrap-wide grid stagger">
     <div class="brand">
       <Image src={logo} alt={practice.name} width={150} height={Math.round(150 * logo.height / logo.width)} />
       <ul role="list" class="social">
@@ -56,16 +56,18 @@ const map = img('image-png.png');
 </footer>
 
 <style>
-  .site-footer { background: var(--blue); color: #fff; padding-block-start: var(--s4); }
+  .site-footer { background: var(--blue); color: #fff; padding-block-start: var(--s5); }
   .site-footer a { color: #fff; }
   .grid { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); align-items: start; }
   .brand { display: grid; justify-items: center; gap: var(--s1); }
   .social { display: flex; gap: 0.5rem; }
-  .social a { display: block; border-radius: 50%; }
+  .social a { display: block; border-radius: 50%; transition: transform 0.2s var(--ease); }
+  .social a:hover { transform: translateY(-3px) scale(1.06); }
   h2 { color: #fff; font-size: 1.25rem; text-decoration: underline; text-underline-offset: 0.2em; margin-block-end: var(--s1); }
   .links { display: grid; gap: 0.35rem; font-size: 1.2rem; }
   .links a { text-decoration: none; }
-  .links a:hover { text-decoration: underline; }
+  .links a { display: inline-block; transition: transform 0.2s var(--ease); }
+  .links a:hover { text-decoration: underline; transform: translateX(4px); }
   address { font-style: normal; }
   .contact { display: grid; gap: var(--s1); font-size: 0.9rem; }
   .contact li { display: flex; gap: 0.6rem; align-items: flex-start; }
