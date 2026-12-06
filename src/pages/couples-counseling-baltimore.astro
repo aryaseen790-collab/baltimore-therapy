@@ -4,6 +4,7 @@ import Base from '@/layouts/Base.astro';
 import Banner from '@/components/Banner.astro';
 import TrustRibbon from '@/components/TrustRibbon.astro';
 import Faq from '@/components/Faq.astro';
+import Marquee from '@/components/Marquee.astro';
 import { href, img, practice } from '@/data/site';
 import faqs from '@/data/faqs.json';
 
@@ -87,14 +88,26 @@ const cta = '<a class="btn" href="/contact">Connect with a specialist</a>';
   </section>
 
   <!-- 5. Does any of this feel familiar? -->
-  <section class="section familiar" aria-labelledby="familiar-title">
-    <Image src={img('heart-shaped-hands.jpg')} alt="" widths={[640, 1280, 2000]} sizes="100vw" class="bg parallax" />
-    <div class="wrap">
-      <h2 id="familiar-title" class="center reveal">Does any of this feel familiar?</h2>
-      <p class="center">For many couples, the pattern starts to sound like this.</p>
-      <ul role="list" class="cards stagger">
-        {familiar.map((f) => <li class="lift"><Image src={img('checkbox-png.png')} alt="" width={28} height={28} /><span>{f}</span></li>)}
-      </ul>
+  <!-- On wide screens the cards slide sideways as you scroll down (pinned, CSS only). -->
+  <section class="familiar" aria-labelledby="familiar-title">
+    <div class="pin">
+      <Image src={img('heart-shaped-hands.jpg')} alt="" widths={[640, 1280, 2000]} sizes="100vw" class="bg" />
+      <div class="wrap">
+        <h2 id="familiar-title" class="center reveal">Does any of this feel familiar?</h2>
+        <p class="center">For many couples, the pattern starts to sound like this.</p>
+      </div>
+      <div class="rail">
+        <ul role="list" class="cards">
+          {familiar.map((f, i) => (
+            <li>
+              <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <Image src={img('checkbox-png.png')} alt="" width={28} height={28} />
+              <span>{f}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="meter" aria-hidden="true"><span></span></div>
     </div>
   </section>
 
@@ -159,9 +172,16 @@ const cta = '<a class="btn" href="/contact">Connect with a specialist</a>';
     <div class="wrap center">
       <h2 id="who-title" class="reveal">Who couples counseling is for</h2>
       <p>Couples therapy in Baltimore can help at different stages of a relationship:</p>
-      <ul role="list" class="hearts stagger">
-        {whoFor.map((w) => <li>{w}</li>)}
-      </ul>
+    </div>
+    <div class="hearts-rows reveal" data-marquee-set>
+      <Marquee label="Couples we work with" seconds={44} gap="1rem">
+        <ul role="list" class="hearts">{whoFor.slice(0, 7).map((w) => <li>{w}</li>)}</ul>
+      </Marquee>
+      <Marquee label="More couples we work with" seconds={50} gap="1rem" reverse controls={false}>
+        <ul role="list" class="hearts">{whoFor.slice(7).map((w) => <li>{w}</li>)}</ul>
+      </Marquee>
+    </div>
+    <div class="wrap center">
       <p class="btn-row" set:html={cta} />
     </div>
   </section>
@@ -312,13 +332,48 @@ const cta = '<a class="btn" href="/contact">Connect with a specialist</a>';
   .pattern-intro h2 { font-size: var(--step-3); }
 
   .familiar { background: #59c3ea; }
-  .familiar .bg { opacity: 0.35; mix-blend-mode: multiply; }
-  .familiar::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(89 195 234 / 0.6); }
+  .pin { position: relative; isolation: isolate; overflow: clip; padding-block: var(--section); }
+  .pin .bg { opacity: 0.35; mix-blend-mode: multiply; }
+  .pin::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(89 195 234 / 0.6); }
   .familiar h2 + p { margin-block-start: 0.5rem; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--s1) var(--s2); margin-block-start: var(--s3); grid-auto-flow: row; }
+  .rail { inline-size: min(100% - 2 * var(--gutter), var(--wrap)); margin-inline: auto; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--s1) var(--s2); margin-block-start: var(--s3); }
   @media (min-width: 46rem) { .cards { grid-template-rows: repeat(5, auto); grid-auto-flow: column; } }
-  .cards li { display: flex; align-items: center; gap: var(--s1); background: #fff; border-radius: 8px; padding: 0.9rem 1.1rem; box-shadow: 0 6px 14px -6px rgb(0 0 0 / 0.25); font-size: 0.98rem; }
+  .cards li { position: relative; display: flex; align-items: center; gap: var(--s1); background: #fff; border-radius: 10px; padding: 0.9rem 1.1rem; box-shadow: 0 6px 14px -6px rgb(0 0 0 / 0.25); font-size: 0.98rem; }
   .cards img { flex: none; }
+  .num { display: none; }
+  .meter { display: none; }
+
+  /* Pinned horizontal scroll: the section is tall, its inner panel sticks, and the card
+     track's translate follows the section's own view timeline. Falls back to the grid above. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) and (min-width: 48rem) and (min-height: 34rem) {
+      .familiar { view-timeline: --familiar block; block-size: max(270vh, 150rem); }
+      .pin {
+        position: sticky; inset-block-start: var(--header-h); block-size: calc(100dvh - var(--header-h));
+        display: flex; flex-direction: column; justify-content: center; gap: var(--s3); padding-block: var(--s3);
+        container-type: inline-size;
+      }
+      .rail { inline-size: 100%; }
+      .cards {
+        display: flex; inline-size: max-content; gap: 1.5rem; margin: 0;
+        padding-inline: max(var(--gutter), (100cqi - var(--wrap)) / 2);
+        animation: familiar-slide linear both; animation-timeline: --familiar; animation-range: contain 0% contain 100%;
+      }
+      .cards li {
+        flex-direction: column; align-items: flex-start; justify-content: space-between; gap: var(--s2);
+        inline-size: 17.5rem; min-block-size: 13rem; padding: 1.4rem 1.4rem 1.6rem; font-size: 1.15rem; line-height: 1.4;
+        rotate: -1.5deg; transition: rotate 0.3s var(--ease), translate 0.3s var(--ease);
+      }
+      .cards li:nth-child(even) { rotate: 1.5deg; translate: 0 1.25rem; }
+      .cards li:hover { rotate: 0deg; translate: 0 -0.35rem; }
+      .num { display: block; position: absolute; inset: 0.9rem 1.1rem auto auto; font-weight: 700; font-size: 2.25rem; line-height: 1; color: rgb(21 81 163 / 0.14); }
+      .meter { display: block; inline-size: min(100% - 2 * var(--gutter), 20rem); block-size: 4px; margin-inline: auto; border-radius: 4px; background: rgb(255 255 255 / 0.5); overflow: hidden; }
+      .meter span { display: block; block-size: 100%; background: var(--navy); transform-origin: 0 50%; animation: familiar-meter linear both; animation-timeline: --familiar; animation-range: contain 0% contain 100%; }
+      @keyframes familiar-slide { to { translate: calc(-100% + 100cqi) 0; } }
+      @keyframes familiar-meter { from { scale: 0 1; } }
+    }
+  }
 
   .video-title { position: relative; display: inline-block; font-size: var(--step-3); }
   .curl { position: absolute; inset-inline-end: -3rem; inset-block-end: -2.6rem; }
@@ -332,8 +387,12 @@ const cta = '<a class="btn" href="/contact">Connect with a specialist</a>';
 
   .who { background: #dff2fb; }
   .who .bg { opacity: 0.25; }
-  .hearts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 1.75rem; margin-block-start: var(--s2); max-inline-size: 52rem; margin-inline: auto; }
-  .hearts li { font-family: var(--font-script); font-size: 1.2rem; transition: transform 0.2s var(--ease); }
+  .hearts-rows { display: grid; gap: 0.5rem; margin-block: var(--s2) var(--s1); }
+  .hearts { padding-block: 0.35rem; }
+  .hearts li {
+    padding: 0.5rem 1.2rem; border-radius: 999px; background: rgb(255 255 255 / 0.85); box-shadow: 0 6px 16px -10px rgb(11 42 85 / 0.5);
+    font-family: var(--font-script); font-size: 1.2rem; white-space: nowrap; transition: transform 0.2s var(--ease);
+  }
   .hearts li:hover { transform: scale(1.06); }
   .hearts li:hover::before { animation: beat 0.6s var(--ease); display: inline-block; }
   @keyframes beat { 30% { scale: 1.35; } }

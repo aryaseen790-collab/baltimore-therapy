@@ -1,25 +1,27 @@
 ---
 /**
- * The peach badge strip from the original. Static and wrapping instead of an
- * auto-scrolling marquee, so nothing moves and every badge is readable.
+ * The peach badge strip from the original, which scrolls sideways there too.
+ * Marquee adds a pause button and keeps it still for reduced-motion visitors.
  */
 import { Image } from 'astro:assets';
+import Marquee from './Marquee.astro';
 import { img, trustBadges } from '@/data/site';
 interface Props { who?: string; heading?: string }
 const { who = 'clients', heading } = Astro.props;
 ---
 <section class="ribbon" aria-label={heading ? undefined : 'Why clients choose us'}>
-  {heading && <p class="heading">{heading}</p>}
-  <ul role="list" class="stagger">
-    {trustBadges(who).map((b) => (
-      <li><Image src={img(b.icon)} alt="" width={b.w} height={20} style={`height:20px;width:auto`} />{b.label}</li>
-    ))}
-  </ul>
+  {heading && <p class="heading reveal">{heading}</p>}
+  <Marquee label="Reasons to choose us" seconds={38} gap="3rem">
+    <ul role="list">
+      {trustBadges(who).map((b) => (
+        <li class="badge"><Image src={img(b.icon)} alt="" width={b.w} height={22} style={`height:22px;width:auto`} />{b.label}</li>
+      ))}
+    </ul>
+  </Marquee>
 </section>
 
 <style>
-  .ribbon { background: var(--peach); padding: 1.1rem var(--gutter) 1.2rem; text-align: center; border-block-end: 1px solid #f1e3d3; }
-  .heading { font-weight: 700; font-size: var(--step-2); margin-block-end: 0.5rem; }
-  ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 2rem; font-size: 0.92rem; }
-  li { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .ribbon { background: var(--peach); padding-block: 1rem 1.1rem; text-align: center; border-block-end: 1px solid #f1e3d3; }
+  .heading { font-weight: 700; font-size: var(--step-2); margin-block-end: 0.6rem; padding-inline: var(--gutter); }
+  .badge { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; font-weight: 500; white-space: nowrap; padding-block: 0.2rem; }
 </style>

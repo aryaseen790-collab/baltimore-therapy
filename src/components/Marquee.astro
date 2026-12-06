@@ -1,0 +1,70 @@
+---
+/**
+ * An endless horizontal strip, like the original's auto-scrolling ribbon and logo carousel.
+ * The slot (a <ul>) is rendered twice so the loop is seamless; the copy is hidden from
+ * assistive tech. It pauses on hover and with its pause button (WCAG 2.2.2), and it stays
+ * still, wrapping onto lines, for visitors who ask for reduced motion.
+ */
+interface Props { label: string; seconds?: number; reverse?: boolean; gap?: string; class?: string; controls?: boolean }
+const { label, seconds = 40, reverse = false, gap = '2.5rem', class: cls, controls = true } = Astro.props;
+const html = await Astro.slots.render('default');
+---
+<div class:list={['marquee', cls, { reverse }]} style={`--dur:${seconds}s;--gap:${gap}`} role="group" aria-label={label}>
+  <div class="viewport">
+    <div class="track">
+      <div class="group" set:html={html} />
+      <div class="group dup" aria-hidden="true" inert set:html={html} />
+    </div>
+  </div>
+  {controls && (
+    <button type="button" class="toggle" aria-pressed="false" aria-label={`Pause the moving ${label.toLowerCase()}`}>
+      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path class="i-pause" d="M7 5h3v14H7zM14 5h3v14h-3z" /><path class="i-play" d="M8 5v14l11-7z" /></svg>
+    </button>
+  )}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.marquee .toggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const paused = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', String(paused));
+      // A button can drive a whole set of rows (wrap them in [data-marquee-set]).
+      const scope = btn.closest('[data-marquee-set]');
+      const rows = scope ? scope.querySelectorAll('.marquee') : [btn.closest('.marquee')!];
+      rows.forEach((m) => m.classList.toggle('paused', paused));
+    });
+  });
+</script>
+
+<style>
+  .marquee { position: relative; min-inline-size: 0; max-inline-size: 100%; }
+  .viewport { overflow: hidden; }
+  .track { display: flex; inline-size: max-content; }
+  .group { flex: none; padding-inline-end: var(--gap); }
+  .group > :global(ul) { display: flex; align-items: center; gap: var(--gap); flex-wrap: nowrap; }
+  .group :global(li) { flex: none; }
+  .toggle {
+    position: absolute; inset-block-start: 50%; inset-inline-end: 0.5rem; translate: 0 -50%;
+    display: grid; place-items: center; inline-size: 1.9rem; block-size: 1.9rem; padding: 0;
+    border: 1px solid rgb(0 0 0 / 0.15); border-radius: 50%; background: #fff; color: var(--blue); cursor: pointer;
+    box-shadow: 0 4px 10px -4px rgb(0 0 0 / 0.3); opacity: 0.85; transition: opacity 0.2s;
+  }
+  .toggle:hover, .toggle:focus-visible { opacity: 1; }
+  .toggle path { fill: currentColor; }
+  .i-play, .paused .i-pause { display: none; }
+  .paused .i-play { display: inline; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .viewport { mask-image: linear-gradient(90deg, transparent, #000 5%, #000 92%, transparent); }
+    .track { animation: marquee var(--dur) linear infinite; }
+    .reverse .track { animation-direction: reverse; }
+    .track:hover, .paused .track { animation-play-state: paused; }
+    @keyframes marquee { to { translate: -50% 0; } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .track { inline-size: auto; justify-content: center; }
+    .group { padding: 0; flex: auto; }
+    .group > :global(ul) { flex-wrap: wrap; justify-content: center; row-gap: 0.75rem; }
+    .dup, .toggle { display: none; }
+  }
+</style>

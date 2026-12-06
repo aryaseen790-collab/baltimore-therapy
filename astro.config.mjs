@@ -13,5 +13,11 @@ export default defineConfig({
       filter: (page) => !/\/404$/.test(page),
     }),
   ],
+  vite: {
+    // Both CSS minifiers (esbuild and Lightning CSS) fold animation-timeline into the
+    // animation shorthand, which browsers reject, silently turning off every
+    // scroll-driven animation. The CSS is small and the host compresses it.
+    build: { cssMinify: false },
+  },
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
 });

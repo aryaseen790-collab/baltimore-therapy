@@ -6,13 +6,17 @@ const logo = img('logo-baltimore.png');
 const map = img('image-png.png');
 ---
 <footer class="site-footer">
+  <!-- A soft wave joins the page to the blue footer. -->
+  <svg class="wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 48V22C240 2 480 0 720 14s480 30 720 6v28Z" /></svg>
+
   <div class="wrap-wide grid stagger">
     <div class="brand">
       <Image src={logo} alt={practice.name} width={150} height={Math.round(150 * logo.height / logo.width)} />
+      <p class="tagline">{practice.tagline}</p>
       <ul role="list" class="social">
         {practice.social.map((s) => (
           <li><a href={s.href} rel="noopener" aria-label={`${practice.name} on ${s.label}`}>
-            <Image src={img(s.icon)} alt="" width={36} height={36} />
+            <Image src={img(s.icon)} alt="" width={34} height={34} />
           </a></li>
         ))}
       </ul>
@@ -29,53 +33,97 @@ const map = img('image-png.png');
       <h2>Get In Touch</h2>
       <address>
         <ul role="list" class="contact">
-          <li><Icon name="pin" size={20} /><a href={practice.mapUrl} rel="noopener">{practice.address.line1}<br />{practice.address.line2}</a></li>
-          <li><Icon name="mail" size={20} /><a href={`mailto:${practice.email}`}>{practice.email}</a></li>
-          <li><Icon name="phone" size={20} /><a href={practice.phone.href}>{practice.phone.display}</a></li>
-          <li><Icon name="clock" size={20} /><span>{practice.hours.label}</span></li>
+          <li><span class="chip"><Icon name="pin" size={18} /></span><a href={practice.mapUrl} rel="noopener">{practice.address.line1}<br />{practice.address.line2}</a></li>
+          <li><span class="chip"><Icon name="mail" size={18} /></span><a href={`mailto:${practice.email}`}>{practice.email}</a></li>
+          <li><span class="chip"><Icon name="phone" size={18} /></span><a href={practice.phone.href}>{practice.phone.display}</a></li>
+          <li><span class="chip"><Icon name="clock" size={18} /></span><span>{practice.hours.label}</span></li>
         </ul>
       </address>
     </div>
 
     <a class="map" href={practice.mapUrl} rel="noopener">
-      <Image src={map} alt="Map: Baltimore Therapy Center on Old Court Road, Pikesville" width={220} height={Math.round(220 * map.height / map.width)} />
-      <span>{practice.name}</span>
+      <Image src={map} alt="Map: Baltimore Therapy Center on Old Court Road, Pikesville" width={320} height={Math.round(320 * map.height / map.width)} />
+      <span class="map-label"><span>{practice.name}</span><span class="dir">Get directions <span aria-hidden="true">→</span></span></span>
     </a>
   </div>
 
   <div class="wrap-wide crisis">
-    <p>In crisis? Call or text <a href="tel:988">988</a> (Suicide &amp; Crisis Lifeline) or call 911. We are not an emergency service.</p>
+    <p><Icon name="alert" size={18} /><span>In crisis? Call or text <a href="tel:988">988</a> (Suicide &amp; Crisis Lifeline) or call 911. We are not an emergency service.</span></p>
   </div>
 
-  <div class="legal">
-    <p>
-      <a href={href('/legal/privacy-policy')}>Privacy policy</a> | <a href={href('/legal/terms-of-use')}>Terms of Use</a>{' | '}<a href="/good-faith-estimate">Good Faith Estimate</a>
-    </p>
+  <div class="bottom">
+    <div class="wrap-wide bottom-row">
+      <p>© {new Date().getFullYear()} {practice.name}. All Rights Reserved.</p>
+      <ul role="list" class="legal">
+        <li><a href={href('/legal/privacy-policy')}>Privacy policy</a></li>
+        <li><a href={href('/legal/terms-of-use')}>Terms of Use</a></li>
+        <li><a href="/good-faith-estimate">Good Faith Estimate</a></li>
+      </ul>
+    </div>
   </div>
-  <p class="copy">Copyright {new Date().getFullYear()}. All Rights Reserved.</p>
 </footer>
 
 <style>
-  .site-footer { background: var(--blue); color: #fff; padding-block-start: var(--s5); }
+  .site-footer { position: relative; background: var(--blue); color: #fff; padding-block-start: var(--s5); z-index: 1; }
+  .wave { position: absolute; inset: -47px 0 auto; inline-size: 100%; block-size: 48px; fill: var(--blue); }
   .site-footer a { color: #fff; }
-  .grid { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); align-items: start; }
-  .brand { display: grid; justify-items: center; gap: var(--s1); }
-  .social { display: flex; gap: 0.5rem; }
-  .social a { display: block; border-radius: 50%; transition: transform 0.2s var(--ease); }
-  .social a:hover { transform: translateY(-3px) scale(1.06); }
-  h2 { color: #fff; font-size: 1.25rem; text-decoration: underline; text-underline-offset: 0.2em; margin-block-end: var(--s1); }
-  .links { display: grid; gap: 0.35rem; font-size: 1.2rem; }
-  .links a { text-decoration: none; }
-  .links a { display: inline-block; transition: transform 0.2s var(--ease); }
-  .links a:hover { text-decoration: underline; transform: translateX(4px); }
+
+  .grid {
+    display: grid; gap: var(--s4) var(--s3); align-items: start;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.8fr) minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+  @media (max-width: 62rem) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 36rem) { .grid { grid-template-columns: 1fr; } }
+
+  .brand { display: grid; justify-items: start; gap: var(--s1); }
+  .tagline { font-size: 0.9375rem; line-height: 1.5; color: rgb(255 255 255 / 0.9); max-inline-size: 18rem; }
+  .social { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .social a { display: block; padding: 3px; border-radius: 50%; background: rgb(255 255 255 / 0.12); transition: transform 0.2s var(--ease), background-color 0.2s; }
+  .social a:hover { transform: translateY(-3px); background: rgb(255 255 255 / 0.3); }
+  .social img { border-radius: 50%; }
+
+  h2 {
+    position: relative; color: #fff; font-size: 1.125rem; font-weight: 700; letter-spacing: 0.04em;
+    padding-block-end: 0.6rem; margin-block-end: var(--s1);
+  }
+  /* The original underlines these headings; a short cyan rule keeps that cue, cleaner. */
+  h2::after { content: ''; position: absolute; inset: auto auto 0 0; inline-size: 2.25rem; block-size: 3px; border-radius: 3px; background: var(--cyan); }
+
+  .links { display: grid; gap: 0.15rem; font-size: 0.9875rem; }
+  .links a { position: relative; display: inline-block; padding-block: 0.25rem; text-decoration: none; transition: translate 0.2s var(--ease); }
+  .links a::before { content: ''; position: absolute; inset: 50% auto auto -0.75rem; inline-size: 0.35rem; block-size: 0.35rem; margin-block-start: -0.175rem; border-radius: 50%; background: var(--cyan-soft); scale: 0; transition: scale 0.2s var(--ease); }
+  .links a:hover { translate: 0.4rem 0; text-decoration: underline; text-underline-offset: 0.2em; }
+  .links a:hover::before { scale: 1; }
+
   address { font-style: normal; }
-  .contact { display: grid; gap: var(--s1); font-size: 0.9rem; }
-  .contact li { display: flex; gap: 0.6rem; align-items: flex-start; }
-  .contact svg { flex: none; }
-  .map { display: grid; justify-items: center; gap: 0.25rem; font-weight: 700; font-size: 1.05rem; }
-  .map img { border: 1px solid rgb(255 255 255 / 0.3); }
-  .crisis { margin-block-start: var(--s3); font-size: 0.9rem; text-align: center; opacity: 0.95; }
-  .legal { text-align: center; padding-block: var(--s3) var(--s1); font-size: 0.95rem; }
-  .copy { background: #fff; color: var(--blue); text-align: center; font-weight: 700; font-size: 0.95rem; padding: 0.3rem; }
-  @media (max-width: 40rem) { .grid { justify-items: center; text-align: center; } .contact li { justify-content: center; text-align: start; } }
+  .contact { display: grid; gap: 0.85rem; font-size: 0.9375rem; line-height: 1.45; }
+  .contact li { display: flex; gap: 0.7rem; align-items: flex-start; }
+  .contact a { text-decoration: none; }
+  .contact a:hover { text-decoration: underline; }
+  .chip { flex: none; display: grid; place-items: center; inline-size: 2rem; block-size: 2rem; margin-block-start: -0.2rem; border-radius: 50%; background: rgb(255 255 255 / 0.14); }
+
+  .map { display: grid; overflow: hidden; border-radius: 12px; background: #fff; text-decoration: none; box-shadow: 0 18px 34px -20px rgb(0 0 0 / 0.55); transition: translate 0.25s var(--ease), box-shadow 0.25s; }
+  .map img { inline-size: 100%; block-size: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: scale 0.5s var(--ease); }
+  .map:hover { translate: 0 -3px; box-shadow: 0 24px 40px -20px rgb(0 0 0 / 0.6); }
+  .map:hover img { scale: 1.05; }
+  .site-footer .map-label { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.6rem 0.85rem; color: var(--blue); font-weight: 700; font-size: 0.9375rem; }
+  .dir { color: var(--violet); font-weight: 600; font-size: 0.875rem; white-space: nowrap; }
+
+  .crisis { margin-block-start: var(--s4); }
+  .crisis p {
+    display: flex; justify-content: center; align-items: center; gap: 0.6rem;
+    padding: 0.7rem 1.1rem; border: 1px solid rgb(255 255 255 / 0.25); border-radius: 14px;
+    font-size: 0.9rem; text-align: center;
+  }
+  .crisis a { font-weight: 700; }
+  .crisis :global(svg) { flex: none; }
+
+  /* The original's white copyright bar, now with the legal links beside it. */
+  .bottom { margin-block-start: var(--s3); background: #fff; color: var(--blue); font-size: 0.875rem; }
+  .bottom-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1.5rem; padding-block: 0.75rem; }
+  .bottom p { font-weight: 700; }
+  .legal { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+  .site-footer .legal a { color: var(--blue); text-decoration: none; }
+  .site-footer .legal a:hover { text-decoration: underline; }
+  @media (max-width: 36rem) { .bottom-row { justify-content: center; text-align: center; } .legal { justify-content: center; } }
 </style>

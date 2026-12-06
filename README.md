@@ -24,7 +24,7 @@ URLs, and fixes what Wix could not: speed, accessibility, mobile layout and stru
 | --- | --- | --- |
 | Accessibility | White text on cyan (1.9:1), carousel, no tab semantics | Every page passes axe WCAG 2.2 AA; navy on cyan (7.5:1), real ARIA tabs, keyboard menus, skip link |
 | Headings | Hero headline not an H1 | One H1 per page, logical outline |
-| Motion | Auto-scrolling ribbon and logo carousel | Static rows; gentle CSS scroll-reveal, swoosh arrows that draw in, light parallax on photo bands. CSS only, so no JS is needed, and all of it is off when the visitor has "reduce motion" turned on |
+| Motion | Auto-scrolling ribbon and logo carousel with no way to stop them | The same moving ribbon and logo strip, now with a pause button and pause-on-hover (WCAG 2.2.2); scroll reveals, swoosh arrows that draw in, parallax, a reading-progress line, and a pinned sideways card track on the couples page. All CSS scroll-driven, and all of it is off (static, wrapped rows) when the visitor has "reduce motion" turned on |
 | Images | Full-size uploads | AVIF/WebP, responsive `srcset`, lazy loading, total ~6.5 MB of sources |
 | SEO | Basic | JSON-LD: MedicalBusiness, Service, FAQPage, Person, OfferCatalog; sitemap; canonical URLs |
 | Mobile | Wix mobile layout | Fluid layout, sticky "Connect" + call bar |
@@ -60,5 +60,9 @@ Deploy `dist/` to any static host. `netlify.toml` sets security headers.
 
 - `src/data/site.ts`: practice facts, menus, services, team, rates, `href()` and `img()` helpers.
 - `src/data/service-text.json`, `src/data/faqs.json`: original service and FAQ copy.
-- `src/components/`: Header, Footer, TrustRibbon, Swoosh, Banner, CtaStrip, Faq, Icon.
+- `src/components/`: Header, Footer, TrustRibbon, Marquee, Swoosh, Banner, CtaStrip, Faq, Icon.
+
+CSS minification is off in `astro.config.mjs` on purpose: both Vite CSS minifiers fold
+`animation-timeline` into the `animation` shorthand, which browsers reject, and that silently
+disables every scroll-driven animation.
 - `src/pages/`: one file per page.

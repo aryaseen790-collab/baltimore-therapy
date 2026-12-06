@@ -6,6 +6,8 @@
   * { margin: 0; }
   html { -webkit-text-size-adjust: none; text-size-adjust: none; }
   body { min-block-size: 100dvh; }
+  /* Side-entering reveals start off-screen; clip (not hidden) so sticky panels still work. */
+  main { overflow-x: clip; }
   img, svg, video, picture, iframe { display: block; max-inline-size: 100%; }
   img { block-size: auto; }
   input, button, textarea, select { font: inherit; color: inherit; }

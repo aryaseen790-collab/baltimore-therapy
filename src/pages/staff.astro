@@ -23,6 +23,16 @@ const people = team.map((c) => ({
   <TrustRibbon />
 
   <section class="section team">
+    <nav class="wrap-wide jump" aria-label="Jump to a team member">
+      <ul role="list" class="chips">
+        {team.map((c) => (
+          <li><a href={`#${c.first.toLowerCase()}`}>
+            <Image src={img(c.photo)} alt="" width={44} height={44} class="chip-photo" />
+            <span><strong>{c.first}</strong><small>{c.credentials}</small></span>
+          </a></li>
+        ))}
+      </ul>
+    </nav>
     <ul role="list" class="wrap-wide list">
       {team.map((c) => {
         const email = `${c.first.toLowerCase()}@baltimoretherapycenter.com`;
@@ -63,6 +73,24 @@ const people = team.map((c) => ({
 
 <style>
   .team { background: var(--sky); }
+  /* A sideways strip of everyone on the team; it scrolls with snap points on narrow screens. */
+  .jump { margin-block-end: var(--s3); }
+  .chips {
+    display: flex; gap: 0.75rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    padding: 0.4rem 0.25rem 0.9rem; scrollbar-width: thin; scrollbar-color: rgb(21 81 163 / 0.4) transparent;
+  }
+  @media (min-width: 72rem) { .chips { justify-content: center; flex-wrap: wrap; overflow: visible; } }
+  .chips li { flex: none; scroll-snap-align: start; }
+  .chips a {
+    display: flex; align-items: center; gap: 0.6rem; padding: 0.35rem 1rem 0.35rem 0.35rem; border-radius: 999px;
+    background: #fff; color: var(--ink); text-decoration: none; box-shadow: 0 8px 18px -12px rgb(11 42 85 / 0.55);
+    transition: translate 0.2s var(--ease), box-shadow 0.2s, background-color 0.2s;
+  }
+  .chips a:hover, .chips a:focus-visible { translate: 0 -2px; box-shadow: 0 12px 22px -12px rgb(11 42 85 / 0.6); }
+  .chip-photo { inline-size: 44px; block-size: 44px; border-radius: 50%; object-fit: cover; object-position: center 25%; }
+  .chips span { display: grid; line-height: 1.15; }
+  .chips strong { color: var(--blue); font-size: 0.95rem; }
+  .chips small { color: var(--muted); font-size: 0.75rem; }
   .list { display: grid; gap: var(--s3); }
   .member { display: grid; grid-template-columns: 15rem 1fr; gap: clamp(2rem, 1rem + 3vw, 3.5rem); padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); border-radius: 14px; box-shadow: 0 24px 50px -32px rgb(11 42 85 / 0.5); scroll-margin-block-start: calc(var(--header-h) + 1rem); }
   @media (max-width: 52rem) { .member { grid-template-columns: 1fr; gap: var(--s3); } .aside { justify-self: center; } }

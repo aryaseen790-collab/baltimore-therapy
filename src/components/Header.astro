@@ -9,6 +9,7 @@ const inAbout = aboutMenu.some((a) => a.path === path);
 const logo = img('baltimore-therapy-center-logo.avif');
 ---
 <header class="site-header">
+  <span class="progress" aria-hidden="true"></span>
   <div class="bar">
     <a class="brand" href="/">
       <Image src={logo} alt="" width={46} height={Math.round(46 * logo.height / logo.width)} loading="eager" />
@@ -29,7 +30,7 @@ const logo = img('baltimore-therapy-center-logo.avif');
 
     <div class="actions">
       <a class="btn cta" href="/contact">Connect with a specialist</a>
-      <a class="phone" href={practice.phone.href}>{practice.phone.display}</a>
+      <a class="phone" href={practice.phone.href}><Icon name="phone" size={18} /><span>{practice.phone.display}</span></a>
       <button type="button" class="menu-toggle" popovertarget="mobile-menu" aria-label="Open menu">
         <Icon name="menu" />
       </button>
@@ -53,6 +54,12 @@ const logo = img('baltimore-therapy-center-logo.avif');
         </section>
       ))}
     </div>
+    <p class="mega-foot">
+      <span>Not sure which service fits?</span>
+      <a href="/contact">Talk it through with a specialist <span aria-hidden="true">→</span></a>
+      <span class="sep" aria-hidden="true">·</span>
+      <a href={practice.phone.href}>Call {practice.phone.display}</a>
+    </p>
   </div>
 
   <div id="menu-about" popover class="dropdown about">
@@ -141,40 +148,53 @@ const logo = img('baltimore-therapy-center-logo.avif');
 <style>
   .site-header {
     position: sticky; inset-block-start: 0; z-index: 50;
-    background: #fff;
-    transition: box-shadow 0.25s var(--ease);
+    background: rgb(255 255 255 / 0.97);
+    border-block-end: 1px solid transparent;
   }
-  /* A soft shadow appears once the page scrolls (scroll-driven, no JS). */
+  /* Scroll-driven (no JS): a soft shadow once the page moves, and a thin reading-progress line. */
+  .progress { position: absolute; inset: auto 0 -1px 0; block-size: 3px; background: linear-gradient(90deg, var(--cyan), var(--blue) 60%, var(--violet)); transform-origin: 0 50%; scale: 0 1; pointer-events: none; }
   @supports (animation-timeline: scroll()) {
-    .site-header { animation: header-lift linear both; animation-timeline: scroll(root); animation-range: 0 80px; }
-    @keyframes header-lift { to { box-shadow: 0 6px 18px -10px rgb(21 81 163 / 0.35); } }
+    @media (prefers-reduced-motion: no-preference) {
+      .site-header { animation: header-lift linear both; animation-timeline: scroll(root); animation-range: 0 80px; }
+      .progress { animation: grow linear both; animation-timeline: scroll(root); }
+    }
+    @keyframes header-lift { to { box-shadow: 0 8px 22px -14px rgb(21 81 163 / 0.45); border-block-end-color: #e6edf6; } }
+    @keyframes grow { to { scale: 1 1; } }
   }
   .bar {
-    display: flex; align-items: center; justify-content: space-between; gap: var(--s2);
+    display: flex; align-items: center; justify-content: space-between; gap: clamp(0.75rem, 2vw, 2rem);
     inline-size: min(100% - 2 * var(--gutter), 80rem); margin-inline: auto; min-block-size: var(--header-h);
   }
-  .brand { display: flex; align-items: center; gap: 0.45rem; text-decoration: none; flex: none; }
+  .brand { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; flex: none; }
+  .brand img { transition: rotate 0.4s var(--ease); }
+  .brand:hover img { rotate: -6deg; }
   .brand > span { display: grid; line-height: 1.2; }
-  .name { color: var(--blue); font-weight: 700; font-size: 1.1rem; }
-  .tag { color: var(--blue); font-size: 0.8rem; letter-spacing: -0.01em; }
+  .name { color: var(--blue); font-weight: 700; font-size: 1.125rem; letter-spacing: -0.005em; }
+  .tag { color: var(--blue); font-size: 0.8125rem; font-weight: 400; }
 
-  .desktop-nav ul { display: flex; gap: 0.5rem; }
+  .desktop-nav ul { display: flex; gap: clamp(0rem, 0.6vw, 0.5rem); }
   .nav-link {
-    position: relative; display: inline-flex; align-items: center; padding: 0.6rem 0.9rem;
-    border: 0; background: none; cursor: pointer;
-    color: #3f3f3f; font-weight: 700; font-size: 1.05rem; letter-spacing: 0.06em; text-decoration: none;
+    position: relative; display: inline-flex; align-items: center; padding: 0.6rem 0.8rem;
+    border: 0; background: none; cursor: pointer; white-space: nowrap;
+    color: #3a3a3a; font-weight: 600; font-size: 1rem; letter-spacing: 0.05em; text-decoration: none;
+    transition: color 0.2s;
   }
   /* Underline grows from the centre on hover and marks the current section. */
   .nav-link::after {
-    content: ''; position: absolute; inset: auto 0.9rem 0.25rem; block-size: 2px; border-radius: 2px;
+    content: ''; position: absolute; inset: auto 0.8rem 0.3rem; block-size: 2px; border-radius: 2px;
     background: var(--blue); scale: 0 1; transition: scale 0.25s var(--ease);
   }
   .nav-link:hover, .nav-link.active, .nav-link[aria-current='page'], .nav-link[aria-expanded='true'] { color: var(--blue); }
   .nav-link:hover::after, .nav-link.active::after, .nav-link[aria-current='page']::after, .nav-link[aria-expanded='true']::after { scale: 1 1; }
 
-  .actions { display: flex; align-items: center; gap: var(--s2); }
-  .cta { min-block-size: 2.5rem; font-size: 1rem; padding-inline: 1.1em; }
-  .phone { color: var(--violet); font-weight: 700; font-size: 1.1rem; white-space: nowrap; }
+  .actions { display: flex; align-items: center; gap: clamp(0.75rem, 1.5vw, 1.5rem); }
+  .cta { min-block-size: 2.6rem; font-size: 1rem; padding-inline: 1.15em; white-space: nowrap; }
+  .phone {
+    display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap;
+    color: var(--violet); font-weight: 700; font-size: 1.0625rem; text-decoration-thickness: 1px;
+  }
+  .phone :global(svg) { padding: 0.3rem; inline-size: 1.75rem; block-size: 1.75rem; border-radius: 50%; background: #efe9ff; transition: background-color 0.2s, color 0.2s; }
+  .phone:hover :global(svg) { background: var(--violet); color: #fff; }
 
   .menu-toggle {
     display: none; place-items: center; inline-size: 2.75rem; block-size: 2.75rem;
@@ -184,35 +204,67 @@ const logo = img('baltimore-therapy-center-logo.avif');
   /* ---- Dropdowns ---- */
   .dropdown {
     margin: 0; border: 0; background: #fff; color: var(--ink);
-    box-shadow: 0 22px 34px -18px rgb(21 81 163 / 0.4);
-    opacity: 0; translate: 0 -8px;
+    box-shadow: 0 24px 40px -22px rgb(21 81 163 / 0.45);
+    opacity: 0; translate: 0 -6px;
     transition: opacity 0.18s var(--ease), translate 0.18s var(--ease), display 0.18s allow-discrete, overlay 0.18s allow-discrete;
   }
   .dropdown:popover-open { opacity: 1; translate: 0 0; }
-  @starting-style { .dropdown:popover-open { opacity: 0; translate: 0 -8px; } }
+  @starting-style { .dropdown:popover-open { opacity: 0; translate: 0 -6px; } }
 
-  /* What We Do: five columns under cyan header tabs, as on the original. */
-  .mega { position: fixed; inset: var(--header-h) 0 auto 0; inline-size: 100%; max-block-size: calc(100dvh - var(--header-h)); overflow-y: auto; padding: var(--s2) 0 var(--s3); }
-  .mega-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); inline-size: min(100% - 2 * var(--gutter), 80rem); margin-inline: auto; }
-  .mega-grid > section { padding-inline: 1rem; }
-  .mega-grid > section + section { border-inline-start: 1px solid #8a8a8a; }
-  .mega .menu-head {
-    display: flex; align-items: center; gap: 0.75rem; margin: 0 0 1.1rem; padding: 0.4rem 0.85rem;
-    background: var(--cyan-soft); color: #0f4086; border: 1px solid #5a7fa8; border-radius: 3px;
-    font-size: 1.2rem; font-weight: 400; line-height: 1.6;
-    box-shadow: 0 12px 10px -10px rgb(0 0 0 / 0.55);
+  /* What We Do: five columns under cyan header tabs, as on the original.
+     Headers never wrap and share one height; the item lists start on one line (subgrid). */
+  .mega {
+    position: fixed; inset: var(--header-h) 0 auto 0; inline-size: 100%; max-block-size: calc(100dvh - var(--header-h)); overflow-y: auto;
+    padding: 1.25rem 0 0; border-block-start: 1px solid #e6edf6; container-type: inline-size;
   }
-  .mega ul { display: grid; gap: 0.15rem; }
-  .mega a { display: block; padding: 0.35rem 0; color: #111; font-size: 0.95rem; font-weight: 300; text-decoration: none; line-height: 1.35; transition: color 0.15s, translate 0.15s; }
-  .mega a:hover, .mega a:focus-visible, .mega a[aria-current='page'] { color: var(--blue); text-decoration: underline; translate: 3px 0; }
+  .mega-grid {
+    display: grid; grid-template-columns: repeat(5, minmax(min-content, 1fr)); grid-template-rows: auto 1fr;
+    inline-size: min(100% - 2 * var(--gutter), 80rem); margin-inline: auto;
+  }
+  .mega-grid > section { display: grid; grid-row: span 2; grid-template-rows: subgrid; padding: 0 clamp(0.6rem, 1.1cqi, 1.25rem) 1.25rem; }
+  .mega-grid > section:first-child { padding-inline-start: 0; }
+  .mega-grid > section:last-child { padding-inline-end: 0; }
+  .mega-grid > section + section { border-inline-start: 1px solid #c9d3df; }
+  .mega .menu-head {
+    display: flex; align-items: center; gap: 0.6rem; block-size: 3.25rem; margin: 0 0 0.9rem; padding: 0 0.85rem;
+    background: var(--cyan-soft); color: #0f4086; border: 1px solid #5a7fa8; border-radius: 3px;
+    font-size: clamp(1.0625rem, 1.42cqi, 1.25rem); font-weight: 400; line-height: 1; letter-spacing: 0.01em; white-space: nowrap;
+    box-shadow: 0 14px 10px -11px rgb(0 0 0 / 0.6);
+  }
+  .mega .menu-head img { flex: none; block-size: 1.9rem; inline-size: auto; }
+  .mega ul { display: grid; align-content: start; }
+  .mega li a {
+    display: block; padding: 0.5rem 0.15rem; color: #1d1d1d; font-size: 0.9375rem; font-weight: 400; line-height: 1.35;
+    text-decoration: none; border-radius: 3px; transition: color 0.15s, translate 0.15s, background-color 0.15s;
+  }
+  .mega li a:hover, .mega li a:focus-visible, .mega li a[aria-current='page'] {
+    color: var(--blue); text-decoration: underline; text-underline-offset: 0.2em; translate: 3px 0;
+  }
+  .mega li a[aria-current='page'] { font-weight: 600; }
+  /* Items cascade in when the menu opens. */
+  @media (prefers-reduced-motion: no-preference) {
+    .mega:popover-open li { animation: item-in 0.35s var(--ease) both; animation-delay: calc(var(--i, 0) * 18ms + 60ms); }
+    .mega li:nth-child(2) { --i: 1; } .mega li:nth-child(3) { --i: 2; } .mega li:nth-child(4) { --i: 3; }
+    .mega li:nth-child(5) { --i: 4; } .mega li:nth-child(6) { --i: 5; } .mega li:nth-child(7) { --i: 6; }
+    .mega li:nth-child(8) { --i: 7; } .mega li:nth-child(9) { --i: 8; } .mega li:nth-child(n + 10) { --i: 9; }
+    @keyframes item-in { from { opacity: 0; translate: 0 6px; } }
+  }
+  .mega-foot {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.4rem 0.9rem;
+    padding: 0.85rem var(--gutter); background: var(--peach); border-block-start: 1px solid #f1e3d3;
+    font-size: 0.9375rem; color: var(--muted);
+  }
+  .mega-foot a { color: var(--violet); font-weight: 600; text-decoration: none; }
+  .mega-foot a:hover { text-decoration: underline; }
+  .mega-foot .sep { color: #b9aa9a; }
 
   /* About: simple white list under its button. */
-  .about { position: fixed; inset: var(--header-h) auto auto 50%; min-inline-size: 12rem; padding: 0.5rem 0; }
+  .about { position: fixed; inset: var(--header-h) auto auto 50%; min-inline-size: 13rem; padding: 0.4rem 0; border-radius: 0 0 8px 8px; border-block-start: 3px solid var(--blue); }
   @supports (position-anchor: --about) {
-    .about { position-anchor: --about; inset: anchor(bottom) auto auto anchor(left); }
+    .about { position-anchor: --about; inset: anchor(bottom) auto auto anchor(left); margin-block-start: 0.35rem; }
   }
-  .about a { display: block; padding: 0.8rem 1.4rem; color: #111; letter-spacing: 0.06em; text-decoration: none; transition: background-color 0.15s, color 0.15s; }
-  .about a:hover, .about a:focus-visible, .about a[aria-current='page'] { background: var(--sky); color: var(--blue); }
+  .about a { display: block; padding: 0.7rem 1.4rem; color: #1d1d1d; font-size: 0.9375rem; letter-spacing: 0.04em; text-decoration: none; transition: background-color 0.15s, color 0.15s, padding 0.15s; }
+  .about a:hover, .about a:focus-visible, .about a[aria-current='page'] { background: var(--sky); color: var(--blue); padding-inline-start: 1.65rem; }
 
   /* ---- Mobile drawer ---- */
   .drawer {
@@ -232,7 +284,7 @@ const logo = img('baltimore-therapy-center-logo.avif');
   .drawer-list > li { border-block-end: 1px solid var(--line); }
   .drawer-list > li > a, .drawer-list summary {
     display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 0.25rem;
-    color: #3f3f3f; font-weight: 700; letter-spacing: 0.05em; text-decoration: none; cursor: pointer; list-style: none;
+    color: #3a3a3a; font-weight: 600; letter-spacing: 0.05em; text-decoration: none; cursor: pointer; list-style: none;
   }
   .drawer-list summary::-webkit-details-marker { display: none; }
   .drawer-list summary::after { content: '+'; font-size: 1.4rem; font-weight: 400; color: var(--blue); }
@@ -240,15 +292,16 @@ const logo = img('baltimore-therapy-center-logo.avif');
   .drawer-group { padding-block-end: 0.75rem; }
   .drawer .menu-head {
     display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0.6rem; margin-block-end: 0.25rem;
-    background: var(--cyan-soft); color: var(--navy); border-radius: 3px; font-size: 1rem;
+    background: var(--cyan-soft); color: #0f4086; border: 1px solid #5a7fa8; border-radius: 3px; font-size: 1rem; white-space: nowrap;
   }
   .drawer-list details ul { padding: 0 0 0.5rem 0.6rem; }
-  .drawer-list details a { display: block; padding: 0.45rem 0; color: var(--ink); text-decoration: none; }
+  .drawer-list details a { display: block; padding: 0.45rem 0; color: var(--ink); font-size: 0.9375rem; text-decoration: none; }
   .drawer-list details a:hover { color: var(--blue); text-decoration: underline; }
   .drawer-foot { display: grid; gap: var(--s1); justify-items: center; margin-block-start: auto; padding-block-start: var(--s1); }
   .drawer-foot .btn { inline-size: 100%; }
 
-  @media (max-width: 70rem) {
+  /* Below this width the full bar no longer fits on one line, so the drawer takes over. */
+  @media (max-width: 76rem) {
     .desktop-nav { display: none; }
     .menu-toggle { display: grid; }
     .dropdown { display: none !important; }
@@ -258,6 +311,6 @@ const logo = img('baltimore-therapy-center-logo.avif');
     .tag { font-size: 0.72rem; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .site-header { animation: none; box-shadow: 0 1px 0 rgb(0 0 0 / 0.08); }
+    .site-header { box-shadow: 0 1px 0 rgb(0 0 0 / 0.08); }
   }
 </style>
