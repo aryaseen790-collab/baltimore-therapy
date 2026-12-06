@@ -1,0 +1,160 @@
+{
+ "path": "/parents-in-laws-baltimore",
+ "title": "Help with Difficult Parents & In-Laws | Baltimore Therapy Center",
+ "description": "Are your parents or in-laws driving you crazy? Our counseling services in Baltimore can help you resolve family issues involving parents, in-laws, and other relatives.",
+ "sections": [
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "p",
+       "html": "Your in-laws are ruining your marriage (or is it your own parents?). There’s no other way to say it."
+      },
+      {
+       "t": "p",
+       "html": "They’re difficult, demanding, and they don’t even see it. In fact, they claim it’s you that’s causing problems! Could it get any more frustrating?"
+      },
+      {
+       "t": "p",
+       "html": "The stress this is putting on your marriage is over the top. It just can’t continue like this."
+      },
+      {
+       "t": "p",
+       "html": "You and your spouse get tense and snippy with each other after a phone call from the in-laws, and visits are just a nightmare. And let’s not even get started about how it’s affecting the kids! It’s just not fair."
+      },
+      {
+       "t": "p",
+       "html": "But there is something you can do."
+      },
+      {
+       "t": "h2",
+       "html": "What You Can Change and What You Can't"
+      },
+      {
+       "t": "p",
+       "html": "You may never be able to change your mother-in-law."
+      },
+      {
+       "t": "p",
+       "html": "But you can learn how to set boundaries that work for you and your family. You can learn how to protect your family from the stress that comes with a relationship with your parents. In rare cases, you may even decide you need to cut them out entirely."
+      },
+      {
+       "t": "p",
+       "html": "We’ll also help you and your spouse develop a way to communicate about this very sensitive situation. After all, this is his/her mother we’re talking about, even if she is the Wicked Witch of the West!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "html": "You don’t need to suffer this impossible situation any longer! Let us help you turn things around and achieve the peace and family harmony you’re looking for.",
+   "button": "Connect with a specialist",
+   "href": "/contact"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 396,
+       "items": [
+        {
+         "t": "img",
+         "src": "ee07bb_1de0b7d18b3f419fb6eed82627f404c4-mv2.jpg",
+         "alt": "managing difficult parents in law",
+         "w": 396,
+         "h": 323
+        }
+       ]
+      },
+      {
+       "w": 498,
+       "items": [
+        {
+         "t": "p",
+         "html": "The truth is, often in difficult family situations like yours, the relative who is causing problems isn’t wicked, and with a dose of <a>family therapy</a>, you can learn not only to tolerate each other but to build and enjoy a meaningful relationship as well."
+        },
+        {
+         "t": "h3",
+         "html": "What if You Are the In-Law?"
+        },
+        {
+         "t": "p",
+         "html": "You know your relationship with your child and their spouse is strained. But for the life of you, you cannot figure out what’s going wrong."
+        },
+        {
+         "t": "p",
+         "html": "Is it something you said or did? Is your child’s spouse pulling them away from you? What is it?"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 498,
+       "items": [
+        {
+         "t": "p",
+         "html": "You so desperately want a relationship with your child – and maybe your grandchildren just as much, if not more. You can't imagine being cut off from your child or their kids, but somehow that possibility seems to constantly lurk in the background."
+        },
+        {
+         "t": "p",
+         "html": "All you want is to be close with your child, and everything you do seems to push them farther away."
+        },
+        {
+         "t": "p",
+         "html": "But it doesn’t have to be like that. You can turn things around and rebuild this relationship."
+        },
+        {
+         "t": "p",
+         "html": "You can reconnect with your children, and their children too. We’ll help you take a look at yourself, at your situation, and at your family and guide you towards a better place."
+        },
+        {
+         "t": "p",
+         "html": "You’ll get to be a part of your son’s life again. You’ll get to hear what’s going on with your daughter. You’ll get to build a meaningful relationship with your grandchildren."
+        },
+        {
+         "t": "p",
+         "html": "We’ll help you get here. <a href=\"https://www.baltimoretherapycenter.com/contact\">Contact us</a> today to find out how you can get your family back."
+        }
+       ]
+      },
+      {
+       "w": 396,
+       "items": [
+        {
+         "t": "img",
+         "src": "ee07bb_80759912db6d48a7aaddf6e803f7924e-mv2.jpg",
+         "alt": "in-law problems",
+         "w": 396,
+         "h": 524
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "html": "Schedule a free consultation with an expert therapist in Baltimore today!",
+   "button": "Connect with a specialist",
+   "href": "/contact"
+  },
+  {
+   "kind": "seen"
+  }
+ ],
+ "h1": "Help With the In-Laws",
+ "banner": "ee07bb_7f6d141c158b4900affd5315100f4fd7-mv2.jpg",
+ "ribbon": "clients"
+}

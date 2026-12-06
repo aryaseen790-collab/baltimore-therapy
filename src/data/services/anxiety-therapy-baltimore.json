@@ -1,0 +1,488 @@
+{
+ "path": "/anxiety-therapy-baltimore",
+ "title": "Anxiety Therapy Baltimore | Counseling & Psychotherapy",
+ "description": "Find expert anxiety therapy in Baltimore. Our licensed therapists offer personalized treatment, counseling & psychotherapy to help you feel better.",
+ "sections": [
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 773,
+       "items": [
+        {
+         "t": "img",
+         "src": "85e7be_99674684827f417380d0c6fc12626d47-mv2.avif",
+         "alt": "",
+         "w": 773,
+         "h": 587
+        }
+       ]
+      },
+      {
+       "w": 466,
+       "items": [
+        {
+         "t": "h2",
+         "html": "Start waking up without a weight on your chest"
+        },
+        {
+         "t": "h3",
+         "html": "(or a knot in your stomach)"
+        },
+        {
+         "t": "p",
+         "html": "Anxiety is so miserable. The constant feeling of being on edge, the tension in your body, the worrying about things you know you don’t need to worry about but can’t stop..."
+        },
+        {
+         "t": "p",
+         "html": "It’s exhausting."
+        },
+        {
+         "t": "p",
+         "html": "You just wish you could chill out a bit more, calm the racing thoughts, ditch the stress overload."
+        },
+        {
+         "t": "p",
+         "html": "Spoiler alert: you can."
+        },
+        {
+         "t": "btn",
+         "text": "Connect with a specialist",
+         "href": "/contact"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "bg": "#ceedfd"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 520,
+       "items": [
+        {
+         "t": "h2",
+         "html": "What anxiety might look like for you:"
+        }
+       ]
+      },
+      {
+       "w": 514,
+       "items": [
+        {
+         "t": "ul",
+         "items": [
+          "Physical symptoms such as a racing heart, tight chest, nausea, sweating, or dizziness",
+          "Panic attacks",
+          "Avoiding going out or talking to people",
+          "Constant overthinking/replaying conversations in your head",
+          "Trouble sleeping because your mind won’t shut off",
+          "Feeling sure something will go wrong",
+          "Difficulty making decisions",
+          "Feeling tense or keyed up"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "bg": "#ceedfd"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 516,
+       "items": [
+        {
+         "t": "h2",
+         "html": "You are not alone"
+        },
+        {
+         "t": "p",
+         "html": "You’re not alone in this. Anxiety has reached epic proportions these days. It’s a normal thing to be struggling with (even if it’s controlling you at beyond-normal levels)."
+        },
+        {
+         "t": "p",
+         "html": "And it can be fixed."
+        },
+        {
+         "t": "p",
+         "html": "Therapy for anxiety is a thing. It is <a href=\"https://www.apa.org/ptsd-guideline/patients-and-families/medication-or-therapy\">proven to be effective</a>, even more so than medication (which can also have its place)."
+        }
+       ]
+      },
+      {
+       "w": 360,
+       "items": [
+        {
+         "t": "img",
+         "src": "46fa6d_bda882a7d7e346a5963cfadcf8824585-mv2.jpg",
+         "alt": "",
+         "w": 360,
+         "h": 251
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 450,
+       "items": [
+        {
+         "t": "img",
+         "src": "46fa6d_71b4191a627e4adb94c4eee13c3d2a00-mv2.jpg",
+         "alt": "Creative mixed race girl is thinking the",
+         "w": 450,
+         "h": 240
+        }
+       ]
+      },
+      {
+       "w": 430,
+       "items": [
+        {
+         "t": "h2",
+         "html": "Types of anxiety we can help with"
+        },
+        {
+         "t": "ul",
+         "items": [
+          "Social phobia",
+          "Panic attacks",
+          "Agoraphobia",
+          "Generalized Anxiety Disorder",
+          "Relationship Anxiety",
+          "Anxiety related to work, social issues, and dating",
+          "Perfectionism"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "bg": "#f7f7f7"
+  },
+  {
+   "kind": "cta",
+   "html": "Join the thousands of clients who have gotten control of their anxiety with the Baltimore Therapy Center!",
+   "button": "Connect with a specialist",
+   "href": "/contact"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 402,
+       "items": [
+        {
+         "t": "h2",
+         "html": "What happens in anxiety therapy"
+        },
+        {
+         "t": "p",
+         "html": "We’re not just going to sit there and listen to you vent about all the things you’re anxious about. We’ll help you figure out what’s driving your anxiety, what your triggers are, and most importantly, what you can do differently to make it stop.<br> <br> We’ll help you understand your own anxiety cycle: often, when someone experiences anxiety, they avoid the trigger or situation.<br> <br> That leads to feeling better temporarily, which teaches your brain that avoidance works, and keeps you stuck in the same pattern of fear and avoidance. Understanding where the intervention points are is key to making a change.<br> <br> The goal is for you to walk away feeling in control of your anxiety, not just to have professional “friend” to talk to about it!"
+        },
+        {
+         "t": "btn",
+         "text": "Connect with a specialist",
+         "href": "/contact"
+        }
+       ]
+      },
+      {
+       "w": 641,
+       "items": [
+        {
+         "t": "img",
+         "src": "11062b_818237924db240b1a6eb30ac2a350c36-mv2.jpeg",
+         "alt": "Therapy Session Discussion",
+         "w": 641,
+         "h": 880
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 316,
+       "items": [
+        {
+         "t": "h2",
+         "html": "How therapy for anxiety can help:"
+        }
+       ]
+      },
+      {
+       "w": 560,
+       "items": [
+        {
+         "t": "ul",
+         "items": [
+          "Teaches coping skills for long-term improvement",
+          "Helps change negative thought patterns",
+          "Addresses external factors contributing to your anxiety (work, relationships, family, etc.)",
+          "Deals with root causes of the anxiety."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "bg": "#000000",
+   "dark": true,
+   "bgImage": "11062b_ba29744d482846cfb08835f7419128a1-mv2.jpg"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 641,
+       "items": [
+        {
+         "t": "img",
+         "src": "46fa6d_c847f02f17fe4d0e899646c561e451c9-mv2.jpg",
+         "alt": "",
+         "w": 641,
+         "h": 680
+        }
+       ]
+      },
+      {
+       "w": 451,
+       "items": [
+        {
+         "t": "h2",
+         "html": "You should considering seeing a therapist for anxiety if:"
+        },
+        {
+         "t": "ul",
+         "items": [
+          "You avoid things you want or need to do.",
+          "You frequently seek reassurance from other people.",
+          "Anxiety is affecting sleep, work, school, or relationships.",
+          "You spend a significant part of your day worrying.",
+          "You've tried dealing with it yourself but keep falling into the same patterns.",
+          "You don't necessarily feel “severely anxious,” but you're tired of how much mental energy worrying consumes."
+         ]
+        },
+        {
+         "t": "btn",
+         "text": "Connect with a specialist",
+         "href": "/contact"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 450,
+       "items": [
+        {
+         "t": "h2",
+         "html": "Anxiety Therapy Can Make a Difference"
+        },
+        {
+         "t": "p",
+         "html": "Therapy can help with all of this."
+        },
+        {
+         "t": "p",
+         "html": "You can live a calm, comfortable, happy life."
+        },
+        {
+         "t": "p",
+         "html": "You don’t have to struggle with anxiety forever. <a href=\"https://www.baltimoretherapycenter.com/contact\">Reach out to us</a> and we’ll help you beat this."
+        },
+        {
+         "t": "btn",
+         "text": "Connect with a specialist",
+         "href": "/contact"
+        }
+       ]
+      },
+      {
+       "w": 400,
+       "items": [
+        {
+         "t": "img",
+         "src": "46fa6d_866dc4d72f5042159c8347d1717ef89a-mv2.jpg",
+         "alt": "",
+         "w": 400,
+         "h": 400
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "bg": "#fcf4ec"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "What Our Clients Say",
+       "center": true
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 230,
+       "items": [
+        {
+         "t": "img",
+         "src": "85e7be_2878a31838f947399fb955b51747e5f1-mv2.jpg",
+         "alt": "Alissa",
+         "w": 230,
+         "h": 243
+        },
+        {
+         "t": "h3",
+         "html": "Alissa",
+         "center": true
+        }
+       ]
+      },
+      {
+       "w": 609,
+       "items": [
+        {
+         "t": "p",
+         "html": "\"I can’t thank you enough for all the support you’ve given me. I truly couldn’t have made it through these past few months without your help. You have supported me in taking care of myself during a time when I didn’t think that was possible, and you have given me the confidence to believe that, no matter what happens, I will not only be okay, I will thrive. My days are still roller coasters of emotion, but you have given me tools to survive the ride.\"",
+         "lead": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "Need a quick fix for your anxiety right now?",
+       "center": true
+      },
+      {
+       "t": "h2",
+       "html": "Check out this blog post:",
+       "center": true
+      },
+      {
+       "t": "h2",
+       "html": "<a href=\"https://www.baltimoretherapycenter.com/how-to-reduce-anxiety-immediately\">How to Reduce Anxiety Immediately</a>",
+       "center": true
+      },
+      {
+       "t": "btn",
+       "text": "Connect with a specialist",
+       "href": "/contact"
+      }
+     ]
+    }
+   ],
+   "bg": "#fcf4ec",
+   "dark": true,
+   "bgImage": "85e7be_23c8923ddbf84366ba5598d642f5a766-mv2.jpg"
+  },
+  {
+   "kind": "seen"
+  },
+  {
+   "kind": "faq",
+   "title": "FAQs about Anxiety Therapy in Baltimore",
+   "items": [
+    {
+     "q": "What’s the difference between stress and anxiety?",
+     "a": "<p>Stress and anxiety can mean the same thing depending how you mean it. But if we’re talking about mental and emotional health, stress is a normal response to specific pressures; anxiety can be a general feeling, about life or about a particular aspect of your life, that is persistent and excessive.</p>"
+    },
+    {
+     "q": "How do I know if I need treatment for my anxiety?",
+     "a": "<p>If anxiety is making you miserable or is keeping you from functioning as you’d like, therapy can help you feel and function better. If you’re not sure, feel free to <a href=\"http://www.baltimoretherapycenter.com/contact\">reach out for a free consultation</a> and we can help you figure out what’s normal and what’s not.</p>"
+    },
+    {
+     "q": "What’s the best therapy for anxiety?",
+     "a": "<p>The best therapy for anxiety is the one that works for you. Cognitive-behavioral therapy and exposure and response prevention are some of the better known ones. You may have to try more than one therapist, treatment, or medication before you find the solution that works best for you.</p>"
+    },
+    {
+     "q": "Therapy vs. medication for anxiety – which is better?",
+     "a": "<p>Different strokes for different folks! Some need one, some need the other, some need both. Consider consulting with a therapist who is open to using medication when it’s necessary (as opposed to someone who is opposed to using any medications, or a medical professional who prescribes but doesn’t offer therapy) – they can help you make decisions about what’s best for you.</p>"
+    },
+    {
+     "q": "How long does anxiety therapy take?",
+     "a": "<p>It's different for different people, and it's impossible to say up front exactly how long anxiety therapy will take - but the hope is that within a few sessions you'll start to see some measure of improvement.</p>"
+    },
+    {
+     "q": "Can I do anxiety therapy online?",
+     "a": "<p>Yes! Research has shown that online therapy is as effective as in person. You can get relief from your anxiety without having to leave home!</p>"
+    },
+    {
+     "q": "Will my therapist make me confront things I'm afraid of?",
+     "a": "<p>Not necessarily. Exposure &amp; response prevention (ERP) is one approach to therapy for anxiety, but it's not the only way through this. You and your therapist will decide together what works best for you.</p>"
+    }
+   ]
+  }
+ ],
+ "h1": "Anxiety Therapy in Baltimore",
+ "subtitle": "You can live a calm, comfortable, happy life.",
+ "banner": "46fa6d_9c7e5559273a498293fb350c37657a25-mv2.webp",
+ "ribbon": "clients"
+}

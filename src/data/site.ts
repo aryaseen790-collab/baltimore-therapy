@@ -47,6 +47,8 @@ export const practice = {
  */
 const built = new Set([
   '/', '/couples-counseling-baltimore', '/staff', '/rates-payments', '/contact', '/faq', '/good-faith-estimate',
+  // Every service page that has a data file in src/data/services/ (rendered by src/pages/[service].astro).
+  ...Object.keys(import.meta.glob('./services/*.json')).map((f) => '/' + f.slice('./services/'.length, -'.json'.length)),
 ]);
 const live = 'https://www.baltimoretherapycenter.com';
 export const href = (path: string) => (built.has(path) || path.startsWith('/#') ? path : `${live}${path}`);
@@ -343,3 +345,17 @@ export const team: Clinician[] = [
 
 /** Rates page lists providers in this order. */
 export const rateOrder = ['Raffi', 'Caitlin', 'Corinne', 'Jazmone', 'Sheryl', 'Abbie', 'Lucia', 'Mia'];
+
+/** Point links to the old site at the rebuilt page (or keep them on the live site until it exists). */
+const oldSite = /^https?:\/\/(?:www\.)?baltimoretherapycenter\.com/;
+export const localUrl = (url: string) => {
+  if (!oldSite.test(url)) return url;
+  const path = url.replace(oldSite, '').replace(/[?#].*$/, '').replace(/\/$/, '') || '/';
+  return href(path);
+};
+/** Same for every link inside a run of HTML; links to other sites get rel="noopener". */
+export const localLinks = (html: string) =>
+  html.replace(/<a href="([^"]*)"/g, (_, url: string) => {
+    const to = localUrl(url);
+    return /^https?:/.test(to) && !oldSite.test(to) ? `<a href="${to}" rel="noopener"` : `<a href="${to}"`;
+  });

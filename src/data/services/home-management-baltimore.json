@@ -1,0 +1,84 @@
+{
+ "path": "/home-management-baltimore",
+ "title": "Practical Home Management | The Baltimore Therapy Center",
+ "description": "Do you need help with time management, organization, and planning? Our Baltimore seminars can help you with managing your household.",
+ "sections": [
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "p",
+       "html": "If you are a parent or guardian running a home, you know that it’s a full-time job and more. Managing meals, laundry, clean-ups, shopping, and clean-ups again is a major challenge – and if you hold down a job outside the home as well, you’ve got your work cut out for you."
+      },
+      {
+       "t": "p",
+       "html": "Learn how to manage your time, space, and sanity in our interactive workshop, or <a href=\"mailto:info@baltimoretherapycenter.com\">contact us</a> to set up an individual consultation."
+      },
+      {
+       "t": "p",
+       "html": "In our two-part Home Management Workshop, you will learn how to:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Assess your home situation",
+        "Define your role",
+        "Set goals",
+        "Develop a business approach to home management",
+        "Manage your time, space, and resources",
+        "Use our practical tips to simplify your life",
+        "…and more!"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "p",
+       "html": "Practical home management therapy brings structure",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "and balance to daily life. It helps organize routines, reduce stress,",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "and improve household harmony. A well-managed home supports",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "a calmer, more focused mind.",
+       "center": true
+      },
+      {
+       "t": "btn",
+       "text": "Connect with a specialist",
+       "href": "/contact"
+      }
+     ]
+    }
+   ],
+   "bg": "#40c9ff",
+   "bgImage": "ee07bb_4c95586ac5ec4838977c3346a4332b3f-mv2.jpeg"
+  },
+  {
+   "kind": "seen"
+  }
+ ],
+ "h1": "Practical Home Management",
+ "banner": "ee07bb_b276a6f8c9304368bbc03222edc03ae2-mv2.avif",
+ "ribbon": "clients"
+}

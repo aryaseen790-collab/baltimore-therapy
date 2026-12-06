@@ -2,11 +2,11 @@
 import { Image } from 'astro:assets';
 import Base from '@/layouts/Base.astro';
 import TrustRibbon from '@/components/TrustRibbon.astro';
-import Marquee from '@/components/Marquee.astro';
+import AsSeenOn from '@/components/AsSeenOn.astro';
 import Swoosh from '@/components/Swoosh.astro';
 import CtaStrip from '@/components/CtaStrip.astro';
 import Icon from '@/components/Icon.astro';
-import { href, img, mentions, practice, serviceGroups } from '@/data/site';
+import { href, img, practice, serviceGroups } from '@/data/site';
 
 /** Set to the YouTube ID of the 2-minute explainer to embed it (click-to-play). */
 const videoId = '';
@@ -48,20 +48,8 @@ const steps = [
     </div>
   </section>
 
-  <!-- 4. As Seen On: the original's logo carousel, as a pausable marquee -->
-  <section class="seen" aria-labelledby="seen-title">
-    <div class="wrap-wide center">
-      <h2 id="seen-title" class="h-blue reveal">As Seen On:</h2>
-    </div>
-    <Marquee label="Media logos" seconds={45} gap="clamp(2rem, 1.5rem + 2vw, 3.5rem)" class="logos-marquee reveal">
-      <ul role="list" class="logos">
-        {mentions.map(([file, name]) => {
-          const m = img(file);
-          return <li><Image src={m} alt={name} height={58} width={Math.round(58 * m.width / m.height)} /></li>;
-        })}
-      </ul>
-    </Marquee>
-  </section>
+  <!-- 4. As Seen On -->
+  <AsSeenOn />
 
   <!-- 5. Video -->
   <section class="section band-peach" aria-labelledby="video-title">
@@ -220,12 +208,6 @@ const steps = [
     @keyframes settle { from { scale: 1.08; } }
   }
 
-  /* 4. As Seen On */
-  .seen { padding-block: var(--s2) var(--section); }
-  .seen h2 { margin-block-end: var(--s3); }
-  .logos li { padding-block: 0.5rem; }
-  .logos img { block-size: 58px; inline-size: auto; transition: transform 0.25s var(--ease); }
-  .logos li:hover img { transform: scale(1.08); }
 
   /* 5. Video */
   .video-title { color: var(--blue); font-size: var(--step-3); position: relative; display: inline-block; }

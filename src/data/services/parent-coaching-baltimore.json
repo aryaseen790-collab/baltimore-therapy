@@ -1,0 +1,529 @@
+{
+ "path": "/parent-coaching-baltimore",
+ "title": "Parent Coaching Baltimore | Get Parenting Help in Baltimore Today",
+ "description": "Struggling with parenting? Our parent coaching services in Baltimore offer effective tools and better strategies for raising happy, well-adjusted children.",
+ "sections": [
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 466,
+       "items": [
+        {
+         "t": "h2",
+         "html": "Do you need parenting help?"
+        },
+        {
+         "t": "h3",
+         "html": "You’ve tried time-outs.<br> You’ve tried rewards.<br> You’ve tried consequences."
+        },
+        {
+         "t": "p",
+         "html": "Nothing seems to work.",
+         "lead": true
+        },
+        {
+         "t": "p",
+         "html": "Your kids won’t listen to anything you say until maybe you start really yelling at them, and then you feel angry or guilty for the rest of the day anyway.",
+         "lead": true
+        },
+        {
+         "t": "p",
+         "html": "You wonder if there isn’t some way to get things a little more under control. A little more compliance, a little less fighting, a little less attitude.",
+         "lead": true
+        },
+        {
+         "t": "btn",
+         "text": "Connect with a specialist",
+         "href": "/contact"
+        }
+       ]
+      },
+      {
+       "w": 773,
+       "items": [
+        {
+         "t": "img",
+         "src": "11062b_cb6b758113a446bf8de2d1b026b9ead9-mv2.jpg",
+         "alt": "Happy Family Moment",
+         "w": 773,
+         "h": 652
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "bg": "#ceedfd"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "Parenting is hard!"
+      },
+      {
+       "t": "h3",
+       "html": "There’s no question that parenting is tough and, at times, very frustrating."
+      },
+      {
+       "t": "p",
+       "html": "We can help you figure this all out. There’s no magic answer for how to get kids to listen. But there is help. We can coach you to be the parent you really want to be.",
+       "lead": true
+      },
+      {
+       "t": "p",
+       "html": "It doesn’t mean your kids will never fight or throw tantrums or talk back. But it does mean there will be a lot less of those behaviors, and a lot more time for loving your kids and enjoying your life with them.",
+       "lead": true
+      }
+     ]
+    }
+   ],
+   "bg": "#ceedfd"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 410,
+       "items": [
+        {
+         "t": "h2",
+         "html": "What Is Parent Coaching?"
+        },
+        {
+         "t": "p",
+         "html": "Parent coaching is not therapy. You are not sick or broken if you are having trouble parenting your kids; you are normal!<br> <br> Parent coaching isn’t about figuring out your own childhood stuff (though we can deal with that if it comes up)."
+        },
+        {
+         "t": "p",
+         "html": "It’s about creating the right childhood for your kids. And for that you need a little understanding of why kids do what they do, coupled with tools and skills to manage those behaviors.<br> <br> We use both coaches and licensed therapists to provide parenting coaching, but the goal is the same: to help you feel confident and in control when it comes to parenting your children."
+        }
+       ]
+      },
+      {
+       "w": 440,
+       "items": [
+        {
+         "t": "img",
+         "src": "46fa6d_3fda3d218c5244b9aede61dffb55982c-mv2.jpg",
+         "alt": "man in white shirt carrying girl in gray",
+         "w": 440,
+         "h": 440
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "What Can Parent Coaching Help With?",
+       "center": true
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 440,
+       "items": [
+        {
+         "t": "img",
+         "src": "46fa6d_f559b7b74b1945d0a64ea8b32f52e4d0-mv2.jpg",
+         "alt": "",
+         "w": 440,
+         "h": 200
+        }
+       ]
+      },
+      {
+       "w": 430,
+       "items": [
+        {
+         "t": "p",
+         "html": "If you’re stuck on any issue with your kids, a parent coach can help you find your way forward."
+        },
+        {
+         "t": "p",
+         "html": "It’s not that we’ve seen every single configuration of every possible problem (after all, every child is a unique person). But we can work with you on principles and practices that are based on research and tested with many parents who have come before you."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 516,
+       "items": [
+        {
+         "t": "p",
+         "html": "Issues we can tackle together include:"
+        },
+        {
+         "t": "ul",
+         "items": [
+          "Dealing with tantrums and meltdowns",
+          "Setting limits and consequences",
+          "Defiance and backtalk",
+          "Sibling fighting",
+          "Kids who just don’t listen",
+          "Morning and bedtime routines",
+          "Homework struggles",
+          "Screen time and technology",
+          "ADHD-related parenting challenges",
+          "Managing teenage behaviors",
+          "Helping children become more responsible and independent"
+         ]
+        }
+       ]
+      },
+      {
+       "w": 378,
+       "items": [
+        {
+         "t": "img",
+         "src": "f382af74f7e04754aedff9a4a9c6d4f9.jpg",
+         "alt": "Happy Family Together",
+         "w": 378,
+         "h": 307
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "btn",
+       "text": "Connect with a specialist",
+       "href": "/contact"
+      }
+     ]
+    }
+   ],
+   "bg": "#000000",
+   "dark": true,
+   "bgImage": "nsplsh_75536a5f63653876747945-mv2_d_3264_2448_s_4_2.jpg"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 580,
+       "items": [
+        {
+         "t": "img",
+         "src": "46fa6d_210b854537ab4e47a34faa3a2f7d6d4b-mv2.jpg",
+         "alt": "",
+         "w": 580,
+         "h": 1032
+        }
+       ]
+      },
+      {
+       "w": 432,
+       "items": [
+        {
+         "t": "h2",
+         "html": "What Happens in a Parent Coaching Session?"
+        },
+        {
+         "t": "p",
+         "html": "First we’ll start by learning about what’s going on with your children and your family. We’ll figure out where the strengths and weaknesses lie, what’s working and what’s not working. We’ll identify what may be driving the patterns, then propose some concrete strategies to try at home (we may even role play to get a good handle on it!).<br> <br> Then you’ll try things out, and we’ll revisit what worked and what didn’t so we can adjust accordingly.<br> <br> Sometimes we may bring children into a session to work collaboratively to find the best approach for everyone, although this depends on the age and willingness of the children.<br> <br> We may also recommend <a href=\"https://www.baltimoretherapycenter.com/couples-counseling-baltimore\">couples counseling</a> if the dynamics between you and your spouse seem to be having a negative effect on the parenting situation, or <a href=\"https://www.baltimoretherapycenter.com/family-therapy-baltimore\">family therapy</a> if we think that could be helpful.",
+         "lead": true
+        },
+        {
+         "t": "btn",
+         "text": "Connect with a specialist",
+         "href": "/contact"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 491,
+       "items": [
+        {
+         "t": "h2",
+         "html": "Parent Coaching for Different Ages and Stages"
+        },
+        {
+         "t": "p",
+         "html": "(maybe icons here with a headline above and text underneath? Or...)"
+        },
+        {
+         "t": "ul",
+         "items": [
+          "Infants: stepping into the parenting role<br> Becoming a parent, managing sleep cycles, working together as a team",
+          "Toddlers: setting limits and managing behavior<br> tantrums, defiance, daily routines, aggression...",
+          "School-age children: building cooperation and responsibility<br> social issues, chores, homework battles, screen time...",
+          "Tweens: navigating independence while maintaining boundaries<br> new emotional issues, social drama, responsibility...",
+          "Teenagers: shifting from control toward guidance and preparing them for adulthood<br> independence, communication, responsibility, mental health concerns..."
+         ]
+        }
+       ]
+      },
+      {
+       "w": 360,
+       "items": [
+        {
+         "t": "img",
+         "src": "46fa6d_5cf5a626c0274fec9adc48ba84059083-mv2.jpg",
+         "alt": "",
+         "w": 360,
+         "h": 471
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "html": "Schedule a free consultation with an expert parent coach in Baltimore today!",
+   "button": "Connect with a specialist",
+   "href": "/contact"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 641,
+       "items": [
+        {
+         "t": "img",
+         "src": "11062b_d718f46b397a4d61880784c48053ba12-mv2.jpeg",
+         "alt": "Smiling Family Portrait",
+         "w": 641,
+         "h": 661
+        }
+       ]
+      },
+      {
+       "w": 402,
+       "items": [
+        {
+         "t": "h2",
+         "html": "Learn How to Manage Children — and Raise Adults"
+        },
+        {
+         "t": "p",
+         "html": "It’s important to remember throughout the parenting struggle that the goal is not just getting the homework done or the kids in bed; it’s raising healthy, stable adults that can function and thrive when they leave the nest.<br> <br> We’re here to help you succeed over the long term, not just put out fires as they break out.<br> <br> Parent coaching at the Baltimore Therapy Center will help you feel confident as a parent, guide, and mentor to your children."
+        },
+        {
+         "t": "btn",
+         "text": "Connect with a specialist",
+         "href": "/contact"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "p",
+       "html": "Imagine feeling a sense of control and knowing what you can do even when the kids are falling apart. Imagine a house filled with the sound of kids playing happily instead of crying and screaming. We’ll help you get there. Contact us today to find out how.",
+       "center": true
+      },
+      {
+       "t": "btn",
+       "text": "Connect with a specialist",
+       "href": "/contact"
+      }
+     ]
+    }
+   ],
+   "bg": "#40c9ff",
+   "bgImage": "ee07bb_4c95586ac5ec4838977c3346a4332b3f-mv2.jpeg"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "Parent Coaching Success",
+       "center": true
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 396,
+       "items": [
+        {
+         "t": "img",
+         "src": "11062b_7981e7f19b2842cfac06f4d3af865702-mv2.jpeg",
+         "alt": "setting boundaries for children",
+         "w": 396,
+         "h": 224
+        }
+       ]
+      },
+      {
+       "w": 497,
+       "items": [
+        {
+         "t": "p",
+         "html": "Shayna has five children under 7 and a persistent headache. She feels constantly overwhelmed by her parenting duties, not to mention her homemaking duties."
+        },
+        {
+         "t": "p",
+         "html": "She is feeling increasingly depressed and unable to cope."
+        },
+        {
+         "t": "p",
+         "html": "She makes an appointment with a counselor at the Baltimore Therapy Center to see what can be done. She discovers that her parenting coach totally gets what it’s like and has a lot of helpful ideas to change the dynamics at home."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 498,
+       "items": [
+        {
+         "t": "p",
+         "html": "Edwin and Keisha feel like they are constantly yelling at their kids."
+        },
+        {
+         "t": "p",
+         "html": "They feel like there must be a better way to handle them, but they can’t seem to figure it out. They turn to the Baltimore Therapy Center for help in improving their parenting skills."
+        },
+        {
+         "t": "p",
+         "html": "A few months later they are armed with accurate information, effective tools, and a lot more confidence about how to parent to the best of their ability. It’s not always easy, but at least they have a lot more clarity."
+        },
+        {
+         "t": "img",
+         "src": "ee07bb_d9caaaca8f484e20813fc68a4aff0a58-mv2.jpg",
+         "alt": "parent counseling Baltimore",
+         "w": 396,
+         "h": 253
+        }
+       ]
+      },
+      {
+       "w": 396,
+       "items": [
+        {
+         "t": "img",
+         "src": "ee07bb_86895ba70e27465c87e453c85eb3f17e-mv2.jpg",
+         "alt": "parenting therapy Baltimore",
+         "w": 396,
+         "h": 202
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "p",
+       "html": "Emma is a defiant, uncooperative, obnoxious preschooler."
+      },
+      {
+       "t": "p",
+       "html": "Mornings are hectic, mealtimes are a mess, and bedtimes are a nightmare. Her parents are at a loss for how to manage her behavior."
+      },
+      {
+       "t": "p",
+       "html": "They call the Baltimore Therapy Center and ask for a counselor who can help them learn to deal with Emma. Little by little, they begin to see changes at home."
+      },
+      {
+       "t": "p",
+       "html": "Emma never becomes an easy child, but the stress level at home has gone down significantly."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "faq",
+   "title": "FAQs about Parent Coaching in Baltimore",
+   "items": [
+    {
+     "q": "How do I know if I need a parent coach?",
+     "a": "<p>All parents face struggles in raising their kids. Parent coaching might be a good idea for you if:</p><ul><li>You feel constantly overwhelmed by parenting.</li><li>You aren’t sure how to help your child(ren) deal with a particular issue they’re having.</li><li>There is a behavior you would like to see more of (like doing chores) or less of (like tantrums or back-talk).</li><li>You keep trying different approaches, but nothing seems to be working.</li><li>Your child is entering a new stage—such as starting school, adolescence, or greater independence—and you’re not sure how to adjust your parenting.</li><li>You want to improve communication or strengthen your relationship with your child.</li><li>You’re worried that you’re “ruining” your child(ren).</li></ul>"
+    },
+    {
+     "q": "Do my children come to parent coaching with me?",
+     "a": "<p>Not at first, but that is something that we might do if it will help the process. You and your parent coach will figure out together what will work best for your situation.</p>"
+    },
+    {
+     "q": "Can you help if my spouse and I disagree about discipline?",
+     "a": "<p>Yes! This is a very common issue, and our providers are definitely equipped to help you sort through these kind of conflicts.</p>"
+    },
+    {
+     "q": "How long does parent coaching take?",
+     "a": "<p>It’s hard to say up front – sometimes one or two sessions can give you everything you need; in other cases, it could be a few months of really making deep changes in the way you approach your parenting.</p><p>Either way, the goal is to give you what you need to succeed as a parent and phase ourselves out as quickly as possible!</p>"
+    },
+    {
+     "q": "Is parent coaching available online?",
+     "a": "<p>Yes! You can do parent coaching both in person and online. Either way is effective; it really depends on what’s most comfortable and convenient for you.</p>"
+    }
+   ]
+  },
+  {
+   "kind": "seen"
+  }
+ ],
+ "h1": "Parent Coaching in Baltimore",
+ "subtitle": "Learn how to manage children — and raise adults.",
+ "banner": "nsplsh_d72ecc0ee33e43deb0d17dd0b7ce078f-mv2.jpg",
+ "ribbon": "clients"
+}

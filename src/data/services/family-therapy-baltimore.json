@@ -1,0 +1,573 @@
+{
+ "path": "/family-therapy-baltimore",
+ "title": "Family Therapy in Baltimore, MD | Baltimore Therapy Center",
+ "description": "Family therapy in Baltimore for parents and adult children, siblings, and other relatives. Meet at our Pikesville office or online from wherever your family lives.",
+ "sections": [
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "img",
+       "src": "85e7be_cef330371df84415a0f1de0667634811-mv2.jpg",
+       "alt": "family therapy Baltimore",
+       "w": 980,
+       "h": 479
+      },
+      {
+       "t": "h2",
+       "html": "Is there someone in your family you wish you could get along with better?",
+       "center": true,
+       "box": true
+      },
+      {
+       "t": "p",
+       "html": "Maybe it’s your kids, who hardly speak to you, or <a href=\"https://www.baltimoretherapycenter.com/what-to-do-when-your-adult-children-don-t-get-along\">kids that don't speak to each other</a> at all, and you don’t really know why."
+      },
+      {
+       "t": "p",
+       "html": "Maybe it’s a <a href=\"https://www.baltimoretherapycenter.com/sibling-therapy-baltimore\">sibling</a> whose life seems to have gone off track."
+      },
+      {
+       "t": "p",
+       "html": "Maybe it’s a <a href=\"https://www.baltimoretherapycenter.com/how-to-deal-with-toxic-parents\">toxic parent</a> who constantly intrudes on your life, offering helpful “advice” that is unsolicited and unwanted."
+      },
+      {
+       "t": "p",
+       "html": "At Baltimore Therapy Center, we help parents and adult children, siblings, and other relatives work through recurring arguments, strained relationships, and difficult boundaries. We offer family therapy at our Pikesville office and online wherever your family is located."
+      },
+      {
+       "t": "h2",
+       "html": "Family relationships are difficult. Family Therapy in Baltimore can help.",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "The people who are closest to us are often also the ones who cause us the most pain and frustration. And it can feel awful having to struggle with the ones we want most to connect with, to love and be loved by."
+      },
+      {
+       "t": "p",
+       "html": "Family therapy helps families repair old wounds, change hurtful patterns, and reconnect with each other."
+      },
+      {
+       "t": "btn",
+       "text": "Connect with a specialist",
+       "href": "/contact"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "seen"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "Are you having challenges with your family members like...?",
+       "center": true
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 180,
+       "items": [
+        {
+         "t": "p",
+         "html": "Your attempts at communication with them repeatedly end in arguments.",
+         "center": true
+        }
+       ],
+       "panel": true
+      },
+      {
+       "w": 249,
+       "items": [
+        {
+         "t": "p",
+         "html": "They make demands of you that you feel are unreasonable, and you can’t seem to get them to stop.",
+         "center": true
+        }
+       ],
+       "panel": true
+      },
+      {
+       "w": 180,
+       "items": [
+        {
+         "t": "p",
+         "html": "They try to control your life choices, your other relationships, or your parenting.",
+         "center": true
+        }
+       ],
+       "panel": true
+      },
+      {
+       "w": 180,
+       "items": [
+        {
+         "t": "p",
+         "html": "They shut you out of their lives and nothing you try has helped you to get back in.",
+         "center": true
+        }
+       ],
+       "panel": true
+      }
+     ]
+    },
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "p",
+       "html": "Most likely you’re not trying to get them out of your life; you just want this relationship to work “like it’s supposed to” but can’t figure out how."
+      },
+      {
+       "t": "p",
+       "html": "Or maybe you’ve made that decision that you need to <a href=\"https://www.baltimoretherapycenter.com/should-i-cut-off-my-parents\">cut off your parents</a> or stop talking to a family member for your own well-being and the well-being of the rest of your family, but can’t cut the cord."
+      },
+      {
+       "t": "img",
+       "src": "85e7be_f5b32d99e4d142cfa4bd748ec0c57844-mv2.avif",
+       "alt": "family therapy for parents and children",
+       "w": 724,
+       "h": 394
+      }
+     ]
+    }
+   ],
+   "bg": "#fcf4ec"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 471,
+       "items": [
+        {
+         "t": "h2",
+         "html": "Family Therapy for Parents and Adult Children"
+        },
+        {
+         "t": "p",
+         "html": "When children grow up, the relationship has to change. A parent’s attempt to stay involved can feel like pressure. An adult child’s request for space can feel like rejection."
+        },
+        {
+         "t": "p",
+         "html": "In family therapy, you can talk through what each of you wants from the relationship now and work on specific issues, like how often to be in touch, when advice is welcome, or how to handle disagreements about grandchildren."
+        },
+        {
+         "t": "h2",
+         "html": "Family Therapy for Adult Siblings"
+        },
+        {
+         "t": "p",
+         "html": "You might get along fine until you have to make a decision together about an aging parent. Or you may have stopped speaking after years of feeling criticized or left out."
+        },
+        {
+         "t": "p",
+         "html": "<a href=\"https://www.baltimoretherapycenter.com/sibling-therapy-baltimore\">Sibling therapy</a> gives you a place to talk through what’s been building up and decide what you want from the relationship now."
+        }
+       ]
+      },
+      {
+       "w": 470,
+       "items": [
+        {
+         "t": "img",
+         "src": "66b2f5_49d04fcbba2d4113b89a5c607613d8f6-mv2.webp",
+         "alt": "",
+         "w": 470,
+         "h": 625
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "btn",
+       "text": "Connect with a specialist",
+       "href": "/contact"
+      },
+      {
+       "t": "h2",
+       "html": "What to Expect in Your First Family Therapy Session"
+      },
+      {
+       "t": "p",
+       "html": "In the first session, your therapist will ask each person what brought them in and what they’d like to see change. You’ll have a chance to explain how things look from your side and hear how other family members have been experiencing the same situation."
+      },
+      {
+       "t": "p",
+       "html": "Together, you’ll decide where to start. That might mean finding a way to talk about a sensitive topic without falling into the same argument, agreeing on a boundary, or figuring out what kind of contact feels manageable right now."
+      },
+      {
+       "t": "h3",
+       "html": "Stronger Families Create Better Outcomes"
+      },
+      {
+       "t": "p",
+       "html": "One of the greatest strengths of family therapy is that no one has to carry the weight of change alone. Instead of focusing on a single person, therapy helps the entire family learn healthier ways to listen, communicate, and respond to one another. As relationships improve, the positive effects often extend throughout the household."
+      },
+      {
+       "t": "p",
+       "html": "This approach is supported by decades of research. An analysis published by the American Psychological Association found that clients receiving family therapy were <a href=\"https://psycnet.apa.org/doiLanding?doi=10.1037%2Fh0090121\">66% more likely</a> to experience positive outcomes than those who did not receive treatment. When families learn new skills together and continue practicing them at home, meaningful, lasting progress becomes much more attainable."
+      },
+      {
+       "t": "p",
+       "html": "At the Baltimore Therapy Center, we believe every family has the capacity to grow. Whether you're navigating conflict, adjusting to a major life transition, or simply looking for a healthier way to communicate, we offer family therapy in Baltimore (including <a href=\"https://www.baltimoretherapycenter.com/sibling-therapy-baltimore\">sibling therapy</a>) to help your family reconnect and move forward together. <a href=\"https://www.baltimoretherapycenter.com/contact\">Reach out today</a>."
+      },
+      {
+       "t": "btn",
+       "text": "Connect with a specialist",
+       "href": "/contact"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "Stress in families is normal.",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "Some people have more, some have less. But all families, like all human beings, are imperfect. We mess up sometimes. We hurt each other and don’t know how to fix it, or how to change."
+      },
+      {
+       "t": "p",
+       "html": "Maybe your family has more than its share of hurts and messes. But that doesn’t mean it always has to be that way."
+      },
+      {
+       "t": "h2",
+       "html": "Family therapy can help.",
+       "center": true
+      },
+      {
+       "t": "img",
+       "src": "85e7be_71e8e126eeab4b37978f9f4266497740-mv2.jpg",
+       "alt": "",
+       "w": 600,
+       "h": 418
+      },
+      {
+       "t": "h2",
+       "html": "Would you like to:"
+      },
+      {
+       "t": "h3",
+       "html": "✔ Feel close again to your loved ones?"
+      },
+      {
+       "t": "h3",
+       "html": "✔ Resolve conflict and disagreements with respect and levelheadedness?"
+      },
+      {
+       "t": "h3",
+       "html": "✔ Learn how to be assertive about your needs, without hurting others or giving up your own self in the process?"
+      },
+      {
+       "t": "h3",
+       "html": "✔ Manage perpetually difficult relationships in your life?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "Ready to Get Started?",
+       "center": true
+      },
+      {
+       "t": "img",
+       "src": "ee07bb_3acec64146df4bf5ba34d623633e83b5-mv2.webp",
+       "alt": "sibling therapy Baltimore",
+       "w": 597,
+       "h": 398
+      },
+      {
+       "t": "p",
+       "html": "Reach out to tell us which family relationship you’d like help with. We can talk through who might attend and help you find a provider."
+      },
+      {
+       "t": "p",
+       "html": "It’s possible for things to be different – even if they’ve been this way for a long time. Sometimes people feel hopeless about the future because it’s been this way for so long, or because the family dynamics seem so broken."
+      },
+      {
+       "t": "p",
+       "html": "But the truth is, sometimes you just need the right tools, and the right words. If you need a screwdriver and all you have is a hammer, it can get pretty frustrating try to set things straight."
+      },
+      {
+       "t": "p",
+       "html": "With the right help, you can get your family back. We’ll help you <a href=\"https://www.baltimoretherapycenter.com/whats-the-point-of-family-therapy\">break old family patterns</a> and create new, healthier ones. You can experience the connection that maybe you once had, or that you always hoped for."
+      },
+      {
+       "t": "p",
+       "html": "Families aren’t perfect – there will always be disagreements, discomfort, missed opportunities – but those can all exist within a context of love, connection, and acceptance."
+      },
+      {
+       "t": "btn",
+       "text": "Connect with a specialist",
+       "href": "/contact"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "Private pay, on purpose"
+      },
+      {
+       "t": "p",
+       "html": "The Baltimore Therapy Center is a private-pay practice."
+      },
+      {
+       "t": "p",
+       "html": "That choice is deliberate — it keeps your family’s care focused on your family, not on an insurance company’s checklist."
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 475,
+       "items": [
+        {
+         "t": "h3",
+         "html": "What private pay makes possible"
+        },
+        {
+         "t": "p",
+         "html": "No diagnoses filed with an insurer, no treatment notes shared for reimbursement. Your family’s story stays in the room."
+        },
+        {
+         "t": "p",
+         "html": "Session length and frequency are set by what your family needs — including double sessions when there are many voices to hear."
+        },
+        {
+         "t": "p",
+         "html": "Same-day and next-day appointments, evenings and weekends, in person in Pikesville or online anywhere your family lives."
+        }
+       ]
+      },
+      {
+       "w": 370,
+       "items": [
+        {
+         "t": "p",
+         "html": "FAMILY THERAPY SESSIONS"
+        },
+        {
+         "t": "h3",
+         "html": "$140–$200 per session"
+        },
+        {
+         "t": "p",
+         "html": "Different therapists have different rates, but the cost doesn’t change depending on how many family members show up.<br> <br> Not sure who should come, or whether family therapy fits your situation? Start with a conversation — we’ll help you think it through."
+        },
+        {
+         "t": "btn",
+         "text": "Connect with a specialist",
+         "href": "/contact"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "faq",
+   "title": "FAQs about Family Therapy in Baltimore",
+   "items": [
+    {
+     "q": "When should a family consider family therapy?",
+     "a": "<p>Families often come to therapy when conflict keeps repeating, communication has broken down, parenting disagreements are creating stress, a child or teen is struggling, or family members feel distant or resentful. You do not need to wait until things are in crisis to get help!</p>"
+    },
+    {
+     "q": "What kinds of problems can family therapy help with?",
+     "a": "<p>Common problems we help with are: parent-child conflict (for parents and children of all ages), sibling conflict, blended family challenges, communication problems, divorce or separation stress, grief, behavioral concerns, major life transitions, and tension between adult family members.</p>"
+    },
+    {
+     "q": "How do I find a family therapist in Baltimore?",
+     "a": "<p>Just like with any other service you’re looking for, there’s no one guaranteed way to find “the best” family therapist. You're really looking for someone who is a reasonably good fit for the different members of the family. (It doesn't help much if you love the therapist but someone else in the family very much does not!)</p><p>That said, it’s still helpful to do all the things you might do for any service you’re looking for – ask friends for recommendations, research online, check out their reviews, etc. Then, call them up and chat for a bit to see how you feel about them!</p>"
+    },
+    {
+     "q": "How much does family therapy cost?",
+     "a": "<p>Family therapy costs $140–$200 per session, depending on your provider. Sessions are self-pay. If you’d like a longer session to give more family members time to speak, ask us about options and pricing before scheduling.</p><p><a href=\"https://www.baltimoretherapycenter.com/rates-payments\">View rates and payment details</a></p>"
+    },
+    {
+     "q": "Can you fix my crazy mother/brother/cousin?",
+     "a": "<p><strong>Family therapy is not about fixing any one person. It’s about changing the way you’ve been doing things to make room for relationships to flourish. You may in fact have a troubled relative who is unable to participate in a relationship with you right now, whether that’s due to mental illness, addiction, or personal choice. We can’t make anyone do anything. We can just help you to create the environment where close relationships can be possible. And they are indeed possible, even when obstacles such as these exist.</strong></p>"
+    },
+    {
+     "q": "How can I get my family member to come to family therapy?",
+     "a": "<p><strong>The most powerful tool you have in this situation is humility. If you accuse them of being the problem and insist they need to come to therapy, you may not have a willing participant. Instead, you can acknowledge that this relationship has not been as you wish and that you’d like to take responsibility for your part in that problem, whatever it might be. Invite them to help you see what you can do differently. That’s a much more alluring offer.</strong></p>"
+    },
+    {
+     "q": "What if they still don’t want to come?",
+     "a": "<p><strong>Often coming in by yourself to hash out the situation with a family therapist can make a big difference. Maybe you can strategize a way to get buy-in from the others involved. Maybe you can get some insight into what you might be doing that is contributing to the problem (even if you’re not the root cause of it). Or maybe you can come to discover that the situation is not currently fixable (as in the case with a relative who is an active alcoholic, for example), and learn how to cope with that reality.</strong></p>"
+    },
+    {
+     "q": "Can you help family members located in different states?",
+     "a": "<p>This is of course a challenging situation in which to work on family issues. Please <a href=\"https://www.baltimoretherapycenter.com/contact\">reach out to us</a> to discuss options for your family.</p>"
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "Family Therapy Baltimore in action",
+       "center": true
+      }
+     ]
+    }
+   ],
+   "bg": "#40c9ff",
+   "dark": true,
+   "bgImage": "ee07bb_4c95586ac5ec4838977c3346a4332b3f-mv2.jpeg"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 392,
+       "items": [
+        {
+         "t": "img",
+         "src": "ee07bb_bc0d744d4731498dbb9093731f668fd3-mv2.webp",
+         "alt": "Mother and daughter therapy.",
+         "w": 392,
+         "h": 325
+        }
+       ]
+      },
+      {
+       "w": 550,
+       "items": [
+        {
+         "t": "p",
+         "html": "Madison is sick of dealing with the same fights week after week, month after month. Her mother is a control freak, and the way she interacts with the Madison and her sisters ends up pitting them all against each other. Family visits are always a nightmare, and the last time anyone spoke to her brother John (who has been diagnosed with a mental illness) is years ago. It seems like there is always something to fight about in their family. After one particularly draining Thanksgiving, Madison and her sisters agree to go for family therapy. The Baltimore Therapy Center was the clear first choice for them."
+        },
+        {
+         "t": "img",
+         "src": "85e7be_f97a2c1811a741e88a905e5f10640157-mv2.jpg",
+         "alt": "counseling for family problems in Baltimore",
+         "w": 392,
+         "h": 231
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "p",
+       "html": "Jeremy and Joseph are concerned about their sister, who has been increasingly isolating herself from the family. They aren’t sure what’s going on, but they desperately want to help her. They contact the Baltimore Therapy Center and meet with a counselor who helps guide them towards possible solutions for their family."
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 392,
+       "items": [
+        {
+         "t": "img",
+         "src": "ee07bb_a7bbae9c512945edad0f778a283cbb0e-mv2.webp",
+         "alt": "my family needs therapy",
+         "w": 392,
+         "h": 290
+        }
+       ]
+      },
+      {
+       "w": 550,
+       "items": [
+        {
+         "t": "p",
+         "html": "Yolanda’s grown <a href=\"https://www.baltimoretherapycenter.com/why-dont-my-adult-children-want-to-talk-to-me\">children barely speak to her</a>, and she has no idea why. She’s lucky if she gets a brief call once a week. For holidays they’re all with their spouses’ families instead of with her. She has minimal contact with her grandchildren. She’s not sure what if anything she’s doing wrong. After coming to the Baltimore Therapy Center with her husband, she learns a lot about her family dynamics and what she can do to fix them."
+        },
+        {
+         "t": "img",
+         "src": "11062b_c5f31e932b8740debddaeaf223b26036-mv2.jpeg",
+         "alt": "Indian Couple",
+         "w": 392,
+         "h": 259
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "p",
+       "html": "Mindy and Sohil are being driven crazy by Mindy’s overbearing mother. Sohil feels like he’s living in every mother-in-law joke that’s ever been told. They have tried to set boundaries but haven’t been successful. They reach out to a family therapist at the Baltimore Therapy Center who helps them create and maintain limits they can live with."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "html": "Join the hundreds of families who have repaired their relationships with family therapy at the Baltimore Therapy Center",
+   "button": "Connect with a specialist",
+   "href": "/contact"
+  }
+ ],
+ "h1": "Family Therapy in Baltimore",
+ "subtitle": "Rebuild the connections that mean the most to you",
+ "banner": "ee07bb_2fa6bee8bbf742c786c9325504a72e9f-mv2.avif",
+ "ribbon": "clients"
+}

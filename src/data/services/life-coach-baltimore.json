@@ -1,0 +1,321 @@
+{
+ "path": "/life-coach-baltimore",
+ "title": "Life Coach Baltimore | Explore Baltimore Life Coaching Today",
+ "description": "Looking to get unstuck in your life? Get solution-focused help from a life coach for personal growth, dating, relationships, parenting & more!",
+ "sections": [
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "Feeling Stuck?"
+      },
+      {
+       "t": "p",
+       "html": "Life can be so confusing at times. Work life, social life, personal life – how do you get these all on track, and keep them there?"
+      },
+      {
+       "t": "p",
+       "html": "A life coach is someone who helps with exactly that - getting the pieces of your life to fall where you want them to. Fix up a relationship; achieve a goal that's been out of reach; align your life with your values - getting a professional eye on these issues can be a game-changer."
+      },
+      {
+       "t": "img",
+       "src": "11062b_a0ba4d32897241a6bb7d432248bd66cd-mv2.jpg",
+       "alt": "life coaching Baltimore",
+       "w": 600,
+       "h": 400
+      },
+      {
+       "t": "btn",
+       "text": "Connect with a coach",
+       "href": "/contact"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "What Can a Life Coach Help With?",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "Maybe you have goals for yourself that you just can’t seem to achieve, or even get started on."
+      },
+      {
+       "t": "p",
+       "html": "You’re looking to break out of a negative pattern in your life, to feel better about yourself, or to find a life partner, but you just can’t seem to make it happen."
+      },
+      {
+       "t": "p",
+       "html": "You may have an <a href=\"https://www.baltimoretherapycenter.com/anger-management-baltimore\">anger problem</a> you can’t get on top of, or are struggling to manage some kind of work-life balance. Or you’re <a href=\"https://www.baltimoretherapycenter.com/dating-coaching-baltimore\">dating</a> but are getting burnt out after one too many bad experiences."
+      },
+      {
+       "t": "p",
+       "html": "Or maybe you’re already in a relationship but can’t figure out why it’s not working, or whether you should even be in this relationship to begin with."
+      },
+      {
+       "t": "p",
+       "html": "Here are some more issues a life coach can help with:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Getting unstuck when you don't know what comes next",
+        "Setting and following through on personal goals",
+        "Career decisions and work-life balance",
+        "Dating and relationships",
+        "Confidence and personal growth"
+       ]
+      },
+      {
+       "t": "img",
+       "src": "nsplsh_528a667fbfc34104a857af3b1552cfa2-mv2.jpg",
+       "alt": "relationship coaching Baltimore",
+       "w": 440,
+       "h": 329
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Building better habits and routines",
+        "Accountability and motivation",
+        "Parenting challenges",
+        "Major life transitions",
+        "Making difficult decisions"
+       ]
+      }
+     ]
+    }
+   ],
+   "bg": "#fcf4ec"
+  },
+  {
+   "kind": "cta",
+   "html": "Life coaching and personal development coaching can help you to succeed and to achieve those you most want - to be your happiest and best self!",
+   "button": "Connect with a coach",
+   "href": "/contact"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "img",
+       "src": "85e7be_e6136a3cc74b4742a95fd760c5bf3150-mv2.avif",
+       "alt": "Baltimore life coaches",
+       "w": 771,
+       "h": 900
+      },
+      {
+       "t": "h2",
+       "html": "How Life Coaching Works",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "Life coaching is a collaborative and practical process focused on where you are now and where you want to go. It’s not about figuring out what childhood issues caused you to be the way you are; it’s about maximizing who you are and pushing through your individual challenges."
+      },
+      {
+       "t": "p",
+       "html": "You and your coach will identify what you want to change, figure out what's getting in the way, and develop realistic steps for moving forward. That might mean working to achieve clarity about a decision you've been putting off, creating a plan for reaching a personal or professional goal, changing habits that aren't working for you, or simply having someone hold you accountable for following through on the things you already know you want to do."
+      },
+      {
+       "t": "p",
+       "html": "Your coach isn't there to tell you how to live your life. The goal is to help you clarify what matters to you, consider your options, and turn your intentions into action."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "What Our Clients Say",
+       "center": true
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 230,
+       "items": [
+        {
+         "t": "img",
+         "src": "85e7be_2878a31838f947399fb955b51747e5f1-mv2.jpg",
+         "alt": "Alissa",
+         "w": 230,
+         "h": 243
+        },
+        {
+         "t": "h3",
+         "html": "Alissa",
+         "center": true
+        }
+       ]
+      },
+      {
+       "w": 609,
+       "items": [
+        {
+         "t": "p",
+         "html": "\"I can’t thank you enough for all the support you’ve given me. I truly couldn’t have made it through these past few months without your help. You have supported me in taking care of myself during a time when I didn’t think that was possible, and you have given me the confidence to believe that, no matter what happens, I will not only be okay, I will thrive. My days are still roller coasters of emotion, but you have given me tools to survive the ride.\"",
+         "lead": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "Is Life Coaching Right for Me?",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "You don't have to be in crisis to want some help making your life better. Life coaching may be a good fit if you generally know that something needs to change but you're having trouble figuring out what to do next—or getting yourself to actually do it."
+      },
+      {
+       "t": "p",
+       "html": "Coaching is not about digging up your past to understand why you became the way you are; it’s about making a change starting now. It’s not about resolving past traumas; it’s about making a better future."
+      },
+      {
+       "t": "p",
+       "html": "Coaching is about helping you to become the best self you can be."
+      },
+      {
+       "t": "p",
+       "html": "Athletes have athletic coaches to help them excel in their physical performance. Business owners use business coaches to help them grow professionally. Why shouldn’t we seek coaches to help us succeed in life?"
+      },
+      {
+       "t": "p",
+       "html": "Life coaching services, or personal development coaching, can help you to succeed, to achieve those things you were put on this planet to do and to be your happiest and best self."
+      },
+      {
+       "t": "p",
+       "html": "You don't need to have everything figured out before you start. Figuring out what you want and how to get there can be part of the coaching process."
+      },
+      {
+       "t": "img",
+       "src": "85e7be_f6021cfb616b4a9897fd95484cd20a91-mv2.jpg",
+       "alt": "",
+       "w": 634,
+       "h": 387
+      },
+      {
+       "t": "h2",
+       "html": "What will I get out of life coaching?",
+       "center": true,
+       "box": true
+      },
+      {
+       "t": "h3",
+       "html": "After working with a life coach, you will:",
+       "box": true
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Have clarity on your goals in life, big and small",
+        "Be ready with realistic and practicable plans for achieving them",
+        "Know what barriers are holding you back and how to overcome them",
+        "Finally feel unstuck and headed in the right direction!"
+       ],
+       "box": true
+      },
+      {
+       "t": "h2",
+       "html": "Life Coaching vs. Therapy",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "Coaching and therapy can both help you move forward in life. Sometimes they can look very similar, depending on the coach or the therapist. However, coaching is very much focused on the present and the future, achieving goals and breaking out of negative patterns. Therapy might have additional focus on the past - healing from trauma, treating emotional wounds from childhood, understanding your inner mental and emotional workings."
+      },
+      {
+       "t": "p",
+       "html": "Therapy is also a better route if you are looking to treat a mental health condition such as bipolar disorder, PTSD, anxiety, or depression. (That doesn't mean that someone with a mental illness can't benefit from coaching! But if you need treatment specifically for a mental illness, an <a href=\"https://www.baltimoretherapycenter.com/individual-therapy-baltimore\">individual therapist</a> might be the right choice.)"
+      },
+      {
+       "t": "p",
+       "html": "Not sure? Feel free to <a href=\"https://www.baltimoretherapycenter.com/contact\">reach out</a> and we'll help you figure out what's right for you!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "html": "Schedule a free consultation with an experienced coach in Baltimore today!",
+   "button": "Connect with a coach",
+   "href": "/contact"
+  },
+  {
+   "kind": "seen"
+  },
+  {
+   "kind": "faq",
+   "title": "FAQs about Life Coaching in Baltimore",
+   "items": [
+    {
+     "q": "What does a life coach do?",
+     "a": "<p>A life coach helps you get what you want to go in life.</p><p>Just like a sports coach helps you be the best athlete you can be, a life coach helps you be the best you can be at life. Better relationships, deeper self-awareness, more personal growth – or any goals you’re looking to achieve in life, a life coach can help you get there!</p>"
+    },
+    {
+     "q": "Do I need a therapist or a life coach?",
+     "a": "<p>If you are trying to deal with a diagnosed mental illness – OCD, major depressive disorder, bipolar disorder – you need a therapist, who is trained to deal with such conditions.</p><p>If you are just looking to improve things in your life – get better at relationships, manage your anger better, deal with stress more effectively, and issues like that – then both a life coach and a therapist could be a good choice for you.</p><p>At the end of the day, more important than what degree they have is whether they can help you!</p><p>Check out this blog post for more information: <a href=\"https://www.baltimoretherapycenter.com/whats-the-difference-between-therapy-and-life-coaching\">What’s The Difference Between Therapy and Life Coaching?</a></p>"
+    },
+    {
+     "q": "What is the difference between a life coach and a therapist?",
+     "a": "<p>A therapist has learned about treating mental illness; a life coach doesn’t necessarily have an specific education.</p><p>A therapist must be licensed by their state; there is no license or requirements to be a life coach.</p><p>Also, generally speaking (but not always), a therapist might choose to investigate your childhood and help you understand who you are and how you got to be that way; a life coach usually focuses more on the future and on helping achieving goals to make change, rather than gaining insight as a pathway to change. <br></p><p>Check out this blog post for more information: <a href=\"https://www.baltimoretherapycenter.com/whats-the-difference-between-therapy-and-life-coaching\">What’s The Difference Between Therapy and Life Coaching?</a></p>"
+    },
+    {
+     "q": "What can I talk about with a life coach?",
+     "a": "<p>You can talk about anything you want! Often people who work with a coach address issues such as personal growth, goal setting, relationships, success at work, time management... but whatever needs improving in your life, a coach can help you spot the growth edge!</p>"
+    },
+    {
+     "q": "Is life coaching available online?",
+     "a": "<p>Yes! We offer coaching services both in person and online from the comfort of your home.</p>"
+    },
+    {
+     "q": "Do I need to have a specific goal before starting life coaching?",
+     "a": "<p>Not at all - if you're not sure where you want to go, but you know you're not there yet, a life coach can help you figure out what's not working, what it would look like if it was, and what the roadmap is to get there.</p>"
+    },
+    {
+     "q": "How often do I meet with a life coach?",
+     "a": "<p>We recommend weekly meetings to start with - this gives you a little momentum to get going and consistency to make sure things are moving. But you can discuss with the coach and set a frequency that works for you.</p>"
+    }
+   ]
+  }
+ ],
+ "h1": "Life Coaching in Baltimore",
+ "banner": "ee07bb_7f2247b00d43474fbb496c8429294e0c-mv2.jpg",
+ "ribbon": "clients"
+}

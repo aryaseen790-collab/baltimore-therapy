@@ -1,0 +1,646 @@
+{
+ "path": "/sibling-therapy-baltimore",
+ "title": "Sibling Therapy Baltimore | Adult Sibling Counseling",
+ "description": "Adult sibling therapy in Baltimore for conflict, estrangement, resentment, communication problems, and old family wounds. Get help rebuilding your relationship.",
+ "sections": [
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "img",
+       "src": "46fa6d_4c803af62b7145859eb9d4f3631b7ef6-mv2.jpg",
+       "alt": "",
+       "w": 980,
+       "h": 166
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 538,
+       "items": [
+        {
+         "t": "h2",
+         "html": "Sibling therapy can help you stop repeating the same old patterns and build a healthier relationship as adults."
+        },
+        {
+         "t": "h3",
+         "html": "You grew up together. That doesn’t mean getting along as adults is easy."
+        },
+        {
+         "t": "p",
+         "html": "You know how every conversation somehow turns into the same argument? You know that feeling of resentment that has been quietly (or not so quietly) stewing for years?<br> <br> Maybe in your case nothing looks terribly wrong from the outside — but being around your brother or sister leaves you tense, angry, hurt, or exhausted. Maybe you used to be close and now barely speak. And that stinks.<br> <br> At the Baltimore Therapy Center, we help adult brothers and sisters talk through painful issues, repair old wounds, and figure out what they want their relationship to look like going forward.",
+         "lead": true
+        },
+        {
+         "t": "p",
+         "html": "Need to bring a parent or another relative into the conversation? Explore our <a href=\"https://www.baltimoretherapycenter.com/family-therapy-baltimore\">family therapy services in Baltimore</a>.",
+         "lead": true
+        },
+        {
+         "t": "btn",
+         "text": "Connect with a specialist",
+         "href": "/contact"
+        },
+        {
+         "t": "p",
+         "html": "In-person sibling therapy in Baltimore and online therapy options available.",
+         "center": true
+        }
+       ]
+      },
+      {
+       "w": 504,
+       "items": [
+        {
+         "t": "img",
+         "src": "46fa6d_88b33c6ffb294107b1dd6d199c2247fe-mv2.jpg",
+         "alt": "",
+         "w": 504,
+         "h": 652
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "bg": "#ceedfd"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "Why Is It So Hard to Get Along With Your Own Sibling?",
+       "center": true
+      },
+      {
+       "t": "img",
+       "src": "85e7be_17514369cd4b4d329cf89e3fd57844c7-mv2.png",
+       "alt": "",
+       "w": 823,
+       "h": 303
+      },
+      {
+       "t": "p",
+       "html": "Sibling relationships come with history. Lots of it.",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "You may be having an argument about what happened last week - but somehow it also feels like you’re arguing about what happened when you were 12. Old family roles have a way of sticking around.",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "<br> Who's the favorite? Who's the responsible one? The problem child? The one who always takes the blame?<br>",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "Even when everyone is grown up, those patterns can keep showing up. Adult siblings come to us because of things like:",
+       "center": true
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 291,
+       "items": [
+        {
+         "t": "h3",
+         "html": "The same fights keep happening",
+         "center": true
+        },
+        {
+         "t": "p",
+         "html": "You argue, somebody gets defensive, somebody gets angry or shuts down — and nothing actually gets resolved.",
+         "center": true
+        },
+        {
+         "t": "h3",
+         "html": "You remember your childhood very differently",
+         "center": true
+        },
+        {
+         "t": "p",
+         "html": "One person says, “That’s not what happened.” The other says, “How can you possibly not remember?” Both of you may feel deeply misunderstood.",
+         "center": true
+        }
+       ]
+      },
+      {
+       "w": 295,
+       "items": [
+        {
+         "t": "h3",
+         "html": "Years of resentment have piled up",
+         "center": true
+        },
+        {
+         "t": "p",
+         "html": "There are things one or both of you never really got over. Every new conflict gets added to a very old list.",
+         "center": true
+        },
+        {
+         "t": "h3",
+         "html": "Your parents are still affecting the relationship",
+         "center": true
+        },
+        {
+         "t": "p",
+         "html": "Favoritism, family alliances, criticism, expectations, or pressure from parents can continue affecting siblings decades after childhood.",
+         "center": true
+        }
+       ]
+      },
+      {
+       "w": 290,
+       "items": [
+        {
+         "t": "h3",
+         "html": "You’ve become distant or estranged",
+         "center": true
+        },
+        {
+         "t": "p",
+         "html": "Maybe you barely talk anymore. Maybe one of you stopped responding altogether. You aren’t even sure how you would begin fixing things.",
+         "center": true
+        },
+        {
+         "t": "h3",
+         "html": "Adult life has created new conflicts",
+         "center": true
+        },
+        {
+         "t": "p",
+         "html": "Aging parents. Caregiving. Money. Inheritance. Spouses. In-laws. Family businesses. Holidays. Religion. Politics. Parenting choices. Childhood rivalry can suddenly take on very adult stakes.",
+         "center": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "p",
+       "html": "You don’t have to agree about everything that happened in the past in order to have a better relationship in the future.",
+       "center": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 488,
+       "items": [
+        {
+         "t": "h2",
+         "html": "How Sibling Therapy Can Help"
+        },
+        {
+         "t": "p",
+         "html": "Trying harder to explain yourself usually doesn’t work when both people already feel unheard. That’s where having someone else in the room can make a major difference."
+        },
+        {
+         "t": "p",
+         "html": "Your sibling therapist isn’t there to decide which of you is the good sibling and which one is the problem. We help slow things down enough for both of you to understand what keeps happening between you and what needs to change."
+        },
+        {
+         "t": "p",
+         "html": "You do not have to become best friends. You may choose not to change all that much in the end. The goal is to help you create a relationship that works better for both of you — whether that means becoming much closer, reducing conflict, establishing clearer boundaries, or simply being able to be in the same room without everyone bracing for impact."
+        }
+       ]
+      },
+      {
+       "w": 460,
+       "items": [
+        {
+         "t": "h2",
+         "html": "In sibling counseling, we can help you",
+         "center": true
+        },
+        {
+         "t": "ul",
+         "items": [
+          "Say what you need to say without the conversation immediately blowing up",
+          "Hear what your sibling is actually trying to communicate",
+          "Talk about painful events from the past without simply reliving the same fight",
+          "Understand how old family roles continue affecting you today",
+          "Apologize and repair when repair is needed",
+          "Establish healthier boundaries",
+          "Work through practical disagreements involving parents, family events, money, caregiving, or other responsibilities",
+          "Make headway in old conflicts",
+          "Figure out what a realistic and healthy relationship looks like now"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 560,
+       "items": [
+        {
+         "t": "img",
+         "src": "46fa6d_a138d79867ad4913abc78fdf8d3b161e-mv2.jpg",
+         "alt": "",
+         "w": 560,
+         "h": 587
+        }
+       ]
+      },
+      {
+       "w": 489,
+       "items": [
+        {
+         "t": "h2",
+         "html": "This Isn’t Just Another Person You Don’t Get Along With"
+        },
+        {
+         "t": "h3",
+         "html": "If a coworker drives you crazy, you can change jobs. If a casual friendship falls apart, you can move on. A sibling is different."
+        },
+        {
+         "t": "p",
+         "html": "This is someone who may have known you longer than almost anyone else alive. You share parents, memories, family stories, holidays, losses, and a history that can’t simply be replaced. That is part of what can make sibling conflict so painful. You may be furious with your sibling and still miss them.<br> <br> You may want distance and still wish things could be different. You may dread seeing them at Thanksgiving while simultaneously wishing Thanksgiving didn’t have to feel this way. Those feelings can all exist at the same time."
+        },
+        {
+         "t": "btn",
+         "text": "Connect with a specialist",
+         "href": "/contact"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "bg": "#ceedfd"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 490,
+       "items": [
+        {
+         "t": "h2",
+         "html": "What Brings Adult Brothers and Sisters to Therapy?"
+        },
+        {
+         "t": "h3",
+         "html": "Sometimes there was one obvious rupture."
+        },
+        {
+         "t": "p",
+         "html": "Other times the relationship deteriorated slowly over many years."
+        },
+        {
+         "t": "p",
+         "html": "Sometimes siblings come in because they still love each other and want to save the relationship.<br> <br> Sometimes they aren’t even sure whether they want a relationship.<br> <br> Both are reasonable places to start."
+        }
+       ]
+      },
+      {
+       "w": 490,
+       "items": [
+        {
+         "t": "p",
+         "html": "Sibling therapy can be useful when you’re dealing with:"
+        },
+        {
+         "t": "ul",
+         "items": [
+          "Frequent arguments or chronic tension",
+          "Sibling estrangement or long periods of no contact",
+          "Different memories of painful childhood experiences",
+          "Disagreements about caring for aging parents",
+          "Inheritance or financial conflicts",
+          "Family business disputes",
+          "Major differences in values, lifestyle, religion, or politics",
+          "Addiction or mental health struggles affecting the family",
+          "Betrayal or secrets within the family",
+          "Difficulty being together at holidays and family events",
+          "A desire to reconnect after years apart"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "bg": "#000000",
+   "dark": true,
+   "bgImage": "46fa6d_9f608d243dac4633888535f8570126cb-mv2.jpg"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "What Can Change?",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "Imagine being able to talk to your brother without already preparing your rebuttal in your head. Imagine seeing your sister’s name pop up on your phone and not immediately feeling your stomach tighten.",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "Imagine a family gathering where everyone isn’t watching the two of you to see whether something is going to happen. Sibling therapy won’t erase your history. It can help you stop being controlled by it.",
+       "center": true
+      },
+      {
+       "t": "h3",
+       "html": "As therapy progresses, you may find that you are able to:"
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 215,
+       "items": [
+        {
+         "t": "h3",
+         "html": "Talk without immediately fighting"
+        },
+        {
+         "t": "h3",
+         "html": "Feel heard"
+        },
+        {
+         "t": "h3",
+         "html": "Understand your sibling differently"
+        },
+        {
+         "t": "h3",
+         "html": "Let go of old resentment"
+        },
+        {
+         "t": "h3",
+         "html": "Set boundaries without starting a war"
+        },
+        {
+         "t": "h3",
+         "html": "Enjoy family events again"
+        },
+        {
+         "t": "h3",
+         "html": "Feel like siblings instead of opponents"
+        }
+       ]
+      },
+      {
+       "w": 580,
+       "items": [
+        {
+         "t": "p",
+         "html": "Disagreement doesn’t have to turn into personal attacks, yelling, shutting down, or days of silence."
+        },
+        {
+         "t": "p",
+         "html": "You may finally be able to explain experiences that you’ve been trying unsuccessfully to communicate for years."
+        },
+        {
+         "t": "p",
+         "html": "Understanding does not mean agreeing. But once you understand what is happening underneath the conflict, it becomes much easier to respond differently."
+        },
+        {
+         "t": "p",
+         "html": "You don’t have to keep carrying every painful interaction into the next one."
+        },
+        {
+         "t": "p",
+         "html": "Healthy relationships need limits. We can help you communicate those limits clearly and respectfully."
+        },
+        {
+         "t": "p",
+         "html": "You may be able to spend time with your family without strategizing beforehand about how to avoid each other."
+        },
+        {
+         "t": "p",
+         "html": "For some families, therapy creates something they haven’t experienced in years: the feeling that the person across from them is actually on their side."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "bg": "#ceedfd"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "p",
+       "html": "No. Therapy is not about pressuring anyone to stay close to someone who is hurting them. Sometimes the healthiest outcome is a close relationship. Sometimes it’s a more limited relationship with much better boundaries. Sometimes the first goal is simply to have one honest conversation and understand what happened."
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 450,
+       "items": [
+        {
+         "t": "h2",
+         "html": "Does Sibling Therapy Always Mean Reconciliation?",
+         "center": true
+        },
+        {
+         "t": "p",
+         "html": "Relationship problems are what we do. Our therapists work every day with couples and families trying to break painful communication patterns, rebuild trust, manage conflict, and reconnect. Sibling relationships have their own challenges, but many of the fundamental problems are familiar."
+        },
+        {
+         "t": "p",
+         "html": "Two people who both feel hurt. Two people who both want to be understood. Two people who have gotten stuck in a pattern they don’t know how to get out of. That’s something therapy can change."
+        },
+        {
+         "t": "p",
+         "html": "Whether you and your sibling have been struggling for months or haven’t spoken in years, you don’t need to know exactly how to fix the relationship before you come in. That’s what we’re here to help you figure out."
+        }
+       ]
+      },
+      {
+       "w": 470,
+       "items": [
+        {
+         "t": "p",
+         "html": "And there are situations where distance remains necessary. We aren’t going to decide what your relationship should look like. We’ll help you understand what has gone wrong, communicate more effectively, and makethoughtful decisions about what kind of relationship is possible from here."
+        },
+        {
+         "t": "h3",
+         "html": "Get Help With Your Sibling Relationship at the Baltimore Therapy Center",
+         "center": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "btn",
+       "text": "Connect with a specialist",
+       "href": "/contact"
+      }
+     ]
+    }
+   ],
+   "bg": "#1551a3",
+   "dark": true
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "Sibling Counseling in Baltimore and Online",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "Baltimore Therapy Center provides sibling therapy for adult siblings in the Baltimore area, including Pikesville and surrounding communities, and online wherever you might find yourselves.<br> <br> Both in-person and online options are available, depending on your situation.<br> <br> If you’re unsure whether sibling counseling is the right fit for your family, reach out and tell us what’s going on. We’ll help you determine the best next step.",
+       "center": true
+      },
+      {
+       "t": "btn",
+       "text": "Connect with a specialist",
+       "href": "/contact"
+      }
+     ]
+    }
+   ],
+   "bg": "#ceedfd"
+  },
+  {
+   "kind": "faq",
+   "title": "FAQs about Sibling Therapy in Baltimore",
+   "items": [
+    {
+     "q": "Can adult siblings really change patterns that started in childhood?",
+     "a": "<p>Yes. The fact that a pattern has existed for a long time does not mean you have to continue it.</p><p>The challenge is that sibling interactions can become incredibly automatic. Therapy helps you notice those patterns while they’re happening and practice different ways of responding.</p>"
+    },
+    {
+     "q": "What is sibling therapy?",
+     "a": "<p>Sibling therapy is a form of relationship or family therapy focused specifically on the relationship between brothers and sisters. Instead of trying to solve every issue in the entire family, the therapist helps the siblings understand their particular relationship, communicate more effectively, resolve conflict, address old hurts, and decide how they want to relate to each other going forward.</p>"
+    },
+    {
+     "q": "Is sibling therapy only for siblings who are estranged?",
+     "a": "<p>Not at all. Some siblings come to therapy after years of little or no contact. Others talk every week but can’t get through a conversation without fighting. Still others generally get along but have one major issue they haven’t been able to resolve.</p><p>You don’t need to wait until the relationship is falling apart.</p>"
+    },
+    {
+     "q": "What if my sibling and I remember our childhood completely differently?",
+     "a": "<p>That’s extremely common.</p><p>Therapy does not necessarily require the two of you to arrive at one official version of your childhood.</p><p>It may be more productive to understand each person’s experience, how those experiences continue affecting the relationship, and what each of you needs from the other now.</p>"
+    },
+    {
+     "q": "Will the therapist decide who is right?",
+     "a": "<p>That’s not the goal.</p><p>There may certainly be situations where one sibling behaved badly or needs to take responsibility for something. But sibling therapy isn’t a trial where the therapist listens to both sides and announces a winner.</p><p>We are much more interested in helping you understand what is happening between you and what each person can do differently.</p>"
+    },
+    {
+     "q": "What if we haven’t spoken in years?",
+     "a": "<p>It's not too late.</p><p>If both siblings are willing to participate, therapy can provide a structured place to begin talking again without immediately falling into the same patterns that caused the relationship to break down.</p>"
+    },
+    {
+     "q": "What if my sibling refuses to come to therapy?",
+     "a": "<p>You cannot force another adult to participate.</p><p>Depending on the circumstances, it may still be useful for you to speak with a family therapist individually about the relationship, your own role in the dynamic, how to approach your sibling, and what boundaries or changes might be useful.</p><p><a href=\"https://www.baltimoretherapycenter.com/contact\">Contact us</a> and we can discuss what format makes the most sense.</p>"
+    },
+    {
+     "q": "Can more than two siblings attend?",
+     "a": "<p>Yes. Sibling therapy can involve two siblings or a larger sibling group.</p><p>With larger families, your therapist may recommend a particular session format so that everyone has enough opportunity to participate.</p>"
+    },
+    {
+     "q": "Do our parents have to participate?",
+     "a": "<p>No!</p><p>Sometimes a parent is directly involved in the problem and it makes sense to include them at some point. Other times the work is entirely between the adult siblings.</p><p>Your therapist can help determine who should participate.</p>"
+    },
+    {
+     "q": "How long does sibling therapy take?",
+     "a": "<p>There is no standard number of sessions.</p><p>A fairly specific conflict may require only a limited amount of work. Longstanding estrangement, deep resentment, or complicated family dynamics may take longer.</p><p>At the beginning of therapy, you and your therapist can identify your goals and periodically evaluate whether you’re making progress toward them.</p>"
+    },
+    {
+     "q": "Do you offer online sibling therapy?",
+     "a": "<p>Online sessions may be an especially useful option when siblings don’t live near each other or when scheduling an in-person appointment is difficult.</p><p><a href=\"https://www.baltimoretherapycenter.com/contact\">Contact us</a> with your particular situation and we can discuss the available options.</p>"
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h3",
+       "html": "Your Sibling Relationship Doesn’t Have to Stay This Way",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "Maybe you want your brother back. Maybe you miss your sister. Maybe you don’t need to be incredibly close — you just want the fighting to stop. Or maybe you’re not even sure what you want yet. That’s okay. You don’t have to solve the relationship before coming to therapy. You just have to decide that what you’re doing now isn’t working.<br> <br> Sibling therapy in Baltimore can help you find a different way forward.",
+       "center": true
+      },
+      {
+       "t": "btn",
+       "text": "Connect with a specialist",
+       "href": "/contact"
+      }
+     ]
+    }
+   ],
+   "bg": "#40c9ff",
+   "bgImage": "31351b_fe4a6d175e4c40e4a13bdd8ca814ada2-mv2.jpg"
+  }
+ ],
+ "h1": "Sibling Therapy in Baltimore",
+ "subtitle": "You grew up together. That doesn’t mean getting along as adults is easy.",
+ "banner": "46fa6d_7573b711a7e643b7b29b554afa39c92c-mv2.jpg",
+ "ribbon": "clients"
+}

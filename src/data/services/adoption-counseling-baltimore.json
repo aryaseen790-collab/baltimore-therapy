@@ -1,0 +1,476 @@
+{
+ "path": "/adoption-counseling-baltimore",
+ "title": "Adoption Counseling in Baltimore | Support for Adoptees & Families",
+ "description": "Looking for adoption counseling in Baltimore? We provide guidance and support for adoptees and their families. Begin your journey to clarity today.",
+ "sections": [
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "img",
+       "src": "85e7be_314fd981b8c44217a63e71c3a4811ca5-mv2.jpg",
+       "alt": "adopton counseling Baltimore",
+       "w": 980,
+       "h": 531
+      },
+      {
+       "t": "h2",
+       "html": "Find your peace.<br> Find yourself."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "Adoptee Counseling: Figuring Out Who You Are",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "Being adopted is a unique journey for every individual.",
+       "lead": true
+      },
+      {
+       "t": "p",
+       "html": "But we all have a shared experience, too.",
+       "lead": true
+      },
+      {
+       "t": "p",
+       "html": "As an adoptee, you often wonder who you are. Am I a part of this family or that one? Do I belong in either?",
+       "lead": true
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 456,
+       "items": [
+        {
+         "t": "img",
+         "src": "85e7be_ce685428b8c44f52b1978bceedad6e6e-mv2.jpg",
+         "alt": "",
+         "w": 456,
+         "h": 259
+        }
+       ]
+      },
+      {
+       "w": 382,
+       "items": [
+        {
+         "t": "p",
+         "html": "You sometimes feel so confused you want to run away.",
+         "lead": true
+        },
+        {
+         "t": "p",
+         "html": "You want to go find your birth parents, to connect to your past, to know where you came from. But you’re also afraid of looking.<br>",
+         "lead": true
+        },
+        {
+         "t": "p",
+         "html": "You wonder if you really want to meet the people who brought you into this world. Did they love you? Did they care?",
+         "lead": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "btn",
+       "text": "Connect with a specialist",
+       "href": "/contact"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "Facing Adoption Trauma: It's Real",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "Trauma from adoption as a young child can stay with you for decades. The questions are endless.",
+       "lead": true
+      },
+      {
+       "t": "p",
+       "html": "Was I even meant to be on this planet? And if I was meant to be here – where? Where do I actually belong?",
+       "lead": true
+      },
+      {
+       "t": "p",
+       "html": "Is my name even my own, or is it someone else’s?",
+       "lead": true
+      },
+      {
+       "t": "p",
+       "html": "If you don’t look the same as your adoptive parents, the questions can be especially piercing.",
+       "lead": true
+      },
+      {
+       "t": "p",
+       "html": "Will I ever fit in with my adoptive family and the world they live in? Do they really love me? Do they want me?",
+       "lead": true
+      },
+      {
+       "t": "p",
+       "html": "Does anyone?",
+       "lead": true
+      },
+      {
+       "t": "p",
+       "html": "The worst part, maybe, is when you argue with your adoptive parents or siblings. Never do you feel as ostracized and alone as those moments when you wonder if you’re really on your own in the world.",
+       "lead": true
+      },
+      {
+       "t": "p",
+       "html": "But you know what? These questions are answerable.",
+       "lead": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 513,
+       "items": [
+        {
+         "t": "h2",
+         "html": "Benefits of Adoption Counseling for Adoptees"
+        },
+        {
+         "t": "ul",
+         "items": [
+          "Process adoption trauma",
+          "Develop a stronger identity",
+          "Understand the ways in which adoption affects your behavior as an adult",
+          "Deal with anger you may have at your birth parents/adoptive parents",
+          "Get clarity on whether you want to find or meet your birth parents",
+          "Build better relationships with your birth family and/or adoptive family",
+          "Help your partner better understand your journey and your challenges"
+         ]
+        }
+       ]
+      },
+      {
+       "w": 451,
+       "items": [
+        {
+         "t": "img",
+         "src": "85e7be_c0f009a02e1d4c6b875ecad536b63e77-mv2.avif",
+         "alt": "adptee counseling Baltimore",
+         "w": 451,
+         "h": 447
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "bg": "#1551a3",
+   "dark": true
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "Benefits of Adoption Counseling <br> for Adoptive Parents",
+       "center": true
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 503,
+       "items": [
+        {
+         "t": "img",
+         "src": "136dda_f8fc6b6220be4d65a15259fe5c5424fb-mv2.jpg",
+         "alt": "adoption therapy Baltimore",
+         "w": 503,
+         "h": 480
+        }
+       ]
+      },
+      {
+       "w": 59,
+       "items": [
+        {
+         "t": "img",
+         "src": "136dda_bf9e93c2cf77473e9fb21bb1151738e9-mv2.png",
+         "alt": "",
+         "w": 40,
+         "h": 40
+        },
+        {
+         "t": "img",
+         "src": "136dda_fc9249115b0b4c3496a222e3816fda9f-mv2.png",
+         "alt": "",
+         "w": 40,
+         "h": 40
+        },
+        {
+         "t": "img",
+         "src": "136dda_555449bb7c8e4bceb30d7ead463b00dd-mv2.png",
+         "alt": "",
+         "w": 54,
+         "h": 54
+        },
+        {
+         "t": "img",
+         "src": "136dda_7863bc53195a429b9c9b7aa565665dd2-mv2.png",
+         "alt": "",
+         "w": 40,
+         "h": 40
+        },
+        {
+         "t": "img",
+         "src": "136dda_b7c4d8db48144f8a94570dd667968de4-mv2.png",
+         "alt": "",
+         "w": 54,
+         "h": 54
+        }
+       ]
+      },
+      {
+       "w": 395,
+       "items": [
+        {
+         "t": "p",
+         "html": "Understand the challenges your child is facing at whatever stage of life they are in",
+         "lead": true
+        },
+        {
+         "t": "p",
+         "html": "Learn how to support your adopted child and their siblings through family challenges and identity exploration.",
+         "lead": true
+        },
+        {
+         "t": "p",
+         "html": "Resolve conflicts that may have arisen between you and your adopted child",
+         "lead": true
+        },
+        {
+         "t": "p",
+         "html": "Move past old mistakes and hurts",
+         "lead": true
+        },
+        {
+         "t": "p",
+         "html": "Build a closer relationship with your child",
+         "lead": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "btn",
+       "text": "Connect with a specialist",
+       "href": "/contact"
+      }
+     ]
+    }
+   ],
+   "bgImage": "136dda_99741ddda64b4493aab74713fa09129f-mv2.jpg"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "What will we do in adoption counseling?",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "First, we’ll get everyone in the room who needs to be there (whether we’re meeting in person in Pikesville or online). At first it might be just you as the parent or you as the adoptee. Perhaps you’ll want your partner to be there."
+      },
+      {
+       "t": "p",
+       "html": "Or, we might start with a larger <a href=\"https://www.baltimoretherapycenter.com/family-therapy-baltimore\">family meeting</a>, including adoptive parents, birth parents, adoptees, siblings, and/or other family members. This is something you can figure out with your provider ahead of time. It can also shift over time as things progress, incorporating <a href=\"https://www.baltimoretherapycenter.com/couples-counseling-baltimore\">marriage counseling</a>, <a href=\"https://www.baltimoretherapycenter.com/sibling-therapy-baltimore\">sibling therapy</a>, or other needed interventions."
+      },
+      {
+       "t": "p",
+       "html": "We’ll get an understanding of your unique story, your family dynamics, your needs and goals. Then we’ll try to sift through it all together, process the feelings, make sense of the narrative, and help you reach clarity and confidence about who you are and where you’re going."
+      }
+     ]
+    }
+   ],
+   "bg": "#ceedfd"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 455,
+       "items": [
+        {
+         "t": "h2",
+         "html": "Who is adoption counseling for?"
+        },
+        {
+         "t": "ul",
+         "items": [
+          "Adoptees looking to understand themselves better",
+          "Adoptees struggling with the legal system to find information about their past",
+          "Adoptees in reunion with birth parents seeking help with that relationship",
+          "Adoptive parents who want to raise their adopted and/or birth children as best they can",
+          "Adoptees and their significant others who want to understand how adoption is affecting their relationship (and how to improve it)",
+          "Anyone who is or has an adoptee in their life!"
+         ]
+        }
+       ]
+      },
+      {
+       "w": 510,
+       "items": [
+        {
+         "t": "img",
+         "src": "85e7be_10f3d920e2924663bd9a508a6c40b25b-mv2.jpg",
+         "alt": "counseling for adoptees Baltimore",
+         "w": 510,
+         "h": 550
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "p",
+       "html": "You can figure out who you are and who you want to be. You can grow past the confusion and the loneliness to a place where you know who you are and where you belong. You’ll feel confident in your own skin, clear in your path, and fulfilled in your life. We can help you get there.",
+       "center": true
+      },
+      {
+       "t": "btn",
+       "text": "Connect with a specialist",
+       "href": "/contact"
+      }
+     ]
+    }
+   ],
+   "bg": "#1984d0",
+   "dark": true,
+   "bgImage": "ee07bb_4c95586ac5ec4838977c3346a4332b3f-mv2.jpeg"
+  },
+  {
+   "kind": "seen"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 355,
+       "items": [
+        {
+         "t": "img",
+         "src": "85e7be_57b38ac587db4db08b1887729fae1373-mv2.avif",
+         "alt": "Caitlin Hill, adoption coach in Baltimore",
+         "w": 355,
+         "h": 368
+        }
+       ]
+      },
+      {
+       "w": 596,
+       "items": [
+        {
+         "t": "h2",
+         "html": "Meet <a href=\"https://www.baltimoretherapycenter.com/staff\">Caitlin Hill </a>(Korean name: Park Yoon Hee)"
+        },
+        {
+         "t": "p",
+         "html": "I’ve been down that road myself. I was abandoned in a hotel in South Korea when I was a year old and adopted into a white family in Virginia."
+        },
+        {
+         "t": "p",
+         "html": "I’ve spent years working through these very same questions. It has been trying at times. It has been confusing. At the same time, it has also been the most gratifying journey of my life."
+        },
+        {
+         "t": "p",
+         "html": "Now I’m ready to help you along that journey as well. I know it’s scary and complicated. But I also know you can make it through this and come out the other side, into the light and into clarity."
+        },
+        {
+         "t": "p",
+         "html": "<a href=\"mailto:caitlin@baltimoretherapycenter.com?subject=adoption%20counseling\">Reach out to me today</a>, and let’s talk about where you are and where you want to go."
+        },
+        {
+         "t": "p",
+         "html": "The destination is you."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "bg": "#fcf4ec"
+  },
+  {
+   "kind": "cta",
+   "html": "Schedule a free consultation for adoption counseling services in Baltimore today!",
+   "button": "Connect with a specialist",
+   "href": "/contact"
+  }
+ ],
+ "h1": "Adoption Counseling in Baltimore",
+ "subtitle": "Guidance and clarity for adoptees and their families",
+ "banner": "85e7be_e2ac64ce714d4e3b82b33a8abee30d7e-mv2.jpg",
+ "ribbon": "clients"
+}

@@ -4,10 +4,11 @@
 // mid-fade; a second pass with motion on checks for sideways overflow while scrolling.
 import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readdir } from 'node:fs/promises';
 
 const base = process.env.BASE_URL ?? 'http://localhost:4321';
-const pages = ['/', '/couples-counseling-baltimore', '/staff', '/rates-payments', '/contact', '/faq', '/good-faith-estimate', '/404'];
+const services = (await readdir('src/data/services')).filter((f) => f.endsWith('.json')).map((f) => '/' + f.slice(0, -5));
+const pages = ['/', '/couples-counseling-baltimore', '/staff', '/rates-payments', '/contact', '/faq', '/good-faith-estimate', '/404', ...services];
 const viewports = { desktop: { width: 1280, height: 800 }, mobile: { width: 390, height: 844 } };
 
 await mkdir('screenshots', { recursive: true });

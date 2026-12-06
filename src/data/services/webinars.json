@@ -1,0 +1,119 @@
+{
+ "path": "/webinars",
+ "title": "Webinars (List) | Baltimore Therapy Center",
+ "description": "",
+ "sections": [
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "Check out our recorded learning opportunities!",
+       "center": true
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 326,
+       "items": [
+        {
+         "t": "img",
+         "src": "ee07bb_582cf28fe98e4ac1876505512d25d44c-mv2.png",
+         "alt": "",
+         "w": 326,
+         "h": 202
+        },
+        {
+         "t": "h2",
+         "html": "Your No-Judgment Intro to HIPAA"
+        },
+        {
+         "t": "p",
+         "html": "1 hr - $25<br><br>HIPAA can feel scary. It doesn't have to be."
+        },
+        {
+         "t": "btn",
+         "text": "Watch Video",
+         "href": "/webinars/your-no-judgment-intro-to-hipaa"
+        },
+        {
+         "t": "img",
+         "src": "46fa6d_46bf48061a3a4b53bc056f63f2216578-mv2.avif",
+         "alt": "",
+         "w": 326,
+         "h": 202
+        },
+        {
+         "t": "h2",
+         "html": "1099 vs. W-2: What You Need to Know (So You Don't Make the Same Mistakes I Did)"
+        },
+        {
+         "t": "p",
+         "html": "1 hr - $25<br><br>Have you hired therapists for your practice? Are they contractors or employees? And what are the consequences if you get that wrong?<br><br>(This webinar discusses laws specific to Maryland.)"
+        },
+        {
+         "t": "btn",
+         "text": "Watch Video",
+         "href": "/webinars/1099-vs-w-2-what-you-need-to-know"
+        }
+       ]
+      },
+      {
+       "w": 326,
+       "items": [
+        {
+         "t": "img",
+         "src": "46fa6d_14c4fe5de9584aa1ab57d4cd8b91c4f7-mv2.avif",
+         "alt": "",
+         "w": 326,
+         "h": 202
+        },
+        {
+         "t": "h2",
+         "html": "Working with Couples and Infidelity"
+        },
+        {
+         "t": "p",
+         "html": "3 hrs - $60<br><br>3 CEUs available<br><br>How do you save a couple from this devastating situation?<br><br>(Pro tip: it's not as hard as you think.)"
+        },
+        {
+         "t": "btn",
+         "text": "Watch Video",
+         "href": "/webinars/working-with-couples-and-infidelity"
+        },
+        {
+         "t": "img",
+         "src": "46fa6d_b4cce58371784278ae5672b455824f6e-mv2.avif",
+         "alt": "",
+         "w": 326,
+         "h": 202
+        },
+        {
+         "t": "h2",
+         "html": "Getting Started with Google Workspace"
+        },
+        {
+         "t": "p",
+         "html": "1 hr - $25<br><br>You don't need an expensive EHR - you can manage your practice using Google for $6 a month. (Yes, really.)"
+        },
+        {
+         "t": "btn",
+         "text": "Watch Video",
+         "href": "/webinars/getting-started-with-google-workspace"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "h1": "Webinars",
+ "banner": "ee07bb_6d0f38c9c9694dbfb5f7a4c880285d3a-mv2.jpg"
+}

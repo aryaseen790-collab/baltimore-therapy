@@ -1,0 +1,276 @@
+{
+ "path": "/anger-management-baltimore",
+ "title": "Anger Management Classes & Counseling - Baltimore Therapy Center",
+ "description": "Anger management education live & online for people who need help with anger. Break the cycle of anger starting now! Court-approved certificates available.",
+ "sections": [
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "img",
+       "src": "11062b_8b5d14a2a1af4b0f98625e1ccedd1419-mv2.jpg",
+       "alt": "anger management Baltimore",
+       "w": 980,
+       "h": 400
+      },
+      {
+       "t": "h2",
+       "html": "Problems With Anger?",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "Do the people in your life tell you that you have an anger problem? Do you tend to go from 0 to 100 in an instant?",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "Have you gotten into legal problems because of your anger?",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "Do you find yourself getting extremely angry at others on a weekly or even daily basis?",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "Read on. This might be for you.",
+       "center": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "Who is Anger Management for?"
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 506,
+       "items": [
+        {
+         "t": "p",
+         "html": "Many people begin looking for help with anger management only after they’ve been court-ordered to attend."
+        },
+        {
+         "t": "p",
+         "html": "Sometimes people come because their boyfriend/girlfriend or spouse has insisted they get some help with their anger, possibly even giving an ultimatum that without some kind of help they will leave the relationship."
+        },
+        {
+         "t": "p",
+         "html": "These are absolutely valid reasons for getting help, and in fact, having a real and present motivator from the legal system or a partner or family member can help people stay committed to and engaged in the process."
+        },
+        {
+         "t": "p",
+         "html": "Of course, it can be less stressful for those who come of their own free will, who recognize on their own that their anger is causing problems in their lives. And working on a problem before it gets out of control is always more effective."
+        },
+        {
+         "t": "p",
+         "html": "However you’ve decided to come to an anger management program, this process can work for you."
+        }
+       ]
+      },
+      {
+       "w": 411,
+       "items": [
+        {
+         "t": "img",
+         "src": "ee07bb_65537eabb57747d38ae056f5d44b99eb-mv2.jpg",
+         "alt": "Court-approved anger management class",
+         "w": 411,
+         "h": 585
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "bg": "#ceedfd"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "Why Anger Management?"
+      },
+      {
+       "t": "p",
+       "html": "The truth is, there’s a lot to be angry about out there. The world often isn’t fair. We have all been mistreated by others at times, or mistreated by the system at times. It can be terribly frustrating.<br> <br> How often do you find yourself yelling at others? Are those others sometimes, or even usually, the people you love the most? <br> <br> Perhaps you’ve had problems getting along with “those idiots at work,” or have even been involved in a physical fight in or outside of the home. Obviously you’d like to be able to have a job, to avoid conflict at home, and to stay out of trouble with family, the boss, or the law.<br> <br> The question each of us has to ask, then, is how will we choose to respond to that treatment? Anger is a natural emotional response, but it is often not a helpful one, if it turns into angry action. <br> <br> Anger management is not going to make the world a better place, nor is it going to make you never feel anger again. It’s going to help you deal with anger in a way that helps you get along with others, even when things aren’t going your way."
+      },
+      {
+       "t": "img",
+       "src": "85e7be_83b3e5ec4525426986cdbb9c4a1ad239-mv2.jpg",
+       "alt": "Anger management program with certificate for court",
+       "w": 600,
+       "h": 400
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "What will we do in the Anger Management program?"
+      },
+      {
+       "t": "p",
+       "html": "We’re going to help you do things differently, so that anger doesn’t get in the way of your living the life you want to live."
+      },
+      {
+       "t": "p",
+       "html": "We’re going to help you understand yourself better."
+      },
+      {
+       "t": "p",
+       "html": "We’re going to help you plan for better relationships and better self-management."
+      },
+      {
+       "t": "p",
+       "html": "We’re going to help you help yourself."
+      },
+      {
+       "t": "p",
+       "html": "Topics covered include:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Defining anger",
+        "Self-monitoring",
+        "Triggers",
+        "Stress management",
+        "Communication skills",
+        "…and more."
+       ]
+      },
+      {
+       "t": "p",
+       "html": "The Under Control anger management group is a 6-week program with rolling admissions (you can jump in any time). You will need to complete all 6 classes to receive your certificate. (See the <a href=\"https://baltimoretherapycenter.com/forms/anger-management-terms\">terms of service</a> for more information.) If you have been mandated to do fewer than 6 classes, you can get a certificate of completion by doing individual sessions instead."
+      }
+     ]
+    }
+   ],
+   "bg": "#fcf4ec"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "Individual Anger Management Counseling"
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 463,
+       "items": [
+        {
+         "t": "p",
+         "html": "While a group setting can be a very helpful format for learning how to deal with anger (you’d be surprised at how many people are having the same experience as you), it may not be right for some people, whether because of other mental health factors, <a href=\"https://www.baltimoretherapycenter.com/addiction-counseling-baltimore\">substance abuse</a> concerns, <a href=\"https://www.baltimoretherapycenter.com/couples-counseling-baltimore\">relationship issues</a>, or simply the timing of the group."
+        },
+        {
+         "t": "p",
+         "html": "If you’d like to explore options for individual anger management counseling, feel free to <a href=\"https://baltimoretherapycenter.com/contact?currenturl=https://baltimoretherapycenter.com/anger-management-baltimore/\">be in touch with us</a>."
+        },
+        {
+         "t": "p",
+         "html": "Cost for one individual session:"
+        },
+        {
+         "t": "p",
+         "html": "$140-200 (depending on which therapist)<br> 6-session package: $800"
+        },
+        {
+         "t": "p",
+         "html": "Cost for one group session: $50<br> 6-session package: $270 (10% discount, if paid upfront)"
+        },
+        {
+         "t": "p",
+         "html": "Groups are online, 6 PM Thursdays."
+        },
+        {
+         "t": "p",
+         "html": "Certificates of completion available for court and probation with either individual or group courses."
+        }
+       ]
+      },
+      {
+       "w": 328,
+       "items": [
+        {
+         "t": "img",
+         "src": "85e7be_7e791e05191c46b69d0cc96b45105b0c-mv2.jpg",
+         "alt": "The Baltimore Therapy Center provides anger management counseling.",
+         "w": 328,
+         "h": 486
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "html": "Schedule a free consultation with an expert anger management specialist in Baltimore today!",
+   "button": "Connect with a specialist",
+   "href": "/contact"
+  },
+  {
+   "kind": "seen"
+  },
+  {
+   "kind": "faq",
+   "title": "FAQs about Anger Management in Baltimore",
+   "items": [
+    {
+     "q": "How much do anger management classes cost?",
+     "a": "<p>The cost for a single group session is $50. For the six-week package it is discounted to $270. Individual sessions cost between $140-200, depending on the provider you’re meeting with.</p>"
+    },
+    {
+     "q": "What are the signs of anger issues?",
+     "a": "<p>If you feel like you go from 0 to 100 in an instant; if you find yourself losing your temper frequently; if you have lost friends or jobs because of your anger; if other people are telling you that you need to get control of your anger – these are signs that anger is a problem for you.</p>"
+    },
+    {
+     "q": "What happens in anger management classes?",
+     "a": "<p>In anger management class the group leader will help you gain an awareness of what’s going on inside you so that you can spot your anger before it gets out of control, and offer tips and guidance on how to handle your anger when it starts to rise.</p><p>You’ll address the issue from multiple angles so that you have the best shot at doing things differently in the future.</p>"
+    }
+   ]
+  }
+ ],
+ "h1": "Anger Management Baltimore",
+ "subtitle": "Learn to control your anger so that anger doesn't control your life",
+ "banner": "ee07bb_914d212cca3a4de5b3faa8e6bdd08564-mv2.jpg",
+ "ribbon": "clients"
+}

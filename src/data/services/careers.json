@@ -1,0 +1,164 @@
+{
+ "path": "/careers",
+ "title": "We're Hiring! | Therapist Positions at the Baltimore Therapy Center",
+ "description": "Looking for a therapist position in Baltimore? Come join our team!",
+ "sections": [
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 314,
+       "items": [
+        {
+         "t": "img",
+         "src": "ee07bb_3be5d67a488c459ab7d81024e932f2ad-mv2.jpg",
+         "alt": "Baltimore Therapy Center is hiring",
+         "w": 314,
+         "h": 408
+        }
+       ]
+      },
+      {
+       "w": 497,
+       "items": [
+        {
+         "t": "p",
+         "html": "Wanted: Licensed Therapists Who Are Awesome",
+         "lead": true
+        },
+        {
+         "t": "p",
+         "html": "We’re ideally looking for:"
+        },
+        {
+         "t": "ul",
+         "items": [
+          "People who have some training/experience working with couples (or who would like to learn!).",
+          "People who can maintain a hybrid schedule (seeing clients both in person in Pikesville as well as online.)",
+          "Folks with evening and/or weekend availability.",
+          "Self-motivated individuals (the kind that don’t need constant reminders to do their notes!).",
+          "People who love what they do!"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "html": "Full-time &amp; part-time options available. Email to <a href=\"mailto:raffi@baltimoretherapycenter.com\">raffi@baltimoretherapycenter.com</a> with subject Job Inquiry.",
+   "button": "Apply Now",
+   "href": "mailto:raffi@baltimoretherapycenter.com"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 471,
+       "items": [
+        {
+         "t": "h2",
+         "html": "Working at the Baltimore Therapy Center is awesome because:"
+        },
+        {
+         "t": "ul",
+         "items": [
+          "We care about making a positive impact on everyone we interact with - including staff, clients and potential clients, referral sources, and anyone else we touch.",
+          "You make your own schedule.",
+          "No pressure to hit a certain number of billable hours!",
+          "Motivated, engaged clients (self-pay only).",
+          "Clear expectations and communication.",
+          "Light paperwork requirements!"
+         ]
+        }
+       ]
+      },
+      {
+       "w": 417,
+       "items": [
+        {
+         "t": "img",
+         "src": "ee07bb_2d1ca6ddde0c4e44b2e400819c735ab9-mv2.jpg",
+         "alt": "therapist position",
+         "w": 417,
+         "h": 326
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "BTC Employees on what they like about working here:"
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 512,
+       "items": [
+        {
+         "t": "p",
+         "html": "\"I really enjoy the flexibility and the support.\""
+        },
+        {
+         "t": "p",
+         "html": "\"Love the clients and the variety of issues; work is never boring!\""
+        },
+        {
+         "t": "p",
+         "html": "\"I appreciate the flexibility and the independence.\""
+        },
+        {
+         "t": "p",
+         "html": "\"The job is less pressure then with prior workplace environments.\""
+        },
+        {
+         "t": "p",
+         "html": "\"Supervisor always answers quickly and is easy to talk to.\""
+        },
+        {
+         "t": "p",
+         "html": "\"Feel supported by my supervisor.\""
+        }
+       ]
+      },
+      {
+       "w": 364,
+       "items": [
+        {
+         "t": "img",
+         "src": "ee07bb_9b83559ca7b94dc0831c19035f0b7619-mv2.png",
+         "alt": "happy employees at the Baltimore Therapy Center",
+         "w": 364,
+         "h": 277
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "html": "Have a question?",
+   "button": "Contact Us",
+   "href": "/contact"
+  }
+ ],
+ "h1": "We're hiring",
+ "banner": "ee07bb_f687d725d4c14d09aa0a3aa89b369b32-mv2.avif"
+}

@@ -6,7 +6,11 @@ URLs, and fixes what Wix could not: speed, accessibility, mobile layout and stru
 
 ## What matches the original
 
-- **Same URLs**: `/`, `/couples-counseling-baltimore`, `/staff`, `/rates-payments`, `/contact`, `/faq`.
+- **Same URLs**: `/`, `/couples-counseling-baltimore`, `/staff`, `/rates-payments`, `/contact`, `/faq`, and all
+  28 other "What We Do" pages (individual, anxiety, depression, life coaching, anger management, adoption,
+  addiction, dating, ESA letters, bariatric evaluations, other services, infidelity, premarital, co-parenting,
+  long-distance, family, sibling, parent coaching, in-laws, parenting classes, friendship, Keep the Change,
+  home management, workplace mediation, supervision, webinars, therapy for therapists, careers).
 - **Same sections in the same order** on every rebuilt page, with the original wording and images
   (in `src/assets/site/`, downloaded from the live site and resized).
 - **Same look**: Roboto, the violet `#4D06FF` "Connect with a specialist" button in Sriracha, blue
@@ -30,9 +34,28 @@ URLs, and fixes what Wix could not: speed, accessibility, mobile layout and stru
 | Mobile | Wix mobile layout | Fluid layout, sticky "Connect" + call bar |
 | Compliance | – | Good Faith Estimate page, 988 crisis line in the footer and next to the form |
 
-Pages not rebuilt yet (service pages, Testimonials, Blog, Policies & Forms, and so on) are linked to the
-live site through `href()` in `src/data/site.ts`, so nothing dead-ends. Add a path to the `built` set
-there when its page is migrated.
+Pages not rebuilt yet (Testimonials, Blog, Policies & Forms, Our Office, the webinar videos, and so on)
+are linked to the live site through `href()` in `src/data/site.ts`, so nothing dead-ends. Add a path to
+the `built` set there when its page is migrated; service pages are added automatically.
+
+## Service pages
+
+The 28 "What We Do" pages (all but couples counseling, which has its own file) are one template,
+`src/pages/[service].astro`, filled from `src/data/services/<slug>.json`. Each data file holds the
+original page's sections in order: wording (with its links and bold text), photos, section colours,
+side-by-side columns as on the original, the consultation strips, "As Seen On" and the FAQ accordion.
+
+To change a page's text, edit its JSON file. To pull a page from the live Wix site again:
+
+```bash
+node scripts/wix-import/scrape.mjs /anxiety-therapy-baltimore   # saves to .wix-dump/
+python3 scripts/wix-import/convert.py anxiety-therapy-baltimore  # writes src/data/services/ and downloads photos
+node scripts/wix-import/compress.mjs                             # shrinks new photos
+```
+
+Known gaps on these pages: the careers page's Wix video and any Wix-only widgets are not copied;
+photo alt text comes from the original where it was meaningful, otherwise the photo is treated as
+decorative. One typo was fixed ("Maryalnd" on the bariatric evaluations page).
 
 ## Before launch: please confirm
 
@@ -60,7 +83,8 @@ Deploy `dist/` to any static host. `netlify.toml` sets security headers.
 
 - `src/data/site.ts`: practice facts, menus, services, team, rates, `href()` and `img()` helpers.
 - `src/data/service-text.json`, `src/data/faqs.json`: original service and FAQ copy.
-- `src/components/`: Header, Footer, TrustRibbon, Marquee, Swoosh, Banner, CtaStrip, Faq, Icon.
+- `src/data/services/`: one JSON file per service page; photos in `src/assets/services/`.
+- `src/components/`: Header, Footer, TrustRibbon, Marquee, AsSeenOn, ServiceItems, Swoosh, Banner, CtaStrip, Faq, Icon.
 
 CSS minification is off in `astro.config.mjs` on purpose: both Vite CSS minifiers fold
 `animation-timeline` into the `animation` shorthand, which browsers reject, and that silently

@@ -1,0 +1,120 @@
+{
+ "path": "/supervision-and-consultation",
+ "title": "Supervision & Consultation | Baltimore Therapy Center",
+ "description": "Registered supervisor for both social workers and professional counselors and author of The Couples Communication Handbook: The Skills You Never Learned for the Marriage You Always Wanted \n\n​\n\nAvailable to consult on clinical issues (ask me about couples work!), private practice setup (ask me about Google Workspace, or purchase documents for your private practice here!), self-care, and more.",
+ "sections": [
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "Raffi Bilek, LCSW-C"
+      },
+      {
+       "t": "img",
+       "src": "ee07bb_e1cbdb42d0524d50b3694d70011cce7f-mv2.jpg",
+       "alt": "Raffi Bilek, LCSW-C",
+       "w": 332,
+       "h": 316
+      },
+      {
+       "t": "p",
+       "html": "Registered supervisor for both social workers and professional counselors and author of <a href=\"http://www.thecommunicationbook.com/\">The Couples Communication Handbook: The Skills You Never Learned for the Marriage You Always Wanted</a>"
+      },
+      {
+       "t": "p",
+       "html": "Available to consult on clinical issues (ask me about couples work!), private practice setup (ask me about <a href=\"http://www.workspaceehr.com/\">Google Workspace</a>, or purchase documents for your private practice <a href=\"https://www.baltimoretherapycenter.com/private-practice-documents/\">here</a>!), self-care, and more."
+      },
+      {
+       "t": "p",
+       "html": "(Also, check out our page on <a href=\"https://www.baltimoretherapycenter.com/therapy-for-therapists/\">therapy for therapists</a>.)"
+      },
+      {
+       "t": "h2",
+       "html": "Articles on the practice of therapy",
+       "center": true
+      },
+      {
+       "t": "h2",
+       "html": "A Therapeutic Analogy",
+       "center": true
+      },
+      {
+       "t": "h2",
+       "html": "In Good Faith?",
+       "center": true
+      },
+      {
+       "t": "h2",
+       "html": "Judgmental Health",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "How can you explain to your clients what the process of therapy is going to be like?",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "A response to the No Surprises Act and the Good Faith Estimate.",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "Friends, we're all in this together! Let's back each other up.",
+       "center": true
+      },
+      {
+       "t": "btn",
+       "text": "Check out the article here!",
+       "href": "https://www.socialworktoday.com/archive/exc_070721.shtml"
+      },
+      {
+       "t": "btn",
+       "text": "Check out the article here!",
+       "href": "https://www.socialworktoday.com/archive/exc_070721.shtml"
+      },
+      {
+       "t": "btn",
+       "text": "Check out the article here!",
+       "href": "https://www.psychotherapy.net/blog/title/judgmental-health"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "My Marriage &amp; Family Memes",
+       "center": true
+      },
+      {
+       "t": "img",
+       "src": "ee07bb_efdf48111f4048298396a4e792340be3-mv2.jpg",
+       "alt": "marriage meme",
+       "w": 980,
+       "h": 788
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "html": "Schedule a Free Consultation Today!",
+   "button": "Contact Us",
+   "href": "/contact"
+  }
+ ],
+ "h1": "Supervision & Consultation",
+ "banner": "ee07bb_c3a45a4a6abc48dcabb5981d48b8d0f7-mv2.jpg"
+}

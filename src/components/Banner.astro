@@ -2,7 +2,7 @@
 /** Page title banner: a darkened photo (or solid blue) with the page H1, as on the original. */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-interface Props { title: string; subtitle?: string; image?: ImageMetadata; position?: string }
+interface Props { title: string; subtitle?: string | undefined; image?: ImageMetadata | undefined; position?: string }
 const { title, subtitle, image, position = 'center' } = Astro.props;
 ---
 <header class:list={['banner', { photo: image }]}>

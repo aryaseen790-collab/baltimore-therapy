@@ -1,0 +1,514 @@
+{
+ "path": "/friendship-therapy-baltimore",
+ "title": "Friendship Therapy | The Baltimore Therapy Center",
+ "description": "Do you need to improve, repair, or save a friendship? Our skilled counselors will help you with the most important relationships in your lives.",
+ "sections": [
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 773,
+       "items": [
+        {
+         "t": "img",
+         "src": "11062b_7213e5e0739e439f9e72b4259f9404bd-mv2.jpeg",
+         "alt": "Friends",
+         "w": 773,
+         "h": 652
+        }
+       ]
+      },
+      {
+       "w": 466,
+       "items": [
+        {
+         "t": "h2",
+         "html": "Even good friends get into fights sometimes."
+        },
+        {
+         "t": "h3",
+         "html": "It’s frustrating. Troubling. Painful."
+        },
+        {
+         "t": "p",
+         "html": "You really don’t want to be in a fight with your best friend, but you don’t know how to resolve it. You can’t simply give in every time there’s a disagreement.",
+         "lead": true
+        },
+        {
+         "t": "p",
+         "html": "Perhaps that’s something you’ve been doing for too long already. But you’re afraid if you bring it up you’re just going to spark another round of conflict.",
+         "lead": true
+        },
+        {
+         "t": "p",
+         "html": "You want this relationship, but at this point it’s just not quite working. Something needs to change.",
+         "lead": true
+        },
+        {
+         "t": "btn",
+         "text": "Connect with a specialist",
+         "href": "/contact"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "bg": "#ceedfd"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "Is Friendship Therapy Even a Thing?"
+      },
+      {
+       "t": "h3",
+       "html": "Yes!"
+      },
+      {
+       "t": "p",
+       "html": "You don't have to be married or dating to go to counseling together. There is such a thing as friendship therapy in Baltimore!",
+       "lead": true
+      },
+      {
+       "t": "p",
+       "html": "Professional guidance can be helpful in navigating friendship situations too - so you can have peace again in a relationship that's important to you.",
+       "lead": true
+      }
+     ]
+    }
+   ],
+   "bg": "#ceedfd"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 491,
+       "items": [
+        {
+         "t": "h2",
+         "html": "Common Friendship Problems We Can Help With"
+        },
+        {
+         "t": "p",
+         "html": "Friendships can be just as complicated as any other relationship, and the kinds of problems people encounter in these relationships are as varied as the individuals in them."
+        },
+        {
+         "t": "p",
+         "html": "Friendship counseling gives you a place to talk about these issues and concerns and work towards resolution and a balanced, meaningful relationship."
+        },
+        {
+         "t": "p",
+         "html": "Here are some common issues people have with friends that we can help sort out:"
+        },
+        {
+         "t": "ul",
+         "items": [
+          "A breach of trust – such as gossip, or the sharing of private information.",
+          "Feeling that you put more effort into the friendship than your friend does.",
+          "Difficulty setting boundaries or saying no.",
+          "Repeated arguments that never seem to get resolved.",
+          "Jealousy or feeling excluded when other friendships develop.",
+          "Growing apart after marriage, parenthood, a move, or another life change.",
+          "Different expectations about how often to communicate or spend time together."
+         ]
+        }
+       ]
+      },
+      {
+       "w": 360,
+       "items": [
+        {
+         "t": "img",
+         "src": "11062b_8a50b8224fe948418d9f5969c81cfd91-mv2.jpg",
+         "alt": "Woman Whispering Secret",
+         "w": 360,
+         "h": 590
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "What do you do in friendship therapy?",
+       "center": true
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 378,
+       "items": [
+        {
+         "t": "img",
+         "src": "nsplsh_21a8951394714422a4648ff5fd3d0508-mv2.jpg",
+         "alt": "Image by Taylor Smith",
+         "w": 378,
+         "h": 307
+        }
+       ]
+      },
+      {
+       "w": 516,
+       "items": [
+        {
+         "t": "p",
+         "html": "Well, here’s what we don’t do:"
+        },
+        {
+         "t": "p",
+         "html": "We don’t judge you. We don’t minimize the importance of what you bring to the table. We also don’t weigh in on who’s right and who’s wrong."
+        },
+        {
+         "t": "p",
+         "html": "Instead, we’ll provide a nonjudgmental, open forum to discuss what has happened and where the relationship is, and we’ll give you the tools you need to resolve the problems yourselves."
+        },
+        {
+         "t": "p",
+         "html": "What good is it if a professional can fix a problem for you if you can’t then take that and do it yourself at home?"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 516,
+       "items": [
+        {
+         "t": "p",
+         "html": "We’ll help you develop new skills, new perspectives, and new ways of handling the issues that keep coming up."
+        },
+        {
+         "t": "p",
+         "html": "(Caution: these new understandings may help you in other relationships in your life as well, whether social, romantic, professional, familial, or other.)"
+        },
+        {
+         "t": "p",
+         "html": "We’ll spend time helping you open up to each other about the things that are hurting you in this friendship"
+        },
+        {
+         "t": "p",
+         "html": "(and also about the things you love about this friendship)."
+        },
+        {
+         "t": "p",
+         "html": "You’ll learn how to talk to each other in a way that promotes connectedness instead of conflict. And you’ll leave feeling closer than ever before, and confident that you can maintain and even strengthen this relationship successfully, for the long term."
+        }
+       ]
+      },
+      {
+       "w": 378,
+       "items": [
+        {
+         "t": "img",
+         "src": "nsplsh_a9267f9375834a5993ee07c1fa26f499-mv2.jpg",
+         "alt": "Image by Briana Tozour",
+         "w": 378,
+         "h": 359
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "btn",
+       "text": "Connect with a specialist",
+       "href": "/contact"
+      }
+     ]
+    }
+   ],
+   "bg": "#000000",
+   "dark": true,
+   "bgImage": "nsplsh_8c46bf9b0e5b4469b657dd2c2e84632d-mv2.jpg"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 641,
+       "items": [
+        {
+         "t": "img",
+         "src": "nsplsh_47464c56514454504b634d-mv2.jpg",
+         "alt": "Image by Priscilla Du Preez 🇨🇦",
+         "w": 641,
+         "h": 782
+        }
+       ]
+      },
+      {
+       "w": 402,
+       "items": [
+        {
+         "t": "h2",
+         "html": "Setting Boundaries Without Losing Your Friendship"
+        },
+        {
+         "t": "h2",
+         "html": "Can you say no to your friend without feeling guilty?<br> <br> Can you ask for space without worrying that the friendship will end?<br> <br> Boundaries can be difficult when you care about someone and don’t want to hurt their feelings.<br> <br> In friendship therapy, you can work on communicating your needs clearly and hearing your friend’s needs without feeling guilt or rejection.<br> <br> We can address expectations around things like texting, favors, money, privacy, or time together. The goal is to find ways of staying connected that work for both of you."
+        },
+        {
+         "t": "btn",
+         "text": "Connect with a specialist",
+         "href": "/contact"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "Is friendship therapy right for us?",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "If you miss and want your friend back, friendship therapy is right for you.<br> <br> If you keep getting into painful fights and don’t know how to make a change, friendship therapy is right for you.<br> <br> If you feel wronged and are seeking resolution, friendship therapy is right for you.<br> <br> But the best way to answer this question is to come and find out for yourself.<br> <br> Send your friend this page. Ask them if they’d be willing to give it a shot. Extend an olive branch and say, hey, maybe this is worth trying. Nobody has to admit they were wrong yet. Nobody has to eat humble pie. You just both need to want this friendship. And if that’s there, we can take this to great places.",
+       "center": true,
+       "lead": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "html": "Friendship therapy helps mend and strengthen meaningful connections.<br> It resolves misunderstandings and builds healthier communication.",
+   "button": "Connect with a specialist",
+   "href": "/contact"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "Friendship Therapy In Action",
+       "center": true
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 516,
+       "items": [
+        {
+         "t": "p",
+         "html": "Livia and Allie were best friends, but they hadn’t spoken in two weeks. Livia was furious at Allie for what she saw as a major betrayal."
+        },
+        {
+         "t": "p",
+         "html": "Allie was exasperated with Livia for being hypersensitive. They were at an impasse, but couldn’t imagine losing each other as friends."
+        },
+        {
+         "t": "p",
+         "html": "They weren’t sure how to get help until Google turned up friendship therapy at the Baltimore Therapy Center and they decided to give it a try."
+        },
+        {
+         "t": "img",
+         "src": "46fa6d_c3b6a7ff8e0a4a75843e87462fa12b5b-mv2.jpg",
+         "alt": "",
+         "w": 360,
+         "h": 251
+        }
+       ]
+      },
+      {
+       "w": 360,
+       "items": [
+        {
+         "t": "img",
+         "src": "46fa6d_988d1240b5e74bbd89831c6d100628e5-mv2.jpg",
+         "alt": "",
+         "w": 360,
+         "h": 251
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "p",
+       "html": "Wendy and Donte were on-again-off-again friends. They loved spending time together, but the back and forth was wearing on both of them."
+      },
+      {
+       "t": "p",
+       "html": "They came to the Baltimore Therapy Center to work out their friendship, decide on appropriate boundaries, and make a plan to uphold them."
+      },
+      {
+       "t": "p",
+       "html": "They left with greater clarity about the future of their relationship."
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 516,
+       "items": [
+        {
+         "t": "p",
+         "html": "Jen and Liza reached out for help shoring up their friendship, which both had long felt was imbalanced."
+        },
+        {
+         "t": "p",
+         "html": "Their therapist helped them look at their own contributions to where the relationship was and gave them actionable tools to make a lasting change in the quality of their friendship."
+        }
+       ]
+      },
+      {
+       "w": 360,
+       "items": [
+        {
+         "t": "img",
+         "src": "46fa6d_3912ba7ca10b49d6832e30b3d01b8ca8-mv2.jpg",
+         "alt": "",
+         "w": 360,
+         "h": 251
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 580,
+       "items": [
+        {
+         "t": "img",
+         "src": "11062b_cbaf2239a63448ee896f1ca56707f3ee-mv2.jpeg",
+         "alt": "Two Friends Chatting",
+         "w": 580,
+         "h": 565
+        }
+       ]
+      },
+      {
+       "w": 432,
+       "items": [
+        {
+         "t": "h2",
+         "html": "Friendship Counseling in Baltimore and Pikesville (or online)"
+        },
+        {
+         "t": "p",
+         "html": "We offer in-person friendship therapy sessions at our <a href=\"https://www.baltimoretherapycenter.com/directions\">Pikesville office</a>, but can also work with you online from wherever you are (including friends in different locations).",
+         "lead": true
+        },
+        {
+         "t": "p",
+         "html": "Scheduling options are flexible to accommodate busy lives!",
+         "lead": true
+        },
+        {
+         "t": "btn",
+         "text": "Connect with a specialist",
+         "href": "/contact"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "faq",
+   "title": "FAQs about Friendship Therapy in Baltimore",
+   "items": [
+    {
+     "q": "How much does friendship therapy cost?",
+     "a": "<p>The cost for a session (45-50 minutes) is between $140-200 depending on who you’re meeting with, which depends on your schedule and on your preferences.</p>"
+    },
+    {
+     "q": "Can we attend friendship therapy online?",
+     "a": "<p>Yes! We offer virtual sessions where you can join remotely, even if you and your friend aren’t in the same location.</p>"
+    },
+    {
+     "q": "How many friendship therapy sessions will we need?",
+     "a": "<p>That depends on what you want help with and how the work progresses. A specific disagreement may take less time to address than a longstanding pattern of hurt or mistrust. Your therapist will help you identify your goals and discuss a plan with you.</p>"
+    },
+    {
+     "q": "What if my friend won’t come to therapy?",
+     "a": "<p>You can still get help with a friendship even if your friend isn’t willing to attend counseling. <a href=\"https://www.baltimoretherapycenter.com/individual-therapy-baltimore\">Individual therapy</a> can help you sort through your feelings, recognize patterns, decide what boundaries you need, and prepare for a difficult conversation. You can’t control your friend’s response, but you can decide how you will communicate and what you are willing to accept in the relationship.</p>"
+    },
+    {
+     "q": "Does friendship therapy always mean staying friends?",
+     "a": "<p>Not necessarily. You may decide that the relationship isn’t workable and choose to move on from it. Or you may keep some kind of limited relationship that is less close than maybe it had been in the past. Repairing and renewing a friendship is one option among many that your therapist can help you explore.</p>"
+    },
+    {
+     "q": "How do I ask my friend to come to therapy?",
+     "a": "<p>You might say something like, “Our friendship matters to me. I feel like it’s not working well right now. Maybe you feel the same way. Would you be willing to meet with a professional who can help us work through this?” Present it as something you want to work on together. You don’t need to agree on who was wrong before asking for help.</p>"
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "html": "Schedule a free consultation with an expert therapist in Baltimore today!",
+   "button": "Connect with a specialist",
+   "href": "/contact"
+  },
+  {
+   "kind": "seen"
+  }
+ ],
+ "h1": "Friendship Therapy in Baltimore",
+ "subtitle": "Get help for a friendship you don’t want to lose.",
+ "banner": "46fa6d_4a8c1ccf8e7a42e2a8dc477bb9f95fce-mv2.webp",
+ "ribbon": "clients"
+}

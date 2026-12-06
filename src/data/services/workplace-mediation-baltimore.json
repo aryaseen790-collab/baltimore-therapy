@@ -1,0 +1,62 @@
+{
+ "path": "/workplace-mediation-baltimore",
+ "title": "Workplace Mediation in Baltimore | Mediation Services Baltimore Therapy Center",
+ "description": "Workplace mediation and professional consulting services in Baltimore to help you deal with difficulties in the office, coworker relationships, motivation, and more.",
+ "sections": [
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "img",
+       "src": "ee07bb_109e67c7996f408ebc121ff49f5eaff0-mv2.jpg",
+       "alt": "Workplace Mediation Baltimore",
+       "w": 919,
+       "h": 400
+      },
+      {
+       "t": "p",
+       "html": "For some people, the most stressful area of their lives is the office. Difficult co-workers, office politics, poor communication – if you don’t experience any of these at your job, consider yourself lucky. But while all of us have to deal with some level of tension at the office, most people manage to do their work and carry on. For others, though, the workplace is a war zone. Staff problems can be so out of hand that it interferes with the work for many, if not all, of the employees."
+      },
+      {
+       "t": "p",
+       "html": "Who doesn’t know someone dealing with a nutty boss, or a catty coworker? Employees complain of micromanaging, low appreciation, unresponsive management; employers, meanwhile, fume over disrespectful workers, negligence, and irresponsibility. And everyone complains about the gossiping receptionist, the surly secretary, or malicious HR workers."
+      },
+      {
+       "t": "p",
+       "html": "Unhappiness at Work",
+       "lead": true
+      },
+      {
+       "t": "p",
+       "html": "So often the problems that are brewing at work, both out in the open and under the surface, are never talked about, as people try to go about getting their work done. The receptionist avoids the boss, the employees fear HR – nobody is very happy at work. This causes unnecessary stress and conflict, when frank discussion and collaboration would be a welcome relief for all involved (bosses and employees alike). Obviously, an office full of stressed-out and angry workers is not a good environment for anyone, nor does it foster the kind of productivity any company would want."
+      },
+      {
+       "t": "p",
+       "html": "Help for Your Workplace",
+       "lead": true
+      },
+      {
+       "t": "p",
+       "html": "By bringing an objective and trained clinical professional into your office, we can open up the issues that are causing stress and help everyone to engage in a productive discussion aimed not only at solving the problems, but also at developing a mechanism for addressing future ones as well. Through group sessions and smaller caucuses, we bring resolution and satisfaction to everyone involved. At the end of the day, your staff will be able to work together despite their differences and will learn how to communicate through them. Why should the office be a place of tension and conflict? No less than in families, people of different styles and characters can learn to work together."
+      },
+      {
+       "t": "p",
+       "html": "<a href=\"https://www.baltimoretherapycenter.com/contact\">Contact us</a> today for more information on how to move your workplace from stress to serenity."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "html": "Schedule a Free Consultation Today!",
+   "button": "Connect with a specialist",
+   "href": "/contact"
+  }
+ ],
+ "h1": "Workplace Mediation in Baltimore",
+ "banner": "ee07bb_07060445330346f0857693d559a2a0bc-mv2.avif"
+}

@@ -1,0 +1,374 @@
+{
+ "path": "/depression-therapy-baltimore",
+ "title": "Depression Therapy Baltimore | Mental Health Care Services",
+ "description": "Looking for depression therapy in Baltimore? Work with a licensed depression therapist offering personalized, effective treatment plans for mental health care.",
+ "sections": [
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 773,
+       "items": [
+        {
+         "t": "img",
+         "src": "46fa6d_c624f68c97684593af919bbf323a2f85-mv2.jpg",
+         "alt": "",
+         "w": 773,
+         "h": 652
+        }
+       ]
+      },
+      {
+       "w": 466,
+       "items": [
+        {
+         "t": "h2",
+         "html": "Depression robs you of your happiness."
+        },
+        {
+         "t": "h3",
+         "html": "We'll help you get it back."
+        },
+        {
+         "t": "p",
+         "html": "Depression can manifest in a lot of ways. You might feel sad, lonely, or empty.<br> <br> You might be constantly tired, out of energy, and not in the mood to do anything.<br> <br> Your sleep is out of whack (Too much? Too little?) and your eating is no better.<br> <br> Perhaps the worst part is the anhedonia – the inability to take pleasure in the things you used to enjoy.<br> <br> Depression has taken that from you. But you can get it back with expert treatment for depression.",
+         "lead": true
+        },
+        {
+         "t": "btn",
+         "text": "Connect with a specialist",
+         "href": "/contact"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "bg": "#ceedfd"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 480,
+       "items": [
+        {
+         "t": "h2",
+         "html": "You can feel better."
+        }
+       ]
+      },
+      {
+       "w": 550,
+       "items": [
+        {
+         "t": "p",
+         "html": "Clinical depression is excellent at keeping itself going – because the things you can do to push it away are the very things you just can’t bring yourself to do, whether that’s seeing friends, exercising, eating right, or seeking professional help.<br> <br> It’s a fight. It’s not easy. But you can do it.<br> <br> You don’t have to live with a grey cloud over your head all the time.<br> <br> You don’t have to struggle to get out of bed, suffer through the school-day/work-day, or wonder what the point of it all is.<br> <br> Therapy for depression has been <a href=\"https://www.apa.org/ptsd-guideline/patients-and-families/medication-or-therapy\">proven to be effective</a>, even more so than medication (which certainly also makes a difference for some people).<br> <br> But therapy does what medication can’t – it gives you the skills to change the way you live with your depression, and overcome it, for the long term.",
+         "lead": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "bg": "#ceedfd"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 402,
+       "items": [
+        {
+         "t": "h2",
+         "html": "When is it time to see a therapist for depression?"
+        },
+        {
+         "t": "p",
+         "html": "You don’t have to wait until things feel unbearable to get help for depression. If you’ve been feeling down, disconnected, unmotivated, or unlike yourself for a while, therapy may be worth considering.<br> <br> Depression can affect many areas of your life: your relationships, your work, your sleep, your energy, and even your ability to enjoy things that used to matter to you. You may find yourself withdrawing from other people, struggling to get things done, or simply going through the motions of everyday life.<br> <br> You also don’t need to be sure that what you’re experiencing “counts” as depression. If the way you’ve been feeling is making life harder or keeping you from living the way you want to, talking with a therapist can help you understand what’s going on and begin figuring out how to move forward.<br> <br> The sooner you reach out, the sooner you can start working toward feeling more like yourself again."
+        },
+        {
+         "t": "btn",
+         "text": "Connect with a specialist",
+         "href": "/contact"
+        }
+       ]
+      },
+      {
+       "w": 641,
+       "items": [
+        {
+         "t": "img",
+         "src": "nsplsh_407f24c2e75e46758d49142624a63f37-mv2.jpg",
+         "alt": "Image by Michael Carrasco Flores",
+         "w": 641,
+         "h": 980
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "What if I don’t feel motivated enough to start therapy?",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "One of the frustrating things about depression is that it can make getting help feel like one more overwhelming task. But you don't need to have the energy, motivation, or hopefulness to know exactly how you're going to get better before starting therapy.",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "Starting can simply mean scheduling an appointment and showing up (whether in person or just in front of your computer). Your therapist can help you figure out the next steps from there.",
+       "center": true
+      },
+      {
+       "t": "btn",
+       "text": "Connect with a specialist",
+       "href": "/contact"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 641,
+       "items": [
+        {
+         "t": "img",
+         "src": "46fa6d_0a620e7e05824182a9050499f79a7192-mv2.jpg",
+         "alt": "",
+         "w": 641,
+         "h": 812
+        }
+       ]
+      },
+      {
+       "w": 402,
+       "items": [
+        {
+         "t": "h2",
+         "html": "What happens in depression therapy?"
+        },
+        {
+         "t": "p",
+         "html": "Depression therapy isn’t just sitting in a room talking about how bad you feel. Your therapist will work with you to understand what is keeping the depression going and identify practical ways to start making a change for the better."
+        },
+        {
+         "t": "p",
+         "html": "That can look different for different people. It might mean working on negative thought patterns, gradually becoming more active again, improving relationships, dealing with unresolved experiences, changing habits that contribute to your mood, or developing healthier ways of handling stress."
+        },
+        {
+         "t": "p",
+         "html": "Therapy for depression is tailored to you and your needs. Depression may look similar from the outside, but the factors keeping one person stuck can be very different from those affecting someone else."
+        },
+        {
+         "t": "btn",
+         "text": "Connect with a specialist",
+         "href": "/contact"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 316,
+       "items": [
+        {
+         "t": "h2",
+         "html": "How does therapy for depression help?"
+        }
+       ]
+      },
+      {
+       "w": 578,
+       "items": [
+        {
+         "t": "ul",
+         "items": [
+          "Teaches coping skills for long-term improvement",
+          "Helps change negative thought patterns",
+          "Considers external factors contributing to your mood (work, relationships, family, etc.)",
+          "Deals with root causes of the depression."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "bg": "#000000",
+   "dark": true,
+   "bgImage": "11062b_ba29744d482846cfb08835f7419128a1-mv2.jpg"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "Depression Therapy Can Make a Difference",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "Therapy can help with all of this.",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "You can feel lighter, happier, and fulfilled in your life again.",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "You don’t have to struggle with depression alone. <a href=\"https://www.baltimoretherapycenter.com/contact\">Reach out to us</a> and we’ll help you pull out of this.",
+       "center": true
+      },
+      {
+       "t": "btn",
+       "text": "Connect with a specialist",
+       "href": "/contact"
+      },
+      {
+       "t": "img",
+       "src": "85e7be_2f8fa6c2abe6462e9e1bc09f60971270-mv2.avif",
+       "alt": "Impove your mood and break free from depression.",
+       "w": 757,
+       "h": 474
+      }
+     ]
+    }
+   ],
+   "bg": "#fcf4ec"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "What Our Clients Say",
+       "center": true
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 230,
+       "items": [
+        {
+         "t": "img",
+         "src": "85e7be_2878a31838f947399fb955b51747e5f1-mv2.jpg",
+         "alt": "Headshot of Alissa",
+         "w": 230,
+         "h": 243
+        },
+        {
+         "t": "h3",
+         "html": "Alissa",
+         "center": true
+        }
+       ]
+      },
+      {
+       "w": 609,
+       "items": [
+        {
+         "t": "p",
+         "html": "\"I can’t thank you enough for all the support you’ve given me. I truly couldn’t have made it through these past few months without your help. You have supported me in taking care of myself during a time when I didn’t think that was possible, and you have given me the confidence to believe that, no matter what happens, I will not only be okay, I will thrive. My days are still roller coasters of emotion, but you have given me tools to survive the ride.\"",
+         "lead": true
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "faq",
+   "title": "FAQs about Depression Therapy in Baltimore",
+   "items": [
+    {
+     "q": "How do I know if I’m depressed?",
+     "a": "<p>If you generally feel down, if you don’t enjoy much of anything, if you physically feels lousy much of the time, these are good indicators. But there’s no blood test you can take that will tell you for sure. Instead, mental health professionals rely on questionnaires like this <a href=\"https://anxietycoach.mayoclinic.org/depression-coach/depression-self-assessment/\">online depression test</a> from the Mayo Clinic. Connecting with a competent therapist to help you figure this out is a good idea.</p>"
+    },
+    {
+     "q": "What’s the best therapy for depression?",
+     "a": "<p>The best therapy for depression is the one that works for you. There are many approaches out there, some provided by therapists (as at our practice), and some more medical in nature (such as TMS and electroshock therapy) that are offered by specialized providers. You may have to try more than one therapist, treatment, or medication before you find the solution that works best for you.</p>"
+    },
+    {
+     "q": "Therapy vs. medication for depression – which is better?",
+     "a": "<p>Different strokes for different folks. Some need one, some need the other, some need both. Consider consulting with a therapist who is open to using medication when it’s necessary (as opposed to someone who is opposed to using any medications, or a medical professional who prescribes but doesn’t offer therapy) – they can help you make decisions about what’s best for you.</p>"
+    },
+    {
+     "q": "Can you cure depression?",
+     "a": "<p>Depression is usually something you manage or treat, not cure. This is likely a part of your brain for the long term – but that doesn’t mean you’re going to be depressed forever. It just means that, even once you recover and feel less depressed, you will probably be more likely than others to fall back into depression when you face difficult times, age/hormonal changes, and other triggers. That’s why therapy that builds skills you can use for the future is so important.</p>"
+    },
+    {
+     "q": "How long does therapy for depression take?",
+     "a": "<p>There's no easy answer - it's different for different people. If you've been dealing with depression your whole life, it might take longer than if you've just recently started feeling this way; if your life circumstances are supportive, recovery will be easiert than if you are facing challenges on multiple fronts.</p>"
+    },
+    {
+     "q": "Can I do depression therapy online?",
+     "a": "<p>Yes! Research shows that online therapy is as effective as meeting in person. If getting up and out of your house is a struggle, we're here to meet with you online and help you get moving again.</p>"
+    },
+    {
+     "q": "What if I’ve tried therapy before and it didn’t help?",
+     "a": "<p>That is a common experience - but it's a not a reason to give up. There are so many therapists out there with different styles, different approaches, different personalities - it's worthwhile to try someone new if the last therapist you worked with different help. You are worth the effort!</p>"
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "html": "Online and In-Person Depression Counseling Options Join the thousands of clients who have beaten depression with the Baltimore Therapy Center!",
+   "button": "Connect with a specialist",
+   "href": "/contact"
+  },
+  {
+   "kind": "seen"
+  }
+ ],
+ "h1": "Depression Therapy in Baltimore",
+ "subtitle": "It's a fight. It's not easy. But you can do it.",
+ "banner": "46fa6d_f58bbc3e26be4519ba04f91a394e17e2-mv2.webp",
+ "ribbon": "clients"
+}

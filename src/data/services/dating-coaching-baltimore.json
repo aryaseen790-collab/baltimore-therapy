@@ -1,0 +1,124 @@
+{
+ "path": "/dating-coaching-baltimore",
+ "title": "Dating Coaching Baltimore - Find Mr(s). Right! | Baltimore Therapy Center",
+ "description": "Are you having problems finding a date, or keeping a boyfriend/girlfriend once you get them? Nervous or worried about dating? Dating coaching in Baltimore can help.",
+ "sections": [
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "p",
+       "html": "Have you been dating for years but have yet to find Mr./Mrs. Right?",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "Do you find that after a few dates the budding relationship seems to die out?",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "Do you have problems getting dates in the first place?",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "If this sounds like you, dating coaching might be the answer.",
+       "center": true
+      },
+      {
+       "t": "btn",
+       "text": "Connect with a specialist",
+       "href": "mailto:info@baltimoretherapycenter.com?subject=looking%20for%20help"
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 456,
+       "items": [
+        {
+         "t": "p",
+         "html": "Dating can be a challenging scene, whether you’re on dating websites, in shidduchim, or going to singles events – finding a mate is just not as easy as they make it look in Hollywood."
+        },
+        {
+         "t": "p",
+         "html": "Certainly there is an element of luck or chance involved in whom you happen to meet – but at the same time, it is worth noting that all the people you have ever dated have one thing in common – YOU."
+        },
+        {
+         "t": "p",
+         "html": "Rather than blaming life for your loneliness, take charge of the situation and consider what there is that you can do to improve your success in dating. We can help you take an honest look at yourself and make changes that will help you find your soulmate."
+        },
+        {
+         "t": "p",
+         "html": "That is not to say that you are the cause of all your unsuccessful dating experiences – it just means that there is something you can do about it."
+        },
+        {
+         "t": "p",
+         "html": "We will help you discover what your individual needs are in a romantic partner, set goals for your dating experiences, and learn new ways of interacting in dating situations to increase your chances of a successful outcome."
+        }
+       ]
+      },
+      {
+       "w": 374,
+       "items": [
+        {
+         "t": "img",
+         "src": "ee07bb_ec3bbd34d128406a8bf040f03bacb842-mv2.jpg",
+         "alt": "Get dating coaching in Baltimore",
+         "w": 374,
+         "h": 580
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "p",
+       "html": "Tired of dating like a revolving door? <a href=\"https://www.baltimoretherapycenter.com/contact\">Contact us</a> to find out more about dating coaching and turn things around today.",
+       "center": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "html": "Contact us today!",
+   "button": "Connect with a specialist",
+   "href": "mailto:info@baltimoretherapycenter.com?subject=looking%20for%20help"
+  },
+  {
+   "kind": "seen"
+  },
+  {
+   "kind": "faq",
+   "title": "FAQs about Dating Coaching in Baltimore",
+   "items": [
+    {
+     "q": "What does a dating coach do?",
+     "a": "<p>Some dating coaches will help you with very superficial, practical tips – where to find potential partners, what apps to use, what to wear, where to go. What our dating coaches offer is a deeper dive into what is preventing from finding your life partner.</p><p>Are there patterns you keep repeating? Are there mindsets holding you back? Are there ways you engage with others that push them away?</p><p>These are the things we’ll explore with you to help you find The One.</p>"
+    },
+    {
+     "q": "How much does a dating coach cost?",
+     "a": "<p>Our dating coaches cost between $140-200 depending who you are meeting with.</p>"
+    },
+    {
+     "q": "Is dating coaching worth it?",
+     "a": "<p>People usually find that a deeper look at their dating patterns can help them break free from past mistakes and really get somewhere in the dating world.</p><p>Is that worth it? Only you can say.</p><p>How much would you pay to finally find your soulmate?</p>"
+    }
+   ]
+  }
+ ],
+ "h1": "Dating Coaching in Baltimore",
+ "banner": "ee07bb_54e9bfc0a6884bcba15f46514cc2ee82-mv2.jpg",
+ "ribbon": "clients"
+}

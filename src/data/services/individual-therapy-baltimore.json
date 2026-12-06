@@ -1,0 +1,279 @@
+{
+ "path": "/individual-therapy-baltimore",
+ "title": "Individual Therapy | The Baltimore Therapy Center",
+ "description": "Looking for a therapist in Baltimore? We provide supportive individual therapy for anxiety, depression, trauma and more. Get help with life’s challenges today!",
+ "sections": [
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "These are not easy times.",
+       "center": true
+      },
+      {
+       "t": "h2",
+       "html": "Therapy can help.",
+       "center": true
+      },
+      {
+       "t": "img",
+       "src": "85e7be_acb587488f5643548cc704556432673b-mv2.avif",
+       "alt": "individual psychotherapy in Baltimore, MD",
+       "w": 583,
+       "h": 387
+      },
+      {
+       "t": "p",
+       "html": "Some days it can be hard to get out of bed. You think, what's the point? You feel like there's a giant weight sitting on your chest."
+      },
+      {
+       "t": "p",
+       "html": "Or maybe you know full well what the point is - and you're dreading facing it. It's easier to just hide under the covers, or <a href=\"https://www.baltimoretherapycenter.com/addiction-counseling-baltimore\">use alcohol</a> to manage the stress."
+      },
+      {
+       "t": "p",
+       "html": "If this sounds like you, you're not alone. <a href=\"https://www.baltimoretherapycenter.com/how-to-reduce-anxiety-immediately\">Anxiety</a> and <a href=\"http://baltimoretherapycenter.com/blog/tags/depression\">depression</a> are at an all-time high. And there's something you can do about it."
+      },
+      {
+       "t": "btn",
+       "text": "Connect with a specialist",
+       "href": "/contact"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "You don't have to go it alone.",
+       "center": true
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 521,
+       "items": [
+        {
+         "t": "p",
+         "html": "Reaching out for individual psychotherapy might be the best thing you can do for yourself. We're here to help you get unstuck and feel whole again. And when you feel your best, the effects radiate outwards, <a href=\"https://www.baltimoretherapycenter.com/couples-counseling-baltimore\">improving your relationships</a> and <a href=\"https://www.baltimoretherapycenter.com/family-therapy-baltimore\">benefiting your family</a> as well."
+        },
+        {
+         "t": "p",
+         "html": "There's no judgment, no pressure to do what you can't do - just a caring, objective, and nonjudgmental person who can guide you out of the things holding you back."
+        },
+        {
+         "t": "p",
+         "html": "Depression doesn't need to keep you down. You don't need to be smothered by anxiety. Yesterday's <a href=\"http://baltimoretherapycenter.com/blog/tags/trauma\">trauma</a> doesn't have to dictate today's reality."
+        },
+        {
+         "t": "p",
+         "html": "Let's help you make a change."
+        }
+       ]
+      },
+      {
+       "w": 399,
+       "items": [
+        {
+         "t": "img",
+         "src": "ee07bb_4518d8c1aa664e5d9c932a91cd29822f-mv2.jpg",
+         "alt": "The Baltimore Therapy Center provides therapy that gets results.",
+         "w": 399,
+         "h": 328
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "bg": "#1f6ab0",
+   "dark": true
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "In-Person Therapy in Baltimore",
+       "center": true
+      },
+      {
+       "t": "h3",
+       "html": "Experience the Power of Face-to-Face Sessions",
+       "center": true
+      },
+      {
+       "t": "img",
+       "src": "11062b_816c4f06b94a4e928bca40ea0cc0559b-mv2.jpg",
+       "alt": "in-person therapy in Baltimore, MD",
+       "w": 600,
+       "h": 399
+      },
+      {
+       "t": "p",
+       "html": "Since the pandemic many therapists have moved to virtual sessions only. The Baltimore Therapy Center continues to offer in-person therapy in Baltimore, MD!"
+      },
+      {
+       "t": "p",
+       "html": "Some benefits of in-person therapy are:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "It can be easier to develop a relationship with a therapist without a screen between you.",
+        "Gets you out of your normal environment and routine.",
+        "Less opportunity for distraction or technical problems.",
+        "Body language is easier to read (in both directions).",
+        "Feels more natural to some people."
+       ]
+      },
+      {
+       "t": "btn",
+       "text": "Connect with a specialist",
+       "href": "/contact"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "Online Therapy in Maryland",
+       "center": true
+      },
+      {
+       "t": "img",
+       "src": "ee07bb_e5511b28d96741f1b54f40f8b0f0f8bf-mv2.webp",
+       "alt": "The Baltimore Therapy Center offers online therapy.",
+       "w": 628,
+       "h": 367
+      },
+      {
+       "t": "h3",
+       "html": "In-Person Therapy or Online Therapy: What’s Right for You?",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "Although some people prefer traditional in-person counseling sessions, online therapy has proven to be equally effective, and provides its own set of benefits:"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Super convenient!",
+        "No extra time commuting or waiting.",
+        "Extra privacy.",
+        "For some people it can be easier to open up about difficult topics with a little added distance."
+       ]
+      },
+      {
+       "t": "p",
+       "html": "Ultimately there's no right or wrong answer - it's whatever feels most comfortable for you. And if you're not sure, you can talk that out with a therapist during a free consultation or your first session."
+      },
+      {
+       "t": "h3",
+       "html": "How Online Therapy Complements In-Person Sessions",
+       "center": true
+      },
+      {
+       "t": "p",
+       "html": "It doesn't have to be one or the other, either."
+      },
+      {
+       "t": "p",
+       "html": "If you like the feel of sitting in the room with another human being, but your life is too busy to make it work every week, you can switch back and forth to make the most of your time. We are flexible and here to help you on your terms!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "html": "Schedule a free consultation with an expert therapist in Baltimore today!",
+   "button": "Connect with a specialist",
+   "href": "/contact"
+  },
+  {
+   "kind": "seen"
+  },
+  {
+   "kind": "faq",
+   "title": "FAQs about Individual Therapy in Baltimore",
+   "items": [
+    {
+     "q": "How can therapy help me?",
+     "a": "<p>If you are struggling in a difficult relationship, or with problems in your own life or self, therapy can help you look at those problems with a fresh set of eyes and a perspective that is objective, neutral, and completely non-judgmental.</p><p>Many people find that this element alone makes therapy very worthwhile for them. More than that, our counselors are trained to understand human psychology and functioning and are familiar with common negative patterns that many people follow to their own detriment. They can therefore help you break these patterns and set up new, healthier ones.</p><p>Sometimes, even before you get to a place where you can think about solving the problem, you just need some emotional support. Validation and understanding are powerful gifts that a therapist can give you. The emotional support that comes from a good therapeutic relationship can be invaluable.</p><p>Some of the concrete benefits that you can gain from therapy include:</p><ul><li>Learning healthier relationship skills such as communication and conflict resolution.</li><li>Gaining a better understanding of yourself, your motivations, and your goals.</li><li>Finding new ways to deal with your emotions, including <a href=\"https://www.baltimoretherapycenter.com/anger-management-baltimore\">anger</a>, anxiety, and stress.</li><li>Resolving a particular problem that you need help with.</li><li>Improving low self-esteem.</li><li>Breaking out of unhealthy patterns of behavior.</li></ul>"
+    },
+    {
+     "q": "Isn't therapy only for people with serious mental illness?",
+     "a": "<p>Not at all. Everyone can benefit from therapy.</p><p>A therapist is an objective third party who can help you think through the challenges you are facing and find a way to resolve them, or help moderate conflict you are having with one or more other people.</p><p>A therapist is trained in theories and techniques that can help you achieve the goals you are aiming for. There is no shame in seeking outside help for a problem you are having trouble solving on your own any more than there is in going to a doctor for back pain you haven’t been able to get rid of.</p><p>Reaching out for help is not a sign of weakness, but rather a sign of wisdom and courage.</p><p>There isn’t anyone who doesn’t face some difficulties in their life, and there isn’t anyone who couldn’t benefit from personal time with a therapist!</p>"
+    },
+    {
+     "q": "Why should I choose you as a therapist?",
+     "a": "<p>The best answer we can give to you is to come try out a session with us!</p><p>Clients must feel their therapist is a good fit for them, and the only real way to do that is to try them out. There is nothing wrong with “shopping around” and trying different therapists until you find the one for you (though in most circumstances we don’t recommend continuing to see more than one therapist at a time).</p><p>You might come for a session or two and then decide you’d prefer to work with someone else, and that’s fine too. After all, you are the client and you are the one who needs to feel you’re getting what you want out of the process.</p><p>You can also check out our <a href=\"https://www.baltimoretherapycenter.com/testimonials\">client testimonials </a>to see what others have said about working with us.</p>"
+    },
+    {
+     "q": "What is therapy like?",
+     "a": "<p>Every individual has a different experience in therapy since every individual has different strengths and weaknesses, different personal characteristics, histories, family configuration, and so on.</p><p>In general, you can expect to discuss what is going on in your life from week to week and past experiences relevant to your issue.</p><p>Generally therapy takes place on a weekly basis. The first few sessions will likely involve a lot of information-gathering so that your therapist can understand where you’re at and where you’re coming from. It is unlikely that you will see major improvement after just one or two sessions – therapy is a process of making changes in your life that are sometimes quite significant.</p><p>Odds are you’ve been living and behaving a certain way for months or years or perhaps decades; it will take more than an hour to change that.</p><p>Another important consequence of this is that you will not always feel wonderful or cheery during or after a therapy session. While we try to instill our clients with hope and appreciation for the process, sometimes we will discuss uncomfortable or unpleasant topics; sometimes you might not like what we have to say; sometimes you will see setbacks in your progress.</p><p>These are all normal parts of the growth process. Our hope and our job is that in the end you should find yourself in a much better place, and much happier, than when you began.</p><p>It is important to understand that you will get out of therapy only what you put in. That is to say, you should expect to be an active participant, not a passive listener at a lecture.</p><p>Our goal is to help you bring what you learn in the therapy room back into your life. Therefore, your therapist might give you “homework” to do, or recommend certain activities outside of session. Examples include charting behavior, reading a book, keeping a journal, and more.</p><p>People seeking psychotherapy are ready to make positive changes in their lives, are open to new perspectives and take responsibility for their lives.</p>"
+    },
+    {
+     "q": "How long does therapy take?",
+     "a": "<p>There is no one answer to this question.</p><p>Therapy can be as short as a single session, or a few weeks or months, or even years. It depends what issue(s) you are trying to solve, and how deep-seated they might be.</p><p>As an example, specific phobias (e.g. fear of snakes) can often be resolved in just a few sessions; in contrast, people who have suffered childhood trauma might find themselves in therapy for much longer.</p>"
+    },
+    {
+     "q": "Do you prescribe medication?",
+     "a": "<p>We do not prescribe medication at our center; only a medical doctor can do so. If you don’t have a psychiatrist already who can prescribe for you, we can help you find one. We generally do not recommend obtaining psychiatric prescriptions from general practitioners.</p><p>We believe that medication can be an important part of therapy, especially when dealing with problems that are severely debilitating. The wide range of medications we have available today have helped innumerable patients overcome problems they were unable to solve any other way.</p><p>At the same time, it is not for everybody, nor is it necessarily a first-round option (particularly when dealing with children). Nor does medication usually solve a problem all on its own, without therapy.</p><p>If medication is relevant to your situation, your provider will give you his/her professional opinion and help you make the right choice for you. It is important to be aware when trying a new medication that any positive effects may take a few weeks to kick in. Your psychiatrist and your therapist will work with you to find a medication that helps you and that you can tolerate.</p>"
+    },
+    {
+     "q": "Is individual therapy covered by insurance?",
+     "a": "<p>Most insurance plans do cover mental health services, i.e., individual therapy. However, the Baltimore Therapy Center does not accept insurance for various reasons (see <a href=\"https://www.baltimoretherapycenter.com/rates-payments#insurance\">here</a> for more information). We can provide an invoice for you to submit to your health insurance carrier for reimbursement.</p>"
+    },
+    {
+     "q": "What do you do in therapy?",
+     "a": "<p>In therapy you share what’s going on in your life, in your relationship, in your head – really, you get to talk about anything you want!</p><p>Your therapist will help you think through these things, provide some insight and reflections on what might be going on underneath the surface, and help you make change in the parts of your life that aren’t going the way you want.</p><p>They might work with you on new approaches to the problems you’re facing, do role plays in session, or give you homework exercises for practice. But ultimately, you’ll decide together how best to approach things (hey, role-playing isn’t for everyone!). <br></p><p>For more information, check out this blog post: <a href=\"https://www.baltimoretherapycenter.com/your-first-therapy-session\">What is a first therapy session like?</a></p>"
+    },
+    {
+     "q": "What is the difference between therapy and counseling?",
+     "a": "<p>These terms are used interchangeably nowadays. Whether you are seeing someone who calls themselves a therapist or a counselor, the service you’re getting depends much more on the individual person than on what they call themselves.</p>"
+    },
+    {
+     "q": "What services and concerns does Baltimore Therapy Center help with in one place?",
+     "a": "<p>At Baltimore Therapy Center we provide individual therapy, couples counseling, family therapy, life coaching, dating coaching, anger management counseling, adoption counseling, support for addiction recovery, and psychological evaluations including emotional support animal (ESA) letters and bariatric surgery evaluations. We help clients with concerns such as anxiety, depression, relationship issues, family conflict, stress management, parenting challenges, and many life transitions.</p>"
+    },
+    {
+     "q": "How do I choose the right therapist at Baltimore Therapy Center?",
+     "a": "<p>Choosing the right therapist is important. At Baltimore Therapy Center you can review therapist bios on our website to learn about their specialties and experience. If you’re unsure, our office team can help match you with a clinician whose approach aligns with your goals, concerns, and personality so you feel supported from your first session onward.</p>"
+    },
+    {
+     "q": "Is therapy at Baltimore Therapy Center short-term or long-term?",
+     "a": "<p>The length of therapy varies based on your goals and needs. Some clients come for short-term work to focus on specific concerns, while others choose longer-term support for deeper personal and relationship growth. We regularly check in with you about progress and adjust your plan together as needed.</p>"
+    }
+   ]
+  }
+ ],
+ "h1": "Individual Therapy in Baltimore",
+ "banner": "ee07bb_56f3f00c39c44e47bb00580a8f5f4b31-mv2.jpeg",
+ "ribbon": "clients"
+}

@@ -1,0 +1,29 @@
+---
+/** "As Seen On": the original's logo carousel, as a pausable marquee. */
+import { Image } from 'astro:assets';
+import Marquee from './Marquee.astro';
+import { img, mentions } from '@/data/site';
+interface Props { id?: string }
+const { id = 'seen-title' } = Astro.props;
+---
+<section class="seen" aria-labelledby={id}>
+  <div class="wrap-wide center">
+    <h2 id={id} class="h-blue reveal">As Seen On:</h2>
+  </div>
+  <Marquee label="Media logos" seconds={45} gap="clamp(2rem, 1.5rem + 2vw, 3.5rem)" class="reveal">
+    <ul role="list" class="logos">
+      {mentions.map(([file, name]) => {
+        const m = img(file);
+        return <li><Image src={m} alt={name} height={58} width={Math.round(58 * m.width / m.height)} /></li>;
+      })}
+    </ul>
+  </Marquee>
+</section>
+
+<style>
+  .seen { padding-block: var(--s3) var(--section); }
+  .seen h2 { margin-block-end: var(--s3); }
+  .logos li { padding-block: 0.5rem; }
+  .logos img { block-size: 58px; inline-size: auto; transition: transform 0.25s var(--ease); }
+  .logos li:hover img { transform: scale(1.08); }
+</style>

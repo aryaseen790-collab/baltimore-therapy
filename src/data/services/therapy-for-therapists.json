@@ -1,0 +1,185 @@
+{
+ "path": "/therapy-for-therapists",
+ "title": "Therapy for Therapists | The Baltimore Therapy Center",
+ "description": "As a therapist, you deserve support too. Discover the best therapy options for therapists to maintain your mental health and prevent burnout.",
+ "sections": [
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 417,
+       "items": [
+        {
+         "t": "img",
+         "src": "ee07bb_f57be6a21b194c1cb8749c67c41b70db-mv2.jpg",
+         "alt": "therapists need support",
+         "w": 417,
+         "h": 347
+        }
+       ]
+      },
+      {
+       "w": 497,
+       "items": [
+        {
+         "t": "p",
+         "html": "You’ve got a tough job.",
+         "lead": true
+        },
+        {
+         "t": "p",
+         "html": "You take care of a lot of people. You hear lot a of problems. You hold them for your clients, support them, challenge them, then go home and try not to let them weigh on you."
+        },
+        {
+         "t": "p",
+         "html": "It’s not easy."
+        },
+        {
+         "t": "p",
+         "html": "You want to be a good therapist, to be there for your clients, but you also need to make sure you’ve got it together yourself. Who takes care of the caregivers?"
+        },
+        {
+         "t": "p",
+         "html": "You need some support for yourself too."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "html": "Therapy offers a safe space to process and recharge - who knows that better than you? Support your own resilience and professional well-being.<br> Caring for others starts with caring for yourself!",
+   "button": "Get Therapy for Yourself!",
+   "href": "/contact"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "Therapists are Human Beings too"
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 513,
+       "items": [
+        {
+         "t": "p",
+         "html": "As a therapist, you’re faced with all kinds of occupational hazards. Burnout, vicarious trauma, <a href=\"https://www.healthline.com/health/mental-health/imposter-syndrome\">impostor syndrome</a>. We totally get it. We’re therapists too. And we’re not ashamed to admit that sometimes we need help with our own stuff. Who doesn’t?"
+        },
+        {
+         "t": "p",
+         "html": "We put so much of ourselves into our work. Sometimes it’s pretty thankless (mandated clients, anyone?). Sometimes it’s so painful (childhood trauma survivors?). Sometimes it just gets to be too much. You feel like you can’t go on."
+        },
+        {
+         "t": "p",
+         "html": "Maybe you wonder whether you’re making a difference to anyone anyway. Maybe you wonder if everyone’s figured out you’re a fraud! (You probably aren’t, but it’s so normal to go through that!)"
+        },
+        {
+         "t": "p",
+         "html": "Being a therapist doesn’t mean being a superhero. It doesn’t mean going it alone or never needing your own help and support. (You are probably aware that some schools of therapy even require practitioners to be or have been in their own therapy.)"
+        },
+        {
+         "t": "p",
+         "html": "If therapy is good for your clients, it’s good for you too."
+        }
+       ]
+      },
+      {
+       "w": 364,
+       "items": [
+        {
+         "t": "img",
+         "src": "ee07bb_ec2aa0bdf28f4ec8a8b5bff8621358a2-mv2.webp",
+         "alt": "support the therapist",
+         "w": 364,
+         "h": 422
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "You Have a Lot to Offer"
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 364,
+       "items": [
+        {
+         "t": "img",
+         "src": "ee07bb_52a3a849258843ec93c836ac2caad734-mv2.avif",
+         "alt": "get support for yourself as a therapist",
+         "w": 364,
+         "h": 541
+        }
+       ]
+      },
+      {
+       "w": 512,
+       "items": [
+        {
+         "t": "p",
+         "html": "Maybe you became a therapist because you’ve been through tough times yourself. Trauma survivors make great therapists for trauma survivors (though triggering your own sensitivities can be a hazard to grapple with). Folks in addiction recovery have a lot to offer people who are struggling with addiction themselves."
+        },
+        {
+         "t": "p",
+         "html": "But you have to keep your own house in order. There’s no shame in keeping up your own work at the same time as you help others. Just the opposite – as you have probably told your own clients, seeking help is a sign of strength and courage."
+        },
+        {
+         "t": "p",
+         "html": "Then again, maybe you need help with something entirely different than your own specialty. You can be an expert in EMDR and also need some help in your <a href=\"https://www.baltimoretherapycenter.com/adoption-counseling-baltimore\">adoption journey</a>. You can be a killer family therapist who’s struggling with an <a href=\"https://www.baltimoretherapycenter.com/anger-management-baltimore\">anger problem</a>. As human beings, we are also afflicted by depression, anxiety, and any number of other mental health issues."
+        },
+        {
+         "t": "p",
+         "html": "And we also have personal relationships! You may know your stuff when it comes to play therapy, but does that mean you don’t have <a href=\"https://www.baltimoretherapycenter.com/couples-counseling-baltimore\">marital struggles</a>? You may treat OCD really well yet still struggle with your <a href=\"https://www.baltimoretherapycenter.com/parents-in-laws-baltimore\">impossible in-laws</a>! (Therapists often make great clients in <a href=\"https://www.baltimoretherapycenter.com/couples-counseling-baltimore\">couples</a><a href=\"https://www.baltimoretherapycenter.com/couples-counseling-baltimore\">counseling</a> and <a href=\"https://www.baltimoretherapycenter.com/family-therapy-baltimore\">family therapy</a> because they know growth takes work!)"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "Take Your Mental Health Seriously"
+      },
+      {
+       "t": "p",
+       "html": "If you’re struggling to be the best you can be in your work, in your relationships, in your life – please take care of yourself. Reach out today and get yourself your own therapist who can help you be the best you can be – for yourself, for your clients, and for everyone else who wants and needs you to be healthy and happy too."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "html": "Schedule a Free Consultation Today!",
+   "button": "Contact Us",
+   "href": "/contact"
+  }
+ ],
+ "h1": "Therapy for Therapists",
+ "banner": "ee07bb_04c7ee00ae364adf9d03b17cd883b95c-mv2.avif"
+}

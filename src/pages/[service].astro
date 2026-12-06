@@ -1,0 +1,145 @@
+---
+/**
+ * Every "What We Do" page except couples counseling (which has its own file).
+ * Content comes from src/data/services/<slug>.json, taken from the original page:
+ * same sections, order, wording, photos and section colours, laid out with the
+ * site's components (banner, trust ribbon, consultation strip, As Seen On, FAQ).
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from '@/layouts/Base.astro';
+import Banner from '@/components/Banner.astro';
+import TrustRibbon from '@/components/TrustRibbon.astro';
+import CtaStrip from '@/components/CtaStrip.astro';
+import AsSeenOn from '@/components/AsSeenOn.astro';
+import Faq from '@/components/Faq.astro';
+import ServiceItems, { type Item } from '@/components/ServiceItems.astro';
+import { localLinks, localUrl, practice } from '@/data/site';
+
+type Block = { type: 'stack'; items: Item[] } | { type: 'cols'; cols: { w: number; items: Item[]; panel?: boolean }[] };
+type Section =
+  | { kind: 'content'; blocks: Block[]; bg?: string; dark?: boolean; bgImage?: string }
+  | { kind: 'cta'; html: string; button: string; href: string }
+  | { kind: 'seen' }
+  | { kind: 'faq'; title: string; items: { q: string; a: string }[] };
+interface Page { path: string; title: string; description: string; h1: string; subtitle?: string; ribbon?: string; banner: string | null; sections: Section[] }
+
+export function getStaticPaths() {
+  const pages = import.meta.glob<Page>('/src/data/services/*.json', { eager: true, import: 'default' });
+  return Object.values(pages).map((page) => ({ params: { service: page.path.slice(1) }, props: { page } }));
+}
+
+const { page } = Astro.props as { page: Page };
+const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/services/*', { eager: true });
+const photo = (f?: string | null) => (f ? files[`/src/assets/services/${f}`]?.default : undefined);
+
+// The original titles end in "| The Baltimore Therapy Center"; keep the site's own pattern.
+const title = page.title.replace(/\s*\|\s*(The )?Baltimore Therapy Center\s*$/i, '') + ' | Baltimore Therapy Center';
+const strip = (h: string) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+const faqs = page.sections.flatMap((s) => (s.kind === 'faq' ? s.items : []));
+const schema = [
+  {
+    '@type': 'Service',
+    name: page.h1,
+    provider: { '@id': `${practice.url}/#practice` },
+    areaServed: [{ '@type': 'City', name: 'Baltimore' }, { '@type': 'State', name: 'Maryland' }],
+  },
+  ...(faqs.length ? [{
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: strip(f.a) } })),
+  }] : []),
+];
+const centred = (items: Item[]) => items.filter((i) => 'center' in i && i.center).length * 2 >= items.filter((i) => 'html' in i).length;
+---
+<Base title={title} description={page.description} schema={schema}>
+  <Banner title={page.h1} subtitle={page.subtitle} image={photo(page.banner)} />
+  {page.ribbon && <TrustRibbon who={page.ribbon} />}
+
+  {page.sections.map((s, n) => {
+    if (s.kind === 'cta') return <CtaStrip label={s.button} href={localUrl(s.href)}><Fragment set:html={s.html} /></CtaStrip>;
+    if (s.kind === 'seen') return <AsSeenOn id={`seen-${n}`} />;
+    if (s.kind === 'faq') return (
+      <section class="section faq-sec" aria-labelledby={`faq-${n}`}>
+        <div class="wrap-narrow">
+          <h2 id={`faq-${n}`} class="center reveal">{s.title}</h2>
+          <div class="mt-3 reveal"><Faq items={s.items.map((f) => ({ ...f, a: localLinks(f.a) }))} name={`faq-${n}`} /></div>
+          <p class="btn-row"><a class="btn" href="/faq">View more FAQs</a></p>
+        </div>
+      </section>
+    );
+    const bgImage = photo(s.bgImage);
+    return (
+      <section class:list={['section', 'svc', { dark: s.dark, tinted: s.bg || bgImage }]} style={s.bg ? `--bg:${s.bg}` : undefined}>
+        {bgImage && <Image src={bgImage} alt="" widths={[640, 1280, 2000]} sizes="100vw" class="bg parallax" />}
+        <div class="wrap-wide blocks">
+          {s.blocks.map((b) => b.type === 'stack'
+            ? <div class:list={['stack', 'reveal', { center: centred(b.items) }]}><ServiceItems items={b.items} wide /></div>
+            : (
+              <div class="cols" style={`--cols:${b.cols.map((c) => `minmax(0, ${c.w}fr)`).join(' ')}`}>
+                {b.cols.map((c, ci) => (
+                  <div class:list={['col', ci === 0 ? 'reveal-left' : 'reveal-right', { media: c.items.every((i) => i.t === 'img'), panel: c.panel }]}>
+                    <ServiceItems items={c.items} />
+                  </div>
+                ))}
+              </div>
+            ))}
+        </div>
+      </section>
+    );
+  })}
+</Base>
+
+<style>
+  .svc { position: relative; isolation: isolate; overflow: clip; }
+  .tinted { background: var(--bg, var(--sky)); }
+  .svc .bg { position: absolute; inset: 0; z-index: -2; inline-size: 100%; block-size: 100%; object-fit: cover; opacity: 0.3; }
+  .svc:has(> .bg)::after { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--bg, #fff); opacity: 0.55; }
+  .dark { color: #fff; }
+  .dark :global(:is(h2, h3)) { color: #fff; }
+  .dark :global(a:not(.btn)) { color: #fff; }
+  .dark:has(> .bg)::after { background: rgb(11 42 85); opacity: 0.6; }
+
+  .blocks { display: grid; gap: var(--s3); }
+  .stack { max-inline-size: 52rem; margin-inline: auto; inline-size: 100%; }
+  .stack, .col { display: grid; align-content: start; gap: 0; }
+  .center { text-align: center; }
+  .center :global(.ticks) { justify-self: center; text-align: start; }
+  .cols { display: grid; grid-template-columns: var(--cols); gap: clamp(1.75rem, 1rem + 3vw, 3.5rem); align-items: center; }
+  @media (max-width: 52rem) {
+    .cols { grid-template-columns: 1fr; }
+    .col.media { order: -1; }
+  }
+
+  /* Text rhythm inside each run. */
+  .blocks :global(:is(h2, h3, p, ul, .btn-row, .photo, .video) + :is(h2, h3, p, ul, .btn-row, .photo, .video)) { margin-block-start: 1rem; }
+  .blocks :global(:is(p, ul, .photo) + :is(h2, h3)) { margin-block-start: var(--s3); }
+  .blocks :global(h2 + h3) { margin-block-start: 0.4rem; font-weight: 400; }
+  .blocks :global(h2) { font-size: var(--step-3); }
+  .blocks :global(h3) { font-size: var(--step-2); }
+  .blocks :global(.lede) { font-size: var(--step-2); }
+  .blocks :global(.btn-row) { margin-block-start: var(--s2); }
+  .stack:not(.center) :global(.btn-row) { text-align: start; }
+  .blocks :global(.photo) {
+    inline-size: min(100%, var(--w)); block-size: auto; margin-inline: auto; border-radius: 14px;
+    box-shadow: 0 22px 44px -26px rgb(11 42 85 / 0.55);
+  }
+  .col :global(.photo) { inline-size: 100%; }
+  .blocks :global(.ticks) { display: grid; gap: 0.45rem; padding: 0; list-style: none; }
+  .blocks :global(.ticks li) { position: relative; padding-inline-start: 1.6rem; }
+  .blocks :global(.ticks li)::before {
+    content: ''; position: absolute; inset: 0.55em auto auto 0.2rem; inline-size: 0.55rem; block-size: 0.55rem;
+    border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 3px rgb(21 81 163 / 0.15);
+  }
+  .dark :global(.ticks li)::before { background: var(--cyan-soft); box-shadow: 0 0 0 3px rgb(255 255 255 / 0.2); }
+  .blocks :global(.video) { position: relative; aspect-ratio: 16 / 9; inline-size: min(100%, 48rem); margin-inline: auto; border-radius: 14px; overflow: hidden; background: var(--navy); }
+  .blocks :global(.video iframe) { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; border: 0; }
+  .blocks :global(.embed) { inline-size: 100%; border: 0; }
+  .faq-sec { background: var(--sky); }
+
+  /* White text that sat in a coloured Wix box on the original: a blue panel (or chip) here. */
+  .col.panel { padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem); border-radius: 14px; background: var(--blue); color: #fff; box-shadow: 0 22px 44px -26px rgb(11 42 85 / 0.55); }
+  .col.panel :global(:is(h2, h3, a:not(.btn))) { color: #fff; }
+  .blocks :global(.box) { padding: 1rem 1.25rem; border-radius: 12px; background: var(--blue); color: #fff; box-shadow: 0 14px 30px -20px rgb(11 42 85 / 0.6); }
+  .blocks :global(.box a) { color: #fff; }
+  .blocks :global(h2.box) { inline-size: fit-content; margin-inline: auto; }
+</style>

@@ -1,0 +1,111 @@
+{
+ "path": "/other-services",
+ "title": "Baltimore Therapy Center Services | Divorce and Family Mediation",
+ "description": "Are you looking for a psychologist? A consultant? A mediator? Our services in Baltimore include divorce and family mediation, psychological evaluations and more.",
+ "sections": [
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "Divorce and Family Mediation",
+       "box": true
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 543,
+       "items": [
+        {
+         "t": "p",
+         "html": "Raffi Bilek, LCSW-C is a certified mediator in the state of Maryland and a practitioner of <a href=\"http://www.transformativemediation.org/\">Transformative Mediation</a> as a form of alternative dispute resolution (ADR). If you are not looking to reconcile or improve your relationship but to solve a practical disagreement, mediation might be the right approach. Whether you are already involved in legal proceedings or are seeking solutions before trying legal channels, we can help you and the other parties involved engage in a dialogue that is different, and hopefully more productive, than you have had before."
+        },
+        {
+         "t": "h2",
+         "html": "Psychological evaluations"
+        }
+       ]
+      },
+      {
+       "w": 310,
+       "items": [
+        {
+         "t": "img",
+         "src": "ee07bb_01c653639cda42a389e7851bb324e3ee-mv2.jpg",
+         "alt": "Raffi Bilek is a certified mediator.",
+         "w": 310,
+         "h": 173
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "In-Home Consultations"
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 306,
+       "items": [
+        {
+         "t": "ul",
+         "items": [
+          "Bariatric surgery",
+          "Pre-trial interventions",
+          "Courts",
+          "…and more."
+         ]
+        }
+       ]
+      },
+      {
+       "w": 389,
+       "items": [
+        {
+         "t": "ul",
+         "items": [
+          "Marital conflict",
+          "Family problems",
+          "Parenting issues",
+          "…and more."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "p",
+       "html": "Consultations involve a counselor coming to your home to observe the troubled dynamics first-hand and to help you improve the way things run in your house, on the spot.<br> <br> <a href=\"https://baltimoretherapycenter.com/contact?currenturl=https://baltimoretherapycenter.com/other-services/\">Contact us</a> today for more info on any of these services!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "html": "Schedule a Free Consultation Today!",
+   "button": "Connect with a specialist",
+   "href": "/contact"
+  }
+ ],
+ "h1": "Other Services",
+ "banner": "ee07bb_89a621a55fb848918b212ccc683a63fc-mv2.avif"
+}

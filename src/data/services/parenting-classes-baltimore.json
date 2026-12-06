@@ -1,0 +1,156 @@
+{
+ "path": "/parenting-classes-baltimore",
+ "title": "Parenting Classes | The Baltimore Therapy Center",
+ "description": "Being a parent is a tough job. We offer classes and personalized counseling in Baltimore to help you set limits, manage difficult behaviors, and more.",
+ "sections": [
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 417,
+       "items": [
+        {
+         "t": "img",
+         "src": "ee07bb_c7393428670046749d4f0b1a84846d69-mv2.jpg",
+         "alt": "court-certified parenting classes",
+         "w": 417,
+         "h": 480
+        }
+       ]
+      },
+      {
+       "w": 497,
+       "items": [
+        {
+         "t": "p",
+         "html": "Partners in Parenting",
+         "lead": true
+        },
+        {
+         "t": "p",
+         "html": "A structured 8-session weekly parenting class for parents of all ages."
+        },
+        {
+         "t": "p",
+         "html": "Classes will focus on concepts important for parenting effectiveness such as communication skills, guidance techniques, and positive discipline strategies."
+        },
+        {
+         "t": "p",
+         "html": "The emphasis is on building skills, providing support, and helping parents understand the needs and abilities of children during different stages of development."
+        },
+        {
+         "t": "p",
+         "html": "Certificates can be given at the successful completion of the program for clients mandated to attend by the court or Child Welfare Services."
+        },
+        {
+         "t": "p",
+         "html": "No groups running currently. Individual classes are available."
+        },
+        {
+         "t": "p",
+         "html": "<br> $120 per class<br> 8-class package $800 (15% off)"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "html": "Parenting classes build confidence and practical skills.<br> They support healthy child development and family harmony.<br> Empowered parents raise happier, resilient kids.",
+   "button": "Connect with a specialist",
+   "href": "/contact"
+  },
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "What are Parenting Classes for?"
+      },
+      {
+       "t": "p",
+       "html": "Being a parent is the hardest job you will ever have. It is physically, mentally, and emotionally demanding. We want to help you not only to survive it, but to excel at and enjoy it. In our parenting classes, we will impart to you crucial perspectives to adopt in order to keep your sanity and maximize your effectiveness, as well as many practical tips to grease the wheels. We can teach you how to"
+      },
+      {
+       "t": "ul",
+       "items": [
+        "Handle tantrums",
+        "Get your kids to eat dinner",
+        "Set limits",
+        "Pass on your values",
+        "Help your children reach their potential",
+        "…and more!"
+       ]
+      },
+      {
+       "t": "p",
+       "html": "Do you ever feel like your children are out of control? Are you being run ragged by your toddlers, or disrespected by your teenagers? Our parenting classes can help with all of these issues. (Did you know that there is actually a significant connection between the way toddlers and teenagers behave?)"
+      },
+      {
+       "t": "p",
+       "html": "You will feel more confident and more effective as a parent. You will learn how to manage the situations that can be managed and how to gracefully accept the ones that can’t. You won’t learn how to get your kids to listen to you 100% of the time – but if anyone is advertising that, we recommend you run in the other direction! Children are human beings, not robots. We’ll teach you how to appreciate their humanness and roll with it."
+      },
+      {
+       "t": "p",
+       "html": "Classes can be tailored to your schedule and audience needs. Please <a href=\"https://www.baltimoretherapycenter.com/contact\">contact us</a> to tell us what you’re looking for!"
+      },
+      {
+       "t": "h2",
+       "html": "The Need for Parenting Classes"
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 512,
+       "items": [
+        {
+         "t": "p",
+         "html": "Rhonda and Travis have twin 3-year-olds, but sometimes it feels like it’s five children, not two. They don’t know how to get the twins to do what they’re told and are always exhausted running after them. Our parenting classes will help them figure things out."
+        },
+        {
+         "t": "p",
+         "html": "Derek and Lakisha are sick of their 9-year-old talking back to them and constantly being rude, but they don’t have any tools besides yelling and spanking, which seem to work in the moment but never for more than a short while. Our classes will give them new tools to use to manage this inappropriate behavior."
+        },
+        {
+         "t": "p",
+         "html": "Yelena is always fighting with her 15-year-old daughter. All she wants is the best for her daughter, but she finds herself rejected at every turn. She doesn’t know how to make a connection. parenting classes at the Baltimore Therapy Center will teach her what she needs to know."
+        }
+       ]
+      },
+      {
+       "w": 364,
+       "items": [
+        {
+         "t": "img",
+         "src": "ee07bb_39f7ee32a171434bbec7e511bd429a3e-mv2.webp",
+         "alt": "The Baltimore Therapy Center provides parenting classes online",
+         "w": 364,
+         "h": 384
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "html": "Schedule a free consultation with an expert therapist in Baltimore today!",
+   "button": "Connect with a specialist",
+   "href": "/contact"
+  }
+ ],
+ "h1": "Parenting Classes in Baltimore",
+ "banner": "ee07bb_f687d725d4c14d09aa0a3aa89b369b32-mv2.avif"
+}

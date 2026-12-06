@@ -1,0 +1,137 @@
+{
+ "path": "/keep-the-change-post-aip-group",
+ "title": "Keep the Change Post-AIP Group | Baltimore Therapy Center",
+ "description": "You did it! You completed an Abuse Intervention Program.\n​\nMaybe you went in kicking and screaming. Maybe you just did it because you had to. Turns out, you learned a thing or two. You got something out of it. You came out a better man than you went in.",
+ "sections": [
+  {
+   "kind": "content",
+   "blocks": [
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "h2",
+       "html": "Keep the Change Post-Abuse Intervention Group"
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 379,
+       "items": [
+        {
+         "t": "img",
+         "src": "ee07bb_c921004d1dce429b8d2a816f26783e8d-mv2.webp",
+         "alt": "domestic violence support group for perpetrators",
+         "w": 379,
+         "h": 454
+        }
+       ]
+      },
+      {
+       "w": 516,
+       "items": [
+        {
+         "t": "p",
+         "html": "<strong>You did it! You completed an Abuse Intervention Program.</strong>"
+        },
+        {
+         "t": "p",
+         "html": "Maybe you went in kicking and screaming. Maybe you just did it because you had to. Turns out, you learned a thing or two. You got something out of it. You came out a better man than you went in."
+        },
+        {
+         "t": "h3",
+         "html": "Now what?"
+        },
+        {
+         "t": "p",
+         "html": "How do you maintain the changes you’ve made? Where do you turn when things get a little rocky again at home?"
+        },
+        {
+         "t": "h3",
+         "html": "That’s what the Keep the Change program is here for."
+        },
+        {
+         "t": "p",
+         "html": "It’s a group for men like you who have gone through a program and still want some group support."
+        },
+        {
+         "t": "p",
+         "html": "It’s a place to turn to for help, for constructive feedback, and for the company of guys who get it because they’ve been there."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "cols",
+     "cols": [
+      {
+       "w": 516,
+       "items": [
+        {
+         "t": "p",
+         "html": "<strong>Keep the Change is voluntary and not time limited. Come for as long as you need.</strong>"
+        },
+        {
+         "t": "p",
+         "html": "<strong><br> We’re not affiliated with the courts or the government, and we’re not reporting your attendance to anyone.</strong>"
+        },
+        {
+         "t": "p",
+         "html": "<strong>Join us today to get the support you need in being the man you want to be.</strong>"
+        },
+        {
+         "t": "img",
+         "src": "ee07bb_a2f93ea2125a476e8edb4da083815be5-mv2.webp",
+         "alt": "Keep the Change\nWednesdays from 12:30-1:30 PM",
+         "w": 505,
+         "h": 131
+        },
+        {
+         "t": "p",
+         "html": "Online via Google Meet<br> Cost: $40/session"
+        },
+        {
+         "t": "h3",
+         "html": "To sign up, <a href=\"https://www.baltimoretherapycenter.com/contact\">contact us</a> today!"
+        }
+       ]
+      },
+      {
+       "w": 371,
+       "items": [
+        {
+         "t": "img",
+         "src": "ee07bb_5a38d9311d3d4466abf9013e839eac75-mv2.webp",
+         "alt": "DV support group for offenders",
+         "w": 371,
+         "h": 448
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "stack",
+     "items": [
+      {
+       "t": "p",
+       "html": "Note that this program is not an Abuse Intervention Program, and will not fulfill a court requirement for abuse intervention or anger management. It is also not therapy. It’s a peer support group that’s meant to help you achieve your goals for change and maintenance."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "html": "Schedule a Free Consultation Today!",
+   "button": "Connect with a specialist",
+   "href": "/contact"
+  }
+ ],
+ "h1": "Keep the Change Post-AIP Group",
+ "banner": "85e7be_01488611d0ef4c4fa28508ed70b4166c-mv2.jpg"
+}

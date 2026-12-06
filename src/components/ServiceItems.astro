@@ -1,0 +1,45 @@
+---
+/**
+ * Renders one run of content from a service page's data file (src/data/services/*.json):
+ * headings, paragraphs, lists, photos, buttons and videos, in the original order.
+ * Text is the original page's HTML; links to the old site are pointed at rebuilt pages.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { localLinks, localUrl } from '@/data/site';
+
+export type Item =
+  | { t: 'h2' | 'h3' | 'p'; html: string; center?: boolean; lead?: boolean; box?: boolean }
+  | { t: 'ul'; items: string[]; box?: boolean }
+  | { t: 'img'; src: string; alt: string; w: number; h: number }
+  | { t: 'btn'; text: string; href: string }
+  | { t: 'video'; id: string }
+  | { t: 'iframe'; src: string; h: number };
+
+interface Props { items: Item[]; wide?: boolean }
+const { items, wide = false } = Astro.props;
+
+const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/services/*', { eager: true });
+const photo = (f: string) => files[`/src/assets/services/${f}`]?.default;
+
+const links = localLinks;
+---
+{items.map((i) => {
+  switch (i.t) {
+    case 'h2': return <h2 class:list={{ center: i.center, box: i.box }} set:html={links(i.html)} />;
+    case 'h3': return <h3 class:list={{ center: i.center, box: i.box }} set:html={links(i.html)} />;
+    case 'p': return <p class:list={{ center: i.center, lede: i.lead, box: i.box }} set:html={links(i.html)} />;
+    case 'ul': return <ul class:list={['ticks', { box: i.box }]}>{i.items.map((li) => <li set:html={links(li)} />)}</ul>;
+    case 'img': {
+      const m = photo(i.src);
+      if (!m) return null;
+      const w = Math.min(i.w * 2, m.width);
+      return <Image src={m} alt={i.alt} widths={[Math.round(w / 2), w]} sizes={wide ? `(min-width: 62rem) ${i.w}px, 100vw` : `(min-width: 52rem) ${i.w}px, 100vw`} class="photo" style={`--w:${i.w}px`} />;
+    }
+    case 'btn': return <p class="btn-row"><a class="btn" href={localUrl(i.href)}>{i.text}</a></p>;
+    case 'video': return (
+      <div class="video"><iframe src={`https://www.youtube-nocookie.com/embed/${i.id}`} title="Video from the Baltimore Therapy Center" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+    );
+    case 'iframe': return <iframe class="embed" src={i.src} title={/sibforms/.test(i.src) ? "Newsletter sign-up form" : "Embedded content"} loading="lazy" style={`block-size:${i.h}px`}></iframe>;
+  }
+})}
